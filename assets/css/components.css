@@ -454,6 +454,47 @@
   object-fit: cover;
 }
 
+/* Maatlijn en browserkader binnen een beeld */
+.beeld__maat {
+  position: absolute;
+  top: clamp(26px, 3.4vw, 50px);
+  left: clamp(20px, 3.9vw, 56px);
+  right: clamp(20px, 3.9vw, 56px);
+  border-color: var(--highlight);
+}
+.beeld__maat::before {
+  background: var(--highlight);
+}
+.beeld__maat > span {
+  color: var(--highlight);
+}
+.browser {
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+  background: #f2f2ee;
+}
+.beeld--bn .browser {
+  border-radius: 6px;
+}
+.browser__balk {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  height: clamp(18px, 2.1vw, 30px);
+  padding-inline: 12px;
+  background: #e4e7e2;
+}
+.browser__balk i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(18 18 18 / 0.25);
+}
+.browser img {
+  width: 100%;
+  height: auto;
+}
+
 /* ---- Stappenlijst met nummer (BrightNews, werkwijze) ---- */
 .stappen li {
   display: grid;
