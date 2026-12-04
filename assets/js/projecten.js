@@ -11,6 +11,7 @@
   var rijen = document.querySelectorAll("[data-index] > li");
   var aantal = document.querySelector("[data-aantal]");
   var leeg = document.querySelector("[data-leeg]");
+  var EN = document.documentElement.lang === "en";
 
   function filter(type) {
     var zichtbaar = 0;
@@ -22,7 +23,7 @@
     for (var k = 0; k < knoppen.length; k++) {
       knoppen[k].setAttribute("aria-pressed", String(knoppen[k].getAttribute("data-filter") === type));
     }
-    if (aantal) aantal.textContent = zichtbaar + (zichtbaar === 1 ? " project" : " projecten");
+    if (aantal) aantal.textContent = zichtbaar + (zichtbaar === 1 ? " project" : EN ? " projects" : " projecten");
     if (leeg) leeg.hidden = zichtbaar > 0;
   }
 

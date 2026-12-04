@@ -1,451 +1,504 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
+<!-- Vertaling: voorstel op basis van nl/index.html, laten nalezen (TODO) -->
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://unpkg.com 'sha256-bsIc6P//SoFYo1DS1od1VPsWhvFCRt+s/elRqEMHSZU=' 'sha256-oR4gNsHfkxev5dmHxoPA6BW5lWsMYsch1kAU5/af6wY=' 'sha256-4nvfliBIzTAPpaXcL7Wf2KkpKMPa3QecCYOlggvidY4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="description" content="Maarten de Klerk — UI/UX Designer & Web Developer from Nijswiller. Brand and web for small businesses in Limburg: visual identity, websites and web apps." />
-  <meta name="theme-color" content="#0A0A0A" />
-  <title>Maarten de Klerk — UI/UX Designer & Web Developer</title>
-
-  <!-- SEO: canonical, taalversies en social preview -->
-  <link rel="canonical" href="https://mdeklerk.online/en/index.html" />
-  <link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/index.html" />
-  <link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/index.html" />
-  <link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/nl/index.html" />
+  <!-- schil:head -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bxYMt4Ufl6e9E8zeNnxGZjgXTdlrmfAIHqSBmvK0mYs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#eeeeea" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)" />
+  <script>!function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);d.className+=" js"}();</script>
+  <link rel="preload" href="/assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/nav.js" defer></script>
+  <script src="/assets/js/bands.js" defer></script>
+  <!-- /schil:head -->
+  <title>Maarten de Klerk, UI/UX designer and web developer in Limburg</title>
+  <meta name="description" content="I design your visual identity and build the website to match, from first sketch to launch. UI/UX designer and web developer in South Limburg." />
+  <link rel="canonical" href="https://mdeklerk.online/en/" />
+  <link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/" />
+  <link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_GB" />
   <meta property="og:site_name" content="Maarten de Klerk" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Maarten de Klerk — UI/UX Designer & Web Developer" />
-  <meta property="og:description" content="Maarten de Klerk — UI/UX Designer & Web Developer from Nijswiller. Brand and web for small businesses in Limburg: visual identity, websites and web apps." />
-  <meta property="og:url" content="https://mdeklerk.online/en/index.html" />
-  <meta property="og:image" content="https://mdeklerk.online/assets/og-banner.jpg" />
+  <meta property="og:title" content="Maarten de Klerk, UI/UX designer and web developer in Limburg" />
+  <meta property="og:description" content="I design your visual identity and build the website to match, from first sketch to launch." />
+  <meta property="og:url" content="https://mdeklerk.online/en/" />
+  <meta property="og:image" content="https://mdeklerk.online/assets/img/og-banner.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-
-  <script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){}</script>
-  <style id="mk-loader-css">
-/* Slash-loader tussen pagina's (kritiek, inline zodat hij bij de eerste paint al staat).
-   Paneel in var(--bg) met een groene schuine balk (14 graden) op beide randen:
-   inkomend staat hij dicht, uitgaand veegt hij van links naar rechts dicht,
-   en bij de reveal veegt hij naar rechts weg. Gedrag: claude skills/page-transition.js */
-.mk-loader{position:fixed;inset:0;z-index:99990;pointer-events:none;visibility:hidden;overflow:hidden}
-.mk-loader__panel{position:absolute;top:-12vh;bottom:-12vh;left:calc(-16vh - 60px);width:calc(100vw + 32vh + 120px);background:var(--bg);transform:translateX(calc(-100% - 90px)) skewX(-14deg);will-change:transform}
-.mk-loader__panel::before,.mk-loader__panel::after{content:"";position:absolute;top:0;bottom:0;width:22px;background:var(--accent,#32CD32);box-shadow:0 0 38px 8px rgba(50,205,50,.42)}
-.mk-loader__panel::after{right:-25px;border-right:3px solid #A8EBA8}
-.mk-loader__panel::before{left:-25px;border-left:3px solid #A8EBA8}
-.mk-loader__logo{position:absolute;left:50%;top:50%;width:56px;height:57px;margin:-28px 0 0 -28px;opacity:0;transition:opacity .25s ease}
-.mk-loader__logo svg{display:block;width:100%;height:100%;overflow:visible}
-.mk-loader__body{fill:var(--text)}
-.mk-loader__accent{fill:#32CD32;animation:mkLoaderGlow 1.1s var(--ease-in-out,ease-in-out) infinite}
-.mk-loader__knife{animation:mkLoaderKnife 1.1s var(--ease-in-out,ease-in-out) infinite}
-@keyframes mkLoaderKnife{from{transform:translateX(330px)}to{transform:translateX(-80px)}}
-@keyframes mkLoaderGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(50,205,50,0))}50%{filter:drop-shadow(0 0 9px rgba(50,205,50,.75))}}
-/* Inkomend: al dicht bij de eerste paint (class gezet door het inline script) */
-html.mk-loading .mk-loader{visibility:visible;animation:mkLoaderFailsafe .01s linear 5s forwards}
-html.mk-loading .mk-loader__panel{transform:translateX(0) skewX(-14deg)}
-html.mk-loading .mk-loader__logo{opacity:1}
-html.mk-loading #mk-intro{display:none}
-/* Uitgaand: van links naar rechts dichtvegen, dan het logo */
-.mk-loader.is-covering{visibility:visible;pointer-events:all}
-.mk-loader.is-covering .mk-loader__panel{transform:translateX(0) skewX(-14deg);transition:transform .45s var(--ease-in-out,ease-in-out)}
-.mk-loader.is-covered .mk-loader__logo{opacity:1}
-/* Reveal: naar rechts wegvegen; logo verdwijnt eerst */
-html.mk-loading .mk-loader.is-revealing .mk-loader__panel{transform:translateX(calc(100% + 90px)) skewX(-14deg);transition:transform .6s var(--ease-in-out,ease-in-out)}
-html.mk-loading .mk-loader.is-revealing .mk-loader__logo{opacity:0;transition:opacity .15s ease}
-.mk-loader.no-anim,.mk-loader.no-anim *{transition:none!important}
-/* Vangnet: hangt de JS, dan verdwijnt de loader na 5 s alsnog */
-@keyframes mkLoaderFailsafe{to{visibility:hidden;opacity:0}}
-/* Reduced motion: geen sweep, alleen een korte fade */
-@media (prefers-reduced-motion:reduce){
-.mk-loader__panel,html.mk-loading .mk-loader__panel,.mk-loader.is-covering .mk-loader__panel,html.mk-loading .mk-loader.is-revealing .mk-loader__panel{transform:none;transition:none}
-.mk-loader__panel::before,.mk-loader__panel::after{display:none}
-.mk-loader{transition:opacity .25s ease}
-html.mk-loading .mk-loader.is-revealing{opacity:0}
-.mk-loader__knife,.mk-loader__accent{animation:none}
-}
-  </style>
-  <script>try{if(sessionStorage.getItem('mk_visited')){document.documentElement.classList.add('mk-loading');window.__mkLoaderAt=performance.now();}}catch(e){}</script>
-  <!-- Zonder JavaScript: alles wat normaal via scroll-animaties binnenkomt meteen tonen -->
-  <noscript><style>[data-reveal],.hero-stagger>*,.s-beat__card{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}.mk-intro{display:none!important}.mk-loader{display:none!important}</style></noscript>
-
-  <link rel="stylesheet" href="../ui/css/fonts.css" />
-
-  <link rel="stylesheet" href="../ui/css/themes.css" />
-  <link rel="stylesheet" href="../ui/css/style.css" />
-  <link rel="stylesheet" href="../ui/css/animations.css" />
-  <link rel="stylesheet" href="../ui/css/components.css" />
-
-  <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/pages/home.css" />
+  <script src="/assets/js/tools-sticky.js" defer></script>
+  <script src="/assets/js/laptop.js" defer></script>
 </head>
-
-<body>
-  <!-- Slash-loader tussen pagina's (zie page-transition.js) -->
-  <div class="mk-loader" id="mk-loader" aria-hidden="true">
-    <div class="mk-loader__panel"></div>
-    <div class="mk-loader__logo">
-      <svg viewBox="0 0 275.5 278.1" width="56" height="57" focusable="false">
-        <defs>
-          <clipPath id="mkLoaderClip">
-            <path d="M220.89,22.98c-8.7,38.6-17.4,77.2-26.1,115.8,2.63,20.93,5.27,41.85,7.9,62.78,6.33-2.31,12.67-4.61,19-6.92L270.5,5.03c-16.54,5.98-33.07,11.97-49.61,17.95Z"/>
-            <path d="M221.3,22.83c-25.95,9.45-51.91,18.89-77.86,28.34-9.99,39.07-19.98,78.15-29.97,117.22l-30.19-57.79h-.46c-25.94,9.41-51.89,18.83-77.83,28.24v134.28c16.25-5.78,32.5-11.56,48.75-17.34v-99.46h.01s36.87,86.05,36.87,86.05c16.58-6.04,33.17-12.07,49.75-18.11l32.56-127.35v115.5c16.25-5.92,32.5-11.83,48.75-17.75l-.38-171.83Z"/>
-          </clipPath>
-          <linearGradient id="mkLoaderKnifeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#C9F5C9" stop-opacity="0"/>
-            <stop offset=".5" stop-color="#E4FBE4" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#C9F5C9" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path class="mk-loader__accent" d="M220.89,22.98c-8.7,38.6-17.4,77.2-26.1,115.8,2.63,20.93,5.27,41.85,7.9,62.78,6.33-2.31,12.67-4.61,19-6.92L270.5,5.03c-16.54,5.98-33.07,11.97-49.61,17.95Z"/>
-        <path class="mk-loader__body" d="M221.3,22.83c-25.95,9.45-51.91,18.89-77.86,28.34-9.99,39.07-19.98,78.15-29.97,117.22l-30.19-57.79h-.46c-25.94,9.41-51.89,18.83-77.83,28.24v134.28c16.25-5.78,32.5-11.56,48.75-17.34v-99.46h.01s36.87,86.05,36.87,86.05c16.58-6.04,33.17-12.07,49.75-18.11l32.56-127.35v115.5c16.25-5.92,32.5-11.83,48.75-17.75l-.38-171.83Z"/>
-        <g clip-path="url(#mkLoaderClip)">
-          <g class="mk-loader__knife">
-            <rect x="-22" y="-60" width="20" height="400" fill="url(#mkLoaderKnifeGrad)" transform="rotate(14 -12 140)"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-  </div>
-  <div id="mk-intro" class="mk-intro" aria-hidden="true">
-    <div class="mk-intro__stage">
-      <video class="mk-intro__video" muted playsinline preload="auto" aria-hidden="true"></video>
-    </div>
-  </div>
-  <div class="bg-mesh" aria-hidden="true"></div>
-  <div class="bg-grain" aria-hidden="true"></div>
-
-  <header class="nav">
-    <div class="nav__inner">
-      <a class="wordmark" href="index.html" aria-label="Maarten de Klerk — home">
-        <span class="wordmark__logo" aria-hidden="true"><img class="wordmark__img wordmark__img--on-dark" src="../assets/logo/m-logo-wit.svg" alt="" width="30" height="30" /><img class="wordmark__img wordmark__img--on-light" src="../assets/logo/m-logo-zwart.svg" alt="" width="30" height="30" /></span>
-        <span class="wordmark__name">Maarten de Klerk</span>
-      </a>
-      <nav class="nav__links" aria-label="Main menu">
-        <a class="nav__link" href="index.html" aria-current="page">Home</a>
-        <a class="nav__link" href="about.html">About</a>
-        <a class="nav__link" href="projects.html">Projects</a>
-        <a class="nav__link" href="contact.html">Contact</a>
+<body data-pagina="home">
+  <!-- schil:header -->
+  <a class="skiplink" href="#inhoud">Skip to content</a>
+  <header class="kop">
+    <div class="wrap kop__binnen">
+      <a class="kop__merk" href="/en/" aria-label="Maarten de Klerk, go to the homepage"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span class="kop__merk-naam" aria-hidden="true">Maarten de Klerk</span></a>
+      <nav class="kop__nav" aria-label="Main menu">
+        <ul><li><a class="navlink" href="/en/" aria-current="page">Home</a></li><li><a class="navlink" href="/en/about.html">About</a></li><li><a class="navlink" href="/en/projects.html">Projects</a></li><li><a class="navlink" href="/en/contact.html">Contact</a></li></ul>
       </nav>
-      <div class="nav__controls">
-        <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle theme">
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-        <a class="icon-btn lang-toggle" href="../nl/index.html" data-no-transition aria-label="Schakel naar Nederlands">
-          <span>NL</span><span class="sep">/</span><span class="is-active">EN</span>
-        </a>
-        <button class="hamburger" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span><span></span>
-        </button>
+      <div class="kop__util">
+        <button class="thema" type="button" aria-pressed="false" aria-label="Dark mode" data-thema-knop><span class="thema__kant thema__kant--zon"><svg viewBox="0 0 16.7 16.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8.35" cy="8.35" r="2.75"/><path d="M13.95 8.35h2M12.31 12.31l1.41 1.41M8.35 13.95v2M4.39 12.31l-1.41 1.41M2.75 8.35h-2M4.39 4.39 2.98 2.98M8.35 2.75v-2M12.31 4.39l1.41-1.41"/></svg></span><span class="thema__kant thema__kant--maan"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.82 1.61A5.5 5.5 0 0 0 14.39 9.18 6.5 6.5 0 1 1 6.82 1.61Z"/></svg></span></button>
+        <div class="taal" role="group" aria-label="Language"><a href="/nl/" hreflang="nl" lang="nl"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/" hreflang="en" lang="en" aria-current="true"><span class="visueel-verborgen">English: </span>EN</a></div>
       </div>
+      <button class="kop__menuknop" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <span>Menu</span>
+        <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M2 7h18M2 15h18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
     </div>
   </header>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <a class="mobile-menu__link" data-idx="01" href="index.html">Home</a>
-    <a class="mobile-menu__link" data-idx="02" href="about.html">About</a>
-    <a class="mobile-menu__link" data-idx="03" href="projects.html">Projects</a>
-    <a class="mobile-menu__link" data-idx="04" href="contact.html">Contact</a>
-    <div class="mobile-menu__meta">
-      <a class="icon-btn tip" data-tip="GitHub" href="https://github.com/MaartenDeKlerkPXL" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
-      <a class="icon-btn tip" data-tip="LinkedIn" href="https://www.linkedin.com/in/maarten-deklerk0123/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-      <a class="icon-btn tip" data-tip="Email" href="mailto:maartendeklerk2002@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+  <div class="menu" id="menu" hidden data-menu>
+    <div class="menu__top">
+      <a class="kop__merk" href="/en/" aria-label="Maarten de Klerk, go to the homepage"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span aria-hidden="true">Maarten de Klerk</span></a>
+      <button class="kop__menuknop" type="button" data-menu-sluit aria-label="Close menu">
+        <span aria-hidden="true">Close</span>
+        <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M4 4l14 14M18 4 4 18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <nav class="menu__nav" aria-label="Main menu">
+      <ul><li><a class="" href="/en/" aria-current="page">Home</a></li><li><a class="" href="/en/about.html">About</a></li><li><a class="" href="/en/projects.html">Projects</a></li><li><a class="" href="/en/contact.html">Contact</a></li></ul>
+    </nav>
+    <div class="menu__util">
+      <button class="thema" type="button" aria-pressed="false" aria-label="Dark mode" data-thema-knop><span class="thema__kant thema__kant--zon"><svg viewBox="0 0 16.7 16.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8.35" cy="8.35" r="2.75"/><path d="M13.95 8.35h2M12.31 12.31l1.41 1.41M8.35 13.95v2M4.39 12.31l-1.41 1.41M2.75 8.35h-2M4.39 4.39 2.98 2.98M8.35 2.75v-2M12.31 4.39l1.41-1.41"/></svg></span><span class="thema__kant thema__kant--maan"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.82 1.61A5.5 5.5 0 0 0 14.39 9.18 6.5 6.5 0 1 1 6.82 1.61Z"/></svg></span></button>
+      <div class="taal" role="group" aria-label="Language"><a href="/nl/" hreflang="nl" lang="nl"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/" hreflang="en" lang="en" aria-current="true"><span class="visueel-verborgen">English: </span>EN</a></div>
     </div>
   </div>
+  <!-- /schil:header -->
 
-  <main>
-    <section class="hero">
-      <!-- Decorative parallax layer — sits behind the hero text, in front of the
-           canvas. Each .hero-card has an empty .hero-card__icon slot; to add a
-           logo later, drop an <img>/inline <svg> inside it and set data-icon
-           (e.g. data-icon="figma") — no structural changes needed. -->
-      <div class="hero__cards" id="heroCards" aria-hidden="true">
-        <div class="hero-card hero-card--1" data-depth="0.5" data-icon="figma"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></span></div></div>
-        <div class="hero-card hero-card--2" data-depth="0.8" data-icon="illustrator"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg></span></div></div>
-        <div class="hero-card hero-card--3" data-depth="0.65" data-icon="photoshop"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg></span></div></div>
-        <div class="hero-card hero-card--4" data-depth="0.9" data-icon="after-effects"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></svg></span></div></div>
-        <div class="hero-card hero-card--5" data-depth="0.4" data-icon="blender"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span></div></div>
-        <div class="hero-card hero-card--6" data-depth="0.7" data-icon="javascript"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg></span></div></div>
-        <div class="hero-card hero-card--7" data-depth="1" data-icon="indesign"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.25.3C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm11.31 5.13h2.03c.05-.01.09.03.1.07v9.54c0 .18.01.38.02.6.02.21.03.41.04.58 0 .07-.03.13-.1.16-.52.22-1.07.38-1.63.48-.5.09-1.02.14-1.54.14-.74.01-1.48-.14-2.15-.45-.63-.29-1.15-.77-1.51-1.36-.37-.61-.55-1.37-.55-2.28-.01-.74.18-1.47.55-2.11.38-.65.93-1.19 1.59-1.55.7-.39 1.54-.58 2.53-.58.05 0 .12 0 .21.01s.19.01.31.02V5.54c0-.07.03-.11.1-.11zm-8.93.86h1.95c.06-.01.12.03.13.1.01.01.01.02.01.03v10.26c0 .11-.05.16-.14.16H6.62c-.09 0-.13-.05-.13-.16V6.42c0-.09.05-.13.14-.13zm8.23 4.24c-.39 0-.78.08-1.13.26-.34.17-.63.42-.85.74-.22.32-.33.75-.33 1.27-.01.35.05.7.17 1.03.1.27.25.51.45.71.19.18.42.32.68.4.27.09.55.13.83.13.15 0 .29-.01.42-.02.13.01.25-.01.36-.05v-4.4c-.09-.02-.18-.04-.27-.05-.11-.01-.22-.02-.33-.02z"/></svg></span></div></div>
-        <div class="hero-card hero-card--8" data-depth="0.55" data-icon="html"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg></span></div></div>
-        <div class="hero-card hero-card--9" data-depth="0.85" data-icon="css"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg></span></div></div>
-        <div class="hero-card hero-card--10" data-depth="0.6" data-icon="github"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></span></div></div>
-        <div class="hero-card hero-card--11" data-depth="0.75" data-icon="msoffice"><div class="hero-card__inner"><span class="hero-card__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.53 4.306v15.363q0 .807-.472 1.433-.472.627-1.253.85l-6.888 1.974q-.136.037-.29.055-.156.019-.293.019-.396 0-.72-.105-.321-.106-.656-.292l-4.505-2.544q-.248-.137-.391-.366-.143-.23-.143-.515 0-.434.304-.738.304-.305.739-.305h5.831V4.964l-4.38 1.563q-.533.187-.856.658-.322.472-.322 1.03v8.078q0 .496-.248.912-.25.416-.683.651l-2.072 1.13q-.286.148-.571.148-.497 0-.844-.347-.348-.347-.348-.844V6.563q0-.62.33-1.19.328-.571.874-.881L11.07.285q.248-.136.534-.21.285-.075.57-.075.211 0 .38.031.166.031.364.093l6.888 1.899q.384.11.7.329.317.217.547.52.23.305.353.67.125.367.125.764zm-1.588 15.363V4.306q0-.273-.16-.478-.163-.204-.423-.28l-3.388-.93q-.397-.111-.794-.23-.397-.117-.794-.216v19.68l4.976-1.427q.26-.074.422-.28.161-.204.161-.477z"/></svg></span></div></div>
-      </div>
-      <div class="container hero__inner">
-        <div class="hero-stagger">
-          <span class="badge"><span class="dot" aria-hidden="true"></span> Available for new projects</span>
-          <h1>Hi, I'm<br><span class="hero__name text-gradient glow-text hero-split">Maarten de Klerk</span></h1>
-          <p class="hero__type" data-typewriter data-words='["UI/UX Designer","Web Developer","Creative Developer","Website Builder"]'>
-            <span class="tw-text"></span><span class="tw-cursor" aria-hidden="true"></span>
-          </p>
-          <p class="hero__body">Brand and web for small businesses in Limburg. I design your visual identity and build the website to match, from first sketch to launch.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="projects.html">View my work
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="contact.html">Get in touch</a>
-          </div>
-          <div class="hero__social">
-            <a class="icon-btn tip" data-tip="GitHub" href="https://github.com/MaartenDeKlerkPXL" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-            </a>
-            <a class="icon-btn tip" data-tip="LinkedIn" href="https://www.linkedin.com/in/maarten-deklerk0123/" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            </a>
-            <a class="icon-btn tip" data-tip="Email" href="mailto:maartendeklerk2002@gmail.com" aria-label="Email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </a>
-          </div>
+  <main id="inhoud" tabindex="-1">
+    <!-- ============ Hero ============ -->
+    <section class="hero hero--home" aria-labelledby="hero-titel">
+      <div class="kolommen" aria-hidden="true"><div class="wrap raster"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="wrap">
+        <div class="hero__kopblok">
+          <div class="hero__marge redline" aria-hidden="true"><span></span></div>
+          <h1 id="hero-titel" class="band-kop hero__kop" data-band data-cap="eerste">
+            <span class="band-kop__regel"><span class="band-kop__tekst">Maarten</span></span>
+            <span class="band-kop__regel"><span class="band-kop__tekst">de Klerk</span></span>
+          </h1>
+          <p class="hero__spec redline" aria-hidden="true">Archivo ExtraBold<br />232 / 204, tracking −5%</p>
         </div>
-      </div>
-      <a class="scroll-cue" href="#what" aria-label="Scroll down">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
-    </section>
 
-    <section class="section" id="what">
-      <div class="container">
-        <div class="section-head" data-reveal="fade-up">
-          <span class="eyebrow">What I do</span>
-          <h2>Design &amp; development,<br>under one roof</h2>
-        </div>
-        <div class="grid grid-3">
-          <article class="card feature-card" data-reveal="scale-in" data-delay="0">
-            <div class="feature-card__icon" aria-hidden="true">🎨</div>
-            <h3>UI/UX Design</h3>
-            <p>Intuitive interfaces from wireframe to finished design.</p>
-          </article>
-          <article class="card feature-card" data-reveal="scale-in" data-delay="120">
-            <div class="feature-card__icon" aria-hidden="true">💻</div>
-            <h3>Web Development</h3>
-            <p>Custom websites for small businesses, mobile-first and fast.</p>
-          </article>
-          <article class="card feature-card" data-reveal="scale-in" data-delay="240">
-            <div class="feature-card__icon" aria-hidden="true">🖌️</div>
-            <h3>Brand &amp; Visual</h3>
-            <p>Strong visual identities, logos and digital illustrations.</p>
-          </article>
+        <div class="hero__onder raster">
+          <div class="hero__intro">
+            <p class="lead">UI/UX designer and web developer in Limburg.</p>
+            <p class="tekst">I design your visual identity and build the website to match, from first sketch to launch.</p>
+            <div class="knoprij">
+              <a class="knop" href="/en/projects.html">View my work</a>
+              <a class="link" href="/en/contact.html">Get in touch</a>
+            </div>
+          </div>
+          <div class="hero__zij">
+            <p class="status">Available for new projects</p>
+            <ul class="hero__sociaal">
+              <li><a href="https://github.com/MaartenDeKlerkPXL" rel="me noopener">GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/maarten-deklerk0123/" rel="me noopener">LinkedIn</a></li>
+              <li><a href="mailto:maartendeklerk2002@gmail.com">Email</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--tight">
-      <div class="container">
-        <div class="section-head" data-reveal="fade-up">
-          <span class="eyebrow">Featured work</span>
-          <h2>Recent projects</h2>
+    <!-- ============ Wat ik doe ============ -->
+    <section class="sectie doe" aria-labelledby="doe-titel">
+      <div class="sectie__gids" aria-hidden="true"><span class="sectie__gids-label">What I do</span></div>
+      <div class="wrap">
+        <div class="raster sectie__kop">
+          <h2 id="doe-titel" class="h2 doe__titel">Design and development under one roof.</h2>
+          <div class="doe__intro">
+            <p class="tekst">One point of contact for your visual identity and your website. What we design together, I build myself, from first sketch to launch.</p>
+            <a class="link" href="/en/about.html">More about me</a>
+          </div>
         </div>
-        <div class="project-grid">
-          <div class="reveal-wrap" data-reveal="fade-up" data-delay="0">
-            <a class="project-card tilt" data-tilt href="https://www.figma.com/proto/8naGKoPp9s6wzw9ctjrkT6/Campus-karting-App---portfolio?node-id=1-863&viewport=198%2C214%2C0.26&t=KV0E3e67MBYP3A11-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A863&page-id=0%3A1" target="_blank" rel="noopener">
-              <div class="project-card__media">
+
+        <div class="tijdlijn redline" aria-hidden="true">
+          <span class="tijdlijn__stap tijdlijn__stap--1">1 Identity</span>
+          <span class="tijdlijn__stap tijdlijn__stap--2">2 Design</span>
+          <span class="tijdlijn__stap tijdlijn__stap--3">3 Launch</span>
+          <span class="tijdlijn__eind">from first sketch to launch</span>
+        </div>
+
+        <!-- Gedeelde vlaai voor de illustraties van de fictieve klant "Bakkerij Vos" -->
+        <svg width="0" height="0" class="visueel-verborgen" aria-hidden="true" focusable="false">
+          <symbol id="vlaai" viewBox="0 0 112 112">
+            <circle cx="56" cy="56" r="56" fill="#FFC933" />
+            <path d="M37.6 7.9 7.9 37.6M71.8 7 7 71.8M92.4 19.6l-72.8 72.8M105 40.2 40.2 105M104.1 74.4l-29.7 29.7M7.9 74.4l29.7 29.7M7 40.2 71.8 105M19.6 19.6l72.8 72.8M40.2 7 105 71.8M74.4 7.9l29.7 29.7" stroke="#F7F7F3" stroke-width="6.16" stroke-linejoin="round" />
+            <circle cx="56" cy="56" r="53.2" fill="none" stroke="#C98B45" stroke-width="5.6" />
+          </symbol>
+        </svg>
+
+        <ol class="raster diensten">
+          <li class="dienst">
+            <svg class="dienst__beeld" viewBox="0 0 421.33 320" aria-hidden="true" focusable="false">
+              <circle class="r-stroke" cx="106" cy="116" r="74" fill="none" stroke-dasharray="3.5 3" />
+              <path class="r-stroke" d="M14 116h184M106 24v184" stroke-width="0.8" />
+              <use href="#vlaai" x="50" y="60" width="112" height="112" />
+              <text class="r-label" x="152" y="41.7">⌀ 112</text>
+              <text class="r-ink" x="206" y="108.7" font-size="38" font-weight="800" letter-spacing="-1.52">Bakkerij</text>
+              <text class="r-ink" x="206" y="144.7" font-size="38" font-weight="800" letter-spacing="-1.52">Vos</text>
+              <text class="r-label" x="208" y="167.7">Archivo ExtraBold</text>
+              <rect class="r-highlight" x="28" y="222" width="56" height="56" />
+              <rect x="96" y="222" width="56" height="56" fill="#C98B45" />
+              <rect x="164.5" y="222.5" width="55" height="55" fill="#121212" class="r-stroke-ink" />
+              <text class="r-label" x="28" y="293.7">Accent</text>
+              <text class="r-label" x="96" y="293.7">#C98B45</text>
+              <text class="r-label" x="164" y="293.7">#121212</text>
+              <text class="r-ink" x="308.3" y="267.4" font-size="64" font-weight="800" letter-spacing="-2.56">Aa</text>
+            </svg>
+            <h3 class="h3">Brand &amp; Visual</h3>
+            <p class="dienst__tekst">Strong visual identities, logos and digital illustrations.</p>
+            <p class="meta">Illustrator, Photoshop, InDesign, After Effects</p>
+          </li>
+          <li class="dienst">
+            <svg class="dienst__beeld" viewBox="0 0 421.33 320" aria-hidden="true" focusable="false">
+              <rect class="r-stroke" x="36.6" y="28.6" width="148.8" height="242.8" rx="14" fill="none" stroke-width="1.2" />
+              <rect class="r-stroke" x="50.5" y="58.5" width="121" height="77" fill="none" />
+              <path class="r-stroke" d="M50.4 58.4l122 78M172.4 58.4l-122 78" stroke-width="0.8" />
+              <path class="r-stroke" d="M51 157h96M51 171h76M51 193h106M51 205h86" stroke-width="2" />
+              <rect class="r-stroke" x="50.6" y="228.6" width="68.8" height="24.8" fill="none" stroke-width="1.2" />
+              <path class="r-stroke" d="M196.6 150.6h28M218.6 155.6l6-5-6-5" stroke-width="1.2" fill="none" />
+              <rect x="234.5" y="28.5" width="149" height="243" rx="14" fill="#fff" stroke="rgba(18,18,18,.12)" />
+              <rect x="248" y="58" width="122" height="78" rx="6" fill="#C98B45" />
+              <use href="#vlaai" x="281" y="69" width="56" height="56" />
+              <text x="248" y="161.8" fill="#121212" font-size="16" font-weight="800" letter-spacing="-0.32">Fresh vlaai,</text>
+              <text x="248" y="178.8" fill="#121212" font-size="16" font-weight="800" letter-spacing="-0.32">every day.</text>
+              <rect x="248" y="192" width="110" height="5" rx="2" fill="rgba(18,18,18,.25)" />
+              <rect x="248" y="204" width="90" height="5" rx="2" fill="rgba(18,18,18,.25)" />
+              <rect class="r-highlight" x="248" y="228" width="70" height="26" />
+              <text x="265" y="243.7" fill="#121212" font-size="11" font-weight="600">Order</text>
+              <path class="r-stroke" d="M234.5 266.5h14M234.5 262.5v8M248.5 262.5v8" />
+              <text class="r-label" x="252" y="268.8" font-size="10">16</text>
+              <text class="r-label" x="36" y="291.7">Wireframe</text>
+              <text class="r-label" x="234" y="291.7">Design</text>
+            </svg>
+            <h3 class="h3">UI/UX Design</h3>
+            <p class="dienst__tekst">Intuitive interfaces from wireframe to finished design.</p>
+            <p class="meta">Figma</p>
+          </li>
+          <li class="dienst">
+            <svg class="dienst__beeld" viewBox="0 0 421.33 320" aria-hidden="true" focusable="false">
+              <clipPath id="browser-clip"><rect x="28" y="56" width="300" height="196" rx="8" /></clipPath>
+              <rect x="28.5" y="56.5" width="299" height="195" rx="8" fill="#fff" stroke="rgba(18,18,18,.12)" />
+              <rect x="28" y="56" width="300" height="24" fill="rgba(18,18,18,.05)" clip-path="url(#browser-clip)" />
+              <circle cx="41" cy="68" r="3" fill="rgba(18,18,18,.25)" />
+              <circle cx="52" cy="68" r="3" fill="rgba(18,18,18,.25)" />
+              <circle cx="63" cy="68" r="3" fill="rgba(18,18,18,.25)" />
+              <rect x="118" y="62" width="120" height="12" rx="6" fill="rgba(18,18,18,.08)" />
+              <text x="46" y="120.7" fill="#121212" font-size="20" font-weight="800" letter-spacing="-0.5">Fresh vlaai,</text>
+              <text x="46" y="140.7" fill="#121212" font-size="20" font-weight="800" letter-spacing="-0.5">every day.</text>
+              <rect x="46" y="158" width="110" height="5" rx="2" fill="rgba(18,18,18,.25)" />
+              <rect x="46" y="170" width="90" height="5" rx="2" fill="rgba(18,18,18,.25)" />
+              <rect class="r-highlight" x="46" y="192" width="70" height="24" />
+              <text x="63" y="206.7" fill="#121212" font-size="11" font-weight="600">Order</text>
+              <rect x="178" y="96" width="132" height="120" rx="4" fill="#C98B45" />
+              <use href="#vlaai" x="210" y="122" width="68" height="68" />
+              <path class="r-stroke" d="M28.5 42.5h300M28.5 38.5v8M328.5 38.5v8" />
+              <text class="r-label" x="165.5" y="35.7">1440</text>
+              <rect x="300" y="128" width="92" height="170" rx="16" fill="#121212" />
+              <rect x="305" y="133" width="82" height="160" rx="12" fill="#fff" />
+              <rect x="312" y="146" width="68" height="52" rx="4" fill="#C98B45" />
+              <use href="#vlaai" x="330" y="156" width="32" height="32" />
+              <text x="312" y="216.3" fill="#121212" font-size="10" font-weight="800" letter-spacing="-0.2">Fresh vlaai,</text>
+              <text x="312" y="226.3" fill="#121212" font-size="10" font-weight="800" letter-spacing="-0.2">every day.</text>
+              <rect x="312" y="236" width="56" height="4" rx="2" fill="rgba(18,18,18,.25)" />
+              <rect class="r-highlight" x="312" y="252" width="44" height="16" />
+              <text class="r-label" x="337" y="121.7">375</text>
+              <rect x="28" y="270" width="55" height="22" fill="#121212" />
+              <circle cx="41.5" cy="281" r="3.5" fill="#FFC933" />
+              <text x="51" y="284.7" fill="#EEEEEA" font-size="11" font-weight="600">Live</text>
+            </svg>
+            <h3 class="h3">Web Development</h3>
+            <p class="dienst__tekst">Custom websites for small businesses, mobile-first and fast.</p>
+            <p class="meta">HTML, CSS, JavaScript, Three.js</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Recente projecten ============ -->
+    <section class="sectie werk" aria-labelledby="werk-titel">
+      <div class="sectie__gids" aria-hidden="true"><span class="sectie__gids-label">Featured work</span></div>
+      <div class="wrap">
+        <div class="werk__kop">
+          <h2 id="werk-titel" class="h2">Recent projects</h2>
+          <a class="link werk__alle" href="/en/projects.html">All projects</a>
+        </div>
+
+        <div class="raster werk__raster">
+          <article class="project project--groot">
+            <div class="beeld beeld--bn">
+              <div class="beeld__maat maat redline" aria-hidden="true"><span>1280</span></div>
+              <div class="browser">
+                <div class="browser__balk" aria-hidden="true"><i></i><i></i><i></i></div>
                 <picture>
-                  <source srcset="../assets/campuskartingapp.webp" type="image/webp" />
-                  <img src="../assets/campuskartingapp.png" alt="Campus Karting mobile app" loading="lazy" width="393" height="600" />
+                  <source type="image/avif" srcset="/assets/img/brightnews-640.avif 640w, /assets/img/brightnews-1280.avif 1280w" sizes="(min-width: 1024px) 45vw, 90vw" />
+                  <source type="image/webp" srcset="/assets/img/brightnews-640.webp 640w, /assets/img/brightnews-1280.webp 1280w" sizes="(min-width: 1024px) 45vw, 90vw" />
+                  <img src="/assets/img/brightnews-1280.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="BrightNews homepage with today's stories" />
                 </picture>
-                <div class="project-card__overlay"><span>View project
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
               </div>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-card__cat">Mobile App · UI/UX</span><span class="project-card__year">2026</span></div>
-                <h3>Campus Karting App</h3>
-                <p>Live lap times, standings and heat booking — all in one sharp app.</p>
-              </div>
-              <span class="tilt__glare" aria-hidden="true"></span>
-            </a>
-          </div>
-          <div class="reveal-wrap" data-reveal="fade-up" data-delay="120">
-            <a class="project-card tilt" data-tilt href="https://www.figma.com/proto/uVIVMtHAuVKpu4QCEdKCjQ/WPL2--Karting-Genk?node-id=2157-5604&viewport=-2233%2C155%2C0.11&t=IGvo1Y5aUlt6CcJ2-1&scaling=min-zoom&content-scaling=fixed&page-id=2157%3A5503" target="_blank" rel="noopener">
-              <div class="project-card__media">
+            </div>
+            <div class="bijschrift">
+              <h3 class="bijschrift__titel"><a href="/en/cases/brightnews.html">BrightNews news portal</a></h3>
+              <p class="meta">2025, Own product</p>
+              <p class="bijschrift__tekst">My own news platform with only good news, selected by AI and summarised briefly in five languages.</p>
+            </div>
+          </article>
+
+          <article class="project project--klein">
+            <div class="beeld beeld--jpj">
+              <div class="browser">
+                <div class="browser__balk" aria-hidden="true"><i></i><i></i><i></i></div>
                 <picture>
-                  <source srcset="../assets/campuskarting-web.webp" type="image/webp" />
-                  <img src="../assets/campuskarting-web.png" alt="Campus Karting website" loading="lazy" width="760" height="1150" />
+                  <source type="image/avif" srcset="/assets/img/jpj-fotografie-640.avif 640w, /assets/img/jpj-fotografie-1100.avif 1100w" sizes="(min-width: 1024px) 32vw, 90vw" />
+                  <source type="image/webp" srcset="/assets/img/jpj-fotografie-640.webp 640w, /assets/img/jpj-fotografie-1100.webp 1100w" sizes="(min-width: 1024px) 32vw, 90vw" />
+                  <img src="/assets/img/jpj-fotografie-1100.jpg" width="1100" height="550" loading="lazy" decoding="async" alt="JPJ Fotografie homepage" />
                 </picture>
-                <div class="project-card__overlay"><span>View project
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
               </div>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-card__cat">Web Development</span><span class="project-card__year">2026</span></div>
-                <h3>Campus Karting Website</h3>
-                <p>A modern web platform with intuitive booking and a sharp sporty aesthetic.</p>
-              </div>
-              <span class="tilt__glare" aria-hidden="true"></span>
-            </a>
-          </div>
-          <div class="reveal-wrap" data-reveal="fade-up" data-delay="240">
-            <a class="project-card tilt" data-tilt href="https://Brightnews.online" target="_blank" rel="noopener">
-              <div class="project-card__media">
+            </div>
+            <div class="bijschrift">
+              <h3 class="bijschrift__titel"><a href="/en/cases/jpj-fotografie.html">JPJ Fotografie</a></h3>
+              <p class="meta">2025, Web design and development</p>
+              <p class="bijschrift__tekst">Portfolio site for a photographer from South Limburg, with portraits, weddings and family shoots.</p>
+            </div>
+          </article>
+
+          <article class="project project--klein">
+            <div class="beeld beeld--ck">
+              <div class="browser">
+                <div class="browser__balk" aria-hidden="true"><i></i><i></i><i></i></div>
                 <picture>
-                  <source srcset="../assets/brightnews.webp" type="image/webp" />
-                  <img src="../assets/brightnews.png" alt="BrightNews news portal" loading="lazy" width="602" height="910" />
+                  <source type="image/avif" srcset="/assets/img/campus-karting-640.avif 640w, /assets/img/campus-karting-760.avif 760w" sizes="(min-width: 1024px) 32vw, 90vw" />
+                  <source type="image/webp" srcset="/assets/img/campus-karting-640.webp 640w, /assets/img/campus-karting-760.webp 760w" sizes="(min-width: 1024px) 32vw, 90vw" />
+                  <img src="/assets/img/campus-karting-760.jpg" width="760" height="475" loading="lazy" decoding="async" alt="Campus Karting homepage" />
                 </picture>
-                <div class="project-card__overlay"><span>View project
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
               </div>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-card__cat">Web Development</span><span class="project-card__year">2025</span></div>
-                <h3>BrightNews</h3>
-                <p>News portal with a fresh, clean aesthetic and built-in sentiment analysis.</p>
+            </div>
+            <div class="bijschrift">
+              <h3 class="bijschrift__titel"><a href="/en/cases/campus-karting.html">Campus Karting</a></h3>
+              <p class="meta">2026, Website and mobile app</p>
+              <p class="bijschrift__tekst">Web platform with a booking system and an app with live lap times and standings.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BrightNews, eigen product ============ -->
+    <section class="sectie bn" aria-labelledby="bn-titel">
+      <div class="sectie__gids" aria-hidden="true"><span class="sectie__gids-label">Own product</span></div>
+      <div class="wrap raster bn__raster">
+        <div class="bn__tekst">
+          <h2 id="bn-titel" class="h2">Good news,<br />every day.</h2>
+          <p class="tekst bn__intro">BrightNews is my own news platform. Every day it gathers news about what is going well in the world, from reliable sources, and summarises it briefly in five languages. Brand, design and code are my own work.</p>
+
+          <ol class="stappen bn__stappen">
+            <li><span class="stappen__nr" aria-hidden="true">1</span><div><h3>Gather</h3><p>A program collects stories from reliable sources every day.</p></div></li>
+            <li><span class="stappen__nr" aria-hidden="true">2</span><div><h3>Assess</h3><p>AI gives every story a score from 0 to 10.</p></div></li>
+            <li><span class="stappen__nr" aria-hidden="true">3</span><div><h3>Publish</h3><p>Only 8 or higher goes online, summarised briefly in five languages.</p></div></li>
+          </ol>
+
+          <figure class="schaal">
+            <figcaption class="label">Good-news score</figcaption>
+            <div class="schaal__as" aria-hidden="true">
+              <span class="schaal__bereik"></span>
+              <span class="schaal__drempel"><span>threshold 8</span></span>
+              <ol class="schaal__ticks"><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li></ol>
+            </div>
+            <p class="visueel-verborgen">Scale from 0 to 10; only stories with a score of 8 or higher are published.</p>
+          </figure>
+
+          <dl class="feiten bn__feiten">
+            <div><dt>languages</dt><dd>5</dd></div>
+            <div><dt>topics</dt><dd>6</dd></div>
+            <div><dt>minimum score</dt><dd>8+</dd></div>
+          </dl>
+
+          <div class="knoprij">
+            <a class="knop" href="https://brightnews.online/" rel="noopener">View BrightNews</a>
+            <a class="link" href="/en/cases/brightnews.html">Read the case</a>
+          </div>
+        </div>
+
+        <div class="laptop" data-laptop aria-hidden="true">
+          <div class="laptop__stage">
+            <span class="laptop__gloed"></span>
+            <picture class="laptop__poster">
+              <source type="image/webp" srcset="/assets/img/laptop-poster.webp" />
+              <img src="/assets/img/laptop-poster.png" width="1200" height="1200" alt="" loading="lazy" decoding="async" />
+            </picture>
+            <canvas class="laptop__canvas"></canvas>
+          </div>
+          <div class="laptop__scrubber redline">
+            <div class="laptop__as"><span class="laptop__voortgang"></span></div>
+            <span class="laptop__kf laptop__kf--0"><i></i>0%</span>
+            <span class="laptop__kf laptop__kf--45"><i></i>45%</span>
+            <span class="laptop__kf laptop__kf--100"><i></i>100%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Waar ik mee werk (sticky) ============ -->
+    <section class="sectie tools" aria-labelledby="tools-titel" data-tools>
+      <div class="tools__baan">
+        <div class="tools__plak">
+          <div class="sectie__gids" aria-hidden="true"><span class="sectie__gids-label">What I work with</span></div>
+          <div class="wrap raster tools__raster">
+            <div class="tools__links">
+              <h2 id="tools-titel" class="h2">What I work with.</h2>
+              <ol class="tools__stappen" aria-hidden="true">
+                <li data-stap="0"><span class="tools__stapnaam">Design</span><span class="tools__aantal">6 tools</span></li>
+                <li data-stap="1"><span class="tools__stapnaam">Development</span><span class="tools__aantal">5 tools</span></li>
+                <li data-stap="2"><span class="tools__stapnaam">Approach</span><span class="tools__aantal">6 focus points</span></li>
+              </ol>
+            </div>
+
+            <div class="tools__groepen">
+              <div class="tools__groep" data-groep="0">
+                <h3 class="tools__groeptitel">Design</h3>
+                <ul class="tegels">
+                  <li class="tegel"><span class="tegel__logo" aria-hidden="true"><svg><use href="/assets/img/iconen.svg#figma" /></svg></span><h4>Figma</h4><p>Interfaces and prototypes</p></li>
+                  <!-- TODO: officiële Adobe-iconen staan niet in Simple Icons (op verzoek van Adobe verwijderd). Lettermerk als neutrale vervanging; vervang alleen met toestemming/volgens Adobe-richtlijnen. -->
+                  <li class="tegel"><span class="tegel__logo tegel__logo--letters" aria-hidden="true">Ai</span><h4>Illustrator</h4><p>Logos and illustrations</p></li>
+                  <li class="tegel"><span class="tegel__logo tegel__logo--letters" aria-hidden="true">Ps</span><h4>Photoshop</h4><p>Image editing</p></li>
+                  <li class="tegel"><span class="tegel__logo tegel__logo--letters" aria-hidden="true">Ae</span><h4>After Effects</h4><p>Motion design</p></li>
+                  <li class="tegel"><span class="tegel__logo tegel__logo--letters" aria-hidden="true">Id</span><h4>InDesign</h4><p>Print and layout</p></li>
+                  <li class="tegel"><span class="tegel__logo" aria-hidden="true"><svg><use href="/assets/img/iconen.svg#blender" /></svg></span><h4>Blender</h4><p>3D visuals</p></li>
+                </ul>
               </div>
-              <span class="tilt__glare" aria-hidden="true"></span>
-            </a>
-          </div>
-        </div>
-        <div class="center" style="margin-top: var(--sp-5)" data-reveal="fade-up">
-          <a class="link-arrow" href="projects.html">View all projects
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section--tight" style="padding-block: var(--sp-6)">
-      <div class="marquee marquee--left marquee-mask">
-        <div class="marquee__track">
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg></span>HTML</span>
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg></span>CSS</span>
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg></span>JavaScript</span>
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"/></svg></span>Three.js</span>
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></span>Figma</span>
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg></span>Illustrator</span>
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg></span>Photoshop</span>
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></svg></span>After Effects</span>
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span>Blender</span>
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.25.3C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm11.31 5.13h2.03c.05-.01.09.03.1.07v9.54c0 .18.01.38.02.6.02.21.03.41.04.58 0 .07-.03.13-.1.16-.52.22-1.07.38-1.63.48-.5.09-1.02.14-1.54.14-.74.01-1.48-.14-2.15-.45-.63-.29-1.15-.77-1.51-1.36-.37-.61-.55-1.37-.55-2.28-.01-.74.18-1.47.55-2.11.38-.65.93-1.19 1.59-1.55.7-.39 1.54-.58 2.53-.58.05 0 .12 0 .21.01s.19.01.31.02V5.54c0-.07.03-.11.1-.11zm-8.93.86h1.95c.06-.01.12.03.13.1.01.01.01.02.01.03v10.26c0 .11-.05.16-.14.16H6.62c-.09 0-.13-.05-.13-.16V6.42c0-.09.05-.13.14-.13zm8.23 4.24c-.39 0-.78.08-1.13.26-.34.17-.63.42-.85.74-.22.32-.33.75-.33 1.27-.01.35.05.7.17 1.03.1.27.25.51.45.71.19.18.42.32.68.4.27.09.55.13.83.13.15 0 .29-.01.42-.02.13.01.25-.01.36-.05v-4.4c-.09-.02-.18-.04-.27-.05-.11-.01-.22-.02-.33-.02z"/></svg></span>InDesign</span>
-          <span class="skill-pill"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></span>GitHub</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg></span>HTML</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg></span>CSS</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg></span>JavaScript</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"/></svg></span>Three.js</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></span>Figma</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg></span>Illustrator</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg></span>Photoshop</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></svg></span>After Effects</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span>Blender</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.25.3C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm11.31 5.13h2.03c.05-.01.09.03.1.07v9.54c0 .18.01.38.02.6.02.21.03.41.04.58 0 .07-.03.13-.1.16-.52.22-1.07.38-1.63.48-.5.09-1.02.14-1.54.14-.74.01-1.48-.14-2.15-.45-.63-.29-1.15-.77-1.51-1.36-.37-.61-.55-1.37-.55-2.28-.01-.74.18-1.47.55-2.11.38-.65.93-1.19 1.59-1.55.7-.39 1.54-.58 2.53-.58.05 0 .12 0 .21.01s.19.01.31.02V5.54c0-.07.03-.11.1-.11zm-8.93.86h1.95c.06-.01.12.03.13.1.01.01.01.02.01.03v10.26c0 .11-.05.16-.14.16H6.62c-.09 0-.13-.05-.13-.16V6.42c0-.09.05-.13.14-.13zm8.23 4.24c-.39 0-.78.08-1.13.26-.34.17-.63.42-.85.74-.22.32-.33.75-.33 1.27-.01.35.05.7.17 1.03.1.27.25.51.45.71.19.18.42.32.68.4.27.09.55.13.83.13.15 0 .29-.01.42-.02.13.01.25-.01.36-.05v-4.4c-.09-.02-.18-.04-.27-.05-.11-.01-.22-.02-.33-.02z"/></svg></span>InDesign</span>
-          <span class="skill-pill" aria-hidden="true"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></span>GitHub</span>
-        </div>
-      </div>
-      <div class="marquee marquee--right marquee-mask" style="margin-top: var(--sp-2)">
-        <div class="marquee__track">
-          <span class="skill-pill">Creative · Precise · Mobile-first</span>
-          <span class="skill-pill">Pixel-perfect design</span>
-          <span class="skill-pill">Performance &amp; SEO</span>
-          <span class="skill-pill">Accessibility</span>
-          <span class="skill-pill">Micro-interactions</span>
-          <span class="skill-pill">Responsive design</span>
-          <span class="skill-pill" aria-hidden="true">Creative · Precise · Mobile-first</span>
-          <span class="skill-pill" aria-hidden="true">Pixel-perfect design</span>
-          <span class="skill-pill" aria-hidden="true">Performance &amp; SEO</span>
-          <span class="skill-pill" aria-hidden="true">Accessibility</span>
-          <span class="skill-pill" aria-hidden="true">Micro-interactions</span>
-          <span class="skill-pill" aria-hidden="true">Responsive design</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--tight">
-      <div class="container">
-        <div class="counters">
-          <div data-reveal="fade-up" data-delay="0">
-            <div class="counter__num"><span data-counter="true" data-target="15" data-live-stat="projects">15</span>+</div>
-            <div class="counter__label">Projects completed</div>
-          </div>
-          <div data-reveal="fade-up" data-delay="120">
-            <div class="counter__num"><span data-counter="true" data-target="5" data-live-stat="years">5</span>+</div>
-            <div class="counter__label">Years experience</div>
-          </div>
-          <div data-reveal="fade-up" data-delay="240">
-            <div class="counter__num"><span data-counter="true" data-target="11">11</span>+</div>
-            <div class="counter__label">Skills &amp; tools</div>
+              <div class="tools__groep" data-groep="1">
+                <h3 class="tools__groeptitel">Development</h3>
+                <ul class="tegels">
+                  <li class="tegel"><span class="tegel__logo" aria-hidden="true"><svg><use href="/assets/img/iconen.svg#html" /></svg></span><h4>HTML</h4><p>Structure</p></li>
+                  <li class="tegel"><span class="tegel__logo" aria-hidden="true"><svg><use href="/assets/img/iconen.svg#css" /></svg></span><h4>CSS</h4><p>Styling and animation</p></li>
+                  <li class="tegel"><span class="tegel__logo" aria-hidden="true"><svg><use href="/assets/img/iconen.svg#javascript" /></svg></span><h4>JavaScript</h4><p>Interaction</p></li>
+                  <li class="tegel"><span class="tegel__logo" aria-hidden="true"><svg><use href="/assets/img/iconen.svg#threejs" /></svg></span><h4>Three.js</h4><p>3D on the web</p></li>
+                  <li class="tegel"><span class="tegel__logo" aria-hidden="true"><svg><use href="/assets/img/iconen.svg#github" /></svg></span><h4>GitHub</h4><p>Version control</p></li>
+                  <li class="tegel tegel--verder" aria-hidden="true">
+                    <svg class="tegel__pijl" viewBox="0 0 12 30"><path d="M6 1v27M1 23l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    <p>Keep scrolling for<br />my approach</p>
+                  </li>
+                </ul>
+              </div>
+              <div class="tools__groep" data-groep="2">
+                <h3 class="tools__groeptitel">Approach</h3>
+                <ul class="tegels">
+                  <li class="tegel">
+                    <span class="tegel__logo" aria-hidden="true">
+                      <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="none" class="t-ring" stroke-width="4" /><circle cx="28" cy="28" r="25" fill="none" class="t-score" stroke-width="4" transform="rotate(-90 28 28)" /><text x="28" y="33" text-anchor="middle" class="t-ink" font-size="15" font-weight="800" letter-spacing="-0.3">100</text></svg>
+                    </span>
+                    <h4>Performance &amp; SEO</h4><p>Fast and easy to find</p>
+                  </li>
+                  <li class="tegel">
+                    <span class="tegel__logo tegel__logo--breed" aria-hidden="true"><span class="t-aa">Aa</span><span class="t-label">16,1 : 1</span></span>
+                    <h4>Accessibility</h4><p>Readable for everyone</p>
+                  </li>
+                  <li class="tegel">
+                    <span class="tegel__logo tegel__logo--breed" aria-hidden="true">
+                      <svg viewBox="0 0 92 56" width="92" height="56"><rect x="0" y="4" width="28" height="52" rx="6" class="t-ink-fill" /><rect x="4" y="12" width="20" height="6" class="t-hl" /><path d="M30 30h6" class="t-markup" /><rect x="38.5" y="16.5" width="51" height="39" fill="none" class="t-markup" stroke-dasharray="3 2" /></svg>
+                    </span>
+                    <h4>Mobile-first</h4><p>Your phone comes first</p>
+                  </li>
+                  <li class="tegel">
+                    <span class="tegel__logo tegel__logo--breed" aria-hidden="true">
+                      <svg viewBox="0 0 92 56" width="92" height="56"><g class="t-pix-zacht"><rect x="0" y="0" width="13" height="13" /><rect x="0" y="14" width="13" height="13" /><rect x="0" y="28" width="13" height="13" /><rect x="14" y="0" width="13" height="13" /><rect x="14" y="14" width="13" height="13" /><rect x="28" y="0" width="13" height="13" /><rect x="28" y="42" width="13" height="13" /><rect x="42" y="28" width="13" height="13" /><rect x="42" y="42" width="13" height="13" /></g><g class="t-ink-fill"><rect x="0" y="42" width="13" height="13" /><rect x="14" y="28" width="13" height="13" /><rect x="14" y="42" width="13" height="13" /><rect x="28" y="14" width="13" height="13" /><rect x="28" y="28" width="13" height="13" /><rect x="42" y="0" width="13" height="13" /><rect x="42" y="14" width="13" height="13" /></g><text x="66" y="30" class="t-label-svg">800%</text></svg>
+                    </span>
+                    <h4>Pixel-perfect</h4><p>Sharp down to the pixel</p>
+                  </li>
+                  <li class="tegel">
+                    <span class="tegel__logo tegel__logo--breed" aria-hidden="true">
+                      <svg viewBox="0 0 110 56" width="110" height="56"><rect x="0" y="14" width="60" height="28" rx="14" class="t-hl" /><circle cx="14" cy="28" r="11" class="t-spoor" opacity=".25" /><circle cx="30" cy="28" r="11" class="t-spoor" opacity=".5" /><circle cx="46" cy="28" r="11" class="t-knop" /><text x="70" y="32" class="t-label-svg">200 ms</text></svg>
+                    </span>
+                    <h4>Micro-interactions</h4><p>Animation with a purpose</p>
+                  </li>
+                  <li class="tegel">
+                    <span class="tegel__logo tegel__logo--breed" aria-hidden="true">
+                      <svg viewBox="0 0 118 56" width="118" height="56"><rect x="0.5" y="8.5" width="59" height="39" fill="none" class="t-markup" /><rect x="66.5" y="12.5" width="27" height="35" fill="none" class="t-markup" /><rect x="100.5" y="20.5" width="15" height="27" fill="none" class="t-markup" /></svg>
+                    </span>
+                    <h4>Responsive design</h4><p>Right on every screen</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="cta-banner float-glow" data-reveal="rise-up">
-          <div class="cta-banner__inner hero-stagger">
-            <h2>Ready to get started?</h2>
-            <p>From first idea to live website — let me know what you have in mind.</p>
-            <a class="btn btn--ghost btn--lg" href="contact.html">Get in touch
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
+    <!-- ============ Cijfers ============ -->
+    <section class="cijfers" aria-label="In numbers">
+      <div class="wrap">
+        <dl class="raster cijfers__lijst" data-band data-band-x="geen" data-cap="eerste">
+          <div class="cijfer"><dt>Projects completed</dt><dd class="band-kop__regel"><span class="band-kop__tekst">15+</span></dd></div>
+          <div class="cijfer"><dt>Years of experience</dt><dd><span data-optisch>5+</span></dd></div>
+          <div class="cijfer"><dt>Skills &amp; tools</dt><dd><span data-optisch>11+</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" aria-labelledby="cta-titel">
+      <div class="wrap">
+        <h2 id="cta-titel" class="cta__kop">Ready to get started together?</h2>
+        <div class="knoprij">
+          <a class="knop" href="/en/contact.html">Get in touch</a>
+          <a class="link" href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer float-glow">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="wordmark" href="index.html"><span class="wordmark__logo" aria-hidden="true"><img class="wordmark__img wordmark__img--on-dark" src="../assets/logo/m-logo-wit.svg" alt="" width="30" height="30" /><img class="wordmark__img wordmark__img--on-light" src="../assets/logo/m-logo-zwart.svg" alt="" width="30" height="30" /></span><span class="wordmark__name">Maarten de Klerk</span></a>
-          <p>UI/UX Designer &amp; Web Developer from Nijswiller. Brand and web for small businesses in Limburg.</p>
-          <div class="footer__social">
-            <a class="icon-btn tip" data-tip="GitHub" href="https://github.com/MaartenDeKlerkPXL" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
-            <a class="icon-btn tip" data-tip="LinkedIn" href="https://www.linkedin.com/in/maarten-deklerk0123/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-            <a class="icon-btn tip" data-tip="Email" href="mailto:maartendeklerk2002@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
-          </div>
+  <!-- schil:footer -->
+  <footer class="voet">
+    <div class="wrap">
+      <div class="raster voet__raster">
+        <div class="voet__merk">
+          <a class="voet__naam" href="/en/"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span>Maarten de Klerk</span></a>
+          <p class="voet__tagline">UI/UX Designer &amp; Web Developer</p>
         </div>
-        <div>
-          <h3>Navigation</h3>
-          <div class="footer__links">
-            <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
-          </div>
+        <nav class="voet__kol voet__kol--nav" aria-label="Navigation">
+          <h2>Navigation</h2>
+          <ul><li><a href="/en/">Home</a></li><li><a href="/en/about.html">About</a></li><li><a href="/en/projects.html">Projects</a></li><li><a href="/en/contact.html">Contact</a></li><li><a href="/en/privacy.html">Privacy</a></li></ul>
+        </nav>
+        <div class="voet__kol voet__kol--contact">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a></li>
+            <li><a href="tel:+31644208005">+31 6 44208005</a></li>
+            <li>Nijswiller, the Netherlands</li>
+          </ul>
         </div>
-        <div>
-          <h3>Contact</h3>
-          <div class="footer__links">
-            <a href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a>
-            <a href="tel:+31644208005">+31 6 44208005</a>
-            <span style="color: var(--text-muted)">Nijswiller, Netherlands</span>
-          </div>
+        <div class="voet__kol voet__kol--bedrijf">
+          <h2>Company details</h2>
+          <ul>
+            <li>Maarten de Klerk</li>
+            <li>Sole proprietorship</li>
+            <li>KVK 42048341</li>
+            <li>Vossenstraat 19</li>
+            <li>6286 BW Wittem</li>
+          </ul>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span class="footer__legal">Maarten de Klerk · sole proprietorship · Chamber of Commerce (KVK) no. 42048341 · Vossenstraat 19, 6286BW Wittem, Netherlands</span>
-        <span>Made with <span class="heart">❤</span> by Maarten de Klerk · © <span data-year>2026</span></span>
-        <span>UI/UX Designer &amp; Web Developer</span>
+      <div class="voet__onder">
+        <p>© 2026 Maarten de Klerk, UI/UX Designer &amp; Web Developer</p>
+        <div class="taal" role="group" aria-label="Language"><a href="/nl/" hreflang="nl" lang="nl"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/" hreflang="en" lang="en" aria-current="true"><span class="visueel-verborgen">English: </span>EN</a></div>
       </div>
     </div>
   </footer>
-
-  <button class="scroll-top" id="scrollTop" aria-label="Back to top">
-    <svg class="scroll-top__ring" viewBox="0 0 44 44">
-      <defs>
-        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#32CD32"/>
-          <stop offset="100%" stop-color="#7BE07B"/>
-        </linearGradient>
-      </defs>
-      <rect x="2" y="2" width="40" height="40" rx="10" class="ring-track"/>
-      <rect x="2" y="2" width="40" height="40" rx="10" class="ring-fill" id="scrollRingFill"/>
-    </svg>
-    <svg class="scroll-top__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>
-  </button>
-
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
-  <script defer src="../claude%20skills/theme-toggle.js"></script>
-  <script defer src="../claude%20skills/cursor.js"></script>
-  <script defer src="../claude%20skills/magnetic.js"></script>
-  <script defer src="../claude%20skills/tilt.js"></script>
-  <script defer src="../claude%20skills/typewriter.js"></script>
-  <script defer src="../claude%20skills/reveal.js"></script>
-  <script defer src="../claude%20skills/counter.js"></script>
-  <script defer src="../claude%20skills/live-stats.js"></script>
-  <script defer src="../claude%20skills/page-transition.js"></script>
-  <script defer src="../claude%20skills/hero-cards.js"></script>
-  <script defer src="../ui/js/three-scene.js"></script>
-  <script defer src="../ui/js/animations.js"></script>
-  <script defer src="../ui/js/projects.js"></script>
-  <script defer src="../ui/js/silk-glow.js"></script>
-  <script defer src="../ui/js/main.js"></script>
+  <!-- /schil:footer -->
 </body>
 </html>

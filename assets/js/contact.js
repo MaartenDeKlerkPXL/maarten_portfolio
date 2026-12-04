@@ -64,7 +64,10 @@
 
   function toonMelding() {
     melding.textContent = "";
-    melding.appendChild(document.createTextNode("Versturen lukte niet. Mail me gerust rechtstreeks op "));
+    var en = document.documentElement.lang === "en";
+    melding.appendChild(
+      document.createTextNode(en ? "Sending didn't work. Feel free to email me directly at " : "Versturen lukte niet. Mail me gerust rechtstreeks op ")
+    );
     var a = document.createElement("a");
     a.href = "mailto:" + MAIL;
     a.textContent = MAIL;

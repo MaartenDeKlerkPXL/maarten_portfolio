@@ -1,722 +1,313 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
+<!-- Vertaling: voorstel op basis van nl/projecten.html, laten nalezen (TODO) -->
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://unpkg.com 'sha256-bsIc6P//SoFYo1DS1od1VPsWhvFCRt+s/elRqEMHSZU=' 'sha256-oR4gNsHfkxev5dmHxoPA6BW5lWsMYsch1kAU5/af6wY=' 'sha256-4nvfliBIzTAPpaXcL7Wf2KkpKMPa3QecCYOlggvidY4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="description" content="Projects by Maarten de Klerk — Campus Karting App, Campus Karting Website and BrightNews. Web, app and design." />
-  <meta name="theme-color" content="#0A0A0A" />
-  <title>Projects — Maarten de Klerk</title>
-
-  <!-- SEO: canonical, taalversies en social preview -->
+  <!-- schil:head -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bxYMt4Ufl6e9E8zeNnxGZjgXTdlrmfAIHqSBmvK0mYs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#eeeeea" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)" />
+  <script>!function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);d.className+=" js"}();</script>
+  <link rel="preload" href="/assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/nav.js" defer></script>
+  <script src="/assets/js/bands.js" defer></script>
+  <!-- /schil:head -->
+  <title>Projects, Maarten de Klerk</title>
+  <meta name="description" content="A selection of websites, apps and brands I designed and built, from first sketch to launch: BrightNews, JPJ Fotografie and Campus Karting." />
   <link rel="canonical" href="https://mdeklerk.online/en/projects.html" />
   <link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/projecten.html" />
   <link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/projects.html" />
-  <link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/nl/projecten.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_GB" />
   <meta property="og:site_name" content="Maarten de Klerk" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="Projects — Maarten de Klerk" />
-  <meta property="og:description" content="Projects by Maarten de Klerk — Campus Karting App, Campus Karting Website and BrightNews. Web, app and design." />
+  <meta property="og:title" content="Projects, Maarten de Klerk" />
+  <meta property="og:description" content="A selection of websites, apps and brands I designed and built, from first sketch to launch." />
   <meta property="og:url" content="https://mdeklerk.online/en/projects.html" />
-  <meta property="og:image" content="https://mdeklerk.online/assets/og-banner.jpg" />
+  <meta property="og:image" content="https://mdeklerk.online/assets/img/og-banner.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-
-  <script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){}</script>
-  <style id="mk-loader-css">
-/* Slash-loader tussen pagina's (kritiek, inline zodat hij bij de eerste paint al staat).
-   Paneel in var(--bg) met een groene schuine balk (14 graden) op beide randen:
-   inkomend staat hij dicht, uitgaand veegt hij van links naar rechts dicht,
-   en bij de reveal veegt hij naar rechts weg. Gedrag: claude skills/page-transition.js */
-.mk-loader{position:fixed;inset:0;z-index:99990;pointer-events:none;visibility:hidden;overflow:hidden}
-.mk-loader__panel{position:absolute;top:-12vh;bottom:-12vh;left:calc(-16vh - 60px);width:calc(100vw + 32vh + 120px);background:var(--bg);transform:translateX(calc(-100% - 90px)) skewX(-14deg);will-change:transform}
-.mk-loader__panel::before,.mk-loader__panel::after{content:"";position:absolute;top:0;bottom:0;width:22px;background:var(--accent,#32CD32);box-shadow:0 0 38px 8px rgba(50,205,50,.42)}
-.mk-loader__panel::after{right:-25px;border-right:3px solid #A8EBA8}
-.mk-loader__panel::before{left:-25px;border-left:3px solid #A8EBA8}
-.mk-loader__logo{position:absolute;left:50%;top:50%;width:56px;height:57px;margin:-28px 0 0 -28px;opacity:0;transition:opacity .25s ease}
-.mk-loader__logo svg{display:block;width:100%;height:100%;overflow:visible}
-.mk-loader__body{fill:var(--text)}
-.mk-loader__accent{fill:#32CD32;animation:mkLoaderGlow 1.1s var(--ease-in-out,ease-in-out) infinite}
-.mk-loader__knife{animation:mkLoaderKnife 1.1s var(--ease-in-out,ease-in-out) infinite}
-@keyframes mkLoaderKnife{from{transform:translateX(330px)}to{transform:translateX(-80px)}}
-@keyframes mkLoaderGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(50,205,50,0))}50%{filter:drop-shadow(0 0 9px rgba(50,205,50,.75))}}
-/* Inkomend: al dicht bij de eerste paint (class gezet door het inline script) */
-html.mk-loading .mk-loader{visibility:visible;animation:mkLoaderFailsafe .01s linear 5s forwards}
-html.mk-loading .mk-loader__panel{transform:translateX(0) skewX(-14deg)}
-html.mk-loading .mk-loader__logo{opacity:1}
-html.mk-loading #mk-intro{display:none}
-/* Uitgaand: van links naar rechts dichtvegen, dan het logo */
-.mk-loader.is-covering{visibility:visible;pointer-events:all}
-.mk-loader.is-covering .mk-loader__panel{transform:translateX(0) skewX(-14deg);transition:transform .45s var(--ease-in-out,ease-in-out)}
-.mk-loader.is-covered .mk-loader__logo{opacity:1}
-/* Reveal: naar rechts wegvegen; logo verdwijnt eerst */
-html.mk-loading .mk-loader.is-revealing .mk-loader__panel{transform:translateX(calc(100% + 90px)) skewX(-14deg);transition:transform .6s var(--ease-in-out,ease-in-out)}
-html.mk-loading .mk-loader.is-revealing .mk-loader__logo{opacity:0;transition:opacity .15s ease}
-.mk-loader.no-anim,.mk-loader.no-anim *{transition:none!important}
-/* Vangnet: hangt de JS, dan verdwijnt de loader na 5 s alsnog */
-@keyframes mkLoaderFailsafe{to{visibility:hidden;opacity:0}}
-/* Reduced motion: geen sweep, alleen een korte fade */
-@media (prefers-reduced-motion:reduce){
-.mk-loader__panel,html.mk-loading .mk-loader__panel,.mk-loader.is-covering .mk-loader__panel,html.mk-loading .mk-loader.is-revealing .mk-loader__panel{transform:none;transition:none}
-.mk-loader__panel::before,.mk-loader__panel::after{display:none}
-.mk-loader{transition:opacity .25s ease}
-html.mk-loading .mk-loader.is-revealing{opacity:0}
-.mk-loader__knife,.mk-loader__accent{animation:none}
-}
-  </style>
-  <script>try{if(sessionStorage.getItem('mk_visited')){document.documentElement.classList.add('mk-loading');window.__mkLoaderAt=performance.now();}}catch(e){}</script>
-  <!-- Zonder JavaScript: alles wat normaal via scroll-animaties binnenkomt meteen tonen -->
-  <noscript><style>[data-reveal],.hero-stagger>*,.s-beat__card{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}.mk-intro{display:none!important}.mk-loader{display:none!important}</style></noscript>
-
-  <link rel="stylesheet" href="../ui/css/fonts.css" />
-
-  <link rel="stylesheet" href="../ui/css/themes.css" />
-  <link rel="stylesheet" href="../ui/css/style.css" />
-  <link rel="stylesheet" href="../ui/css/animations.css" />
-  <link rel="stylesheet" href="../ui/css/components.css" />
-
-  <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/pages/projecten.css" />
+  <script src="/assets/js/projecten.js" defer></script>
 </head>
-
-<body>
-  <!-- Slash-loader tussen pagina's (zie page-transition.js) -->
-  <div class="mk-loader" id="mk-loader" aria-hidden="true">
-    <div class="mk-loader__panel"></div>
-    <div class="mk-loader__logo">
-      <svg viewBox="0 0 275.5 278.1" width="56" height="57" focusable="false">
-        <defs>
-          <clipPath id="mkLoaderClip">
-            <path d="M220.89,22.98c-8.7,38.6-17.4,77.2-26.1,115.8,2.63,20.93,5.27,41.85,7.9,62.78,6.33-2.31,12.67-4.61,19-6.92L270.5,5.03c-16.54,5.98-33.07,11.97-49.61,17.95Z"/>
-            <path d="M221.3,22.83c-25.95,9.45-51.91,18.89-77.86,28.34-9.99,39.07-19.98,78.15-29.97,117.22l-30.19-57.79h-.46c-25.94,9.41-51.89,18.83-77.83,28.24v134.28c16.25-5.78,32.5-11.56,48.75-17.34v-99.46h.01s36.87,86.05,36.87,86.05c16.58-6.04,33.17-12.07,49.75-18.11l32.56-127.35v115.5c16.25-5.92,32.5-11.83,48.75-17.75l-.38-171.83Z"/>
-          </clipPath>
-          <linearGradient id="mkLoaderKnifeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#C9F5C9" stop-opacity="0"/>
-            <stop offset=".5" stop-color="#E4FBE4" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#C9F5C9" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path class="mk-loader__accent" d="M220.89,22.98c-8.7,38.6-17.4,77.2-26.1,115.8,2.63,20.93,5.27,41.85,7.9,62.78,6.33-2.31,12.67-4.61,19-6.92L270.5,5.03c-16.54,5.98-33.07,11.97-49.61,17.95Z"/>
-        <path class="mk-loader__body" d="M221.3,22.83c-25.95,9.45-51.91,18.89-77.86,28.34-9.99,39.07-19.98,78.15-29.97,117.22l-30.19-57.79h-.46c-25.94,9.41-51.89,18.83-77.83,28.24v134.28c16.25-5.78,32.5-11.56,48.75-17.34v-99.46h.01s36.87,86.05,36.87,86.05c16.58-6.04,33.17-12.07,49.75-18.11l32.56-127.35v115.5c16.25-5.92,32.5-11.83,48.75-17.75l-.38-171.83Z"/>
-        <g clip-path="url(#mkLoaderClip)">
-          <g class="mk-loader__knife">
-            <rect x="-22" y="-60" width="20" height="400" fill="url(#mkLoaderKnifeGrad)" transform="rotate(14 -12 140)"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-  </div>
-  <div class="bg-mesh" aria-hidden="true"></div>
-  <div class="bg-grain" aria-hidden="true"></div>
-
-  <header class="nav">
-    <div class="nav__inner">
-      <a class="wordmark" href="index.html" aria-label="Maarten de Klerk — home">
-        <span class="wordmark__logo" aria-hidden="true"><img class="wordmark__img wordmark__img--on-dark" src="../assets/logo/m-logo-wit.svg" alt="" width="30" height="30" /><img class="wordmark__img wordmark__img--on-light" src="../assets/logo/m-logo-zwart.svg" alt="" width="30" height="30" /></span>
-        <span class="wordmark__name">Maarten de Klerk</span>
-      </a>
-      <nav class="nav__links" aria-label="Main menu">
-        <a class="nav__link" href="index.html">Home</a>
-        <a class="nav__link" href="about.html">About</a>
-        <a class="nav__link" href="projects.html" aria-current="page">Projects</a>
-        <a class="nav__link" href="contact.html">Contact</a>
+<body data-pagina="projecten">
+  <!-- schil:header -->
+  <a class="skiplink" href="#inhoud">Skip to content</a>
+  <header class="kop">
+    <div class="wrap kop__binnen">
+      <a class="kop__merk" href="/en/" aria-label="Maarten de Klerk, go to the homepage"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span class="kop__merk-naam" aria-hidden="true">Maarten de Klerk</span></a>
+      <nav class="kop__nav" aria-label="Main menu">
+        <ul><li><a class="navlink" href="/en/">Home</a></li><li><a class="navlink" href="/en/about.html">About</a></li><li><a class="navlink" href="/en/projects.html" aria-current="page">Projects</a></li><li><a class="navlink" href="/en/contact.html">Contact</a></li></ul>
       </nav>
-      <div class="nav__controls">
-        <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle theme">
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-        <a class="icon-btn lang-toggle" href="../nl/projecten.html" data-no-transition aria-label="Schakel naar Nederlands">
-          <span>NL</span><span class="sep">/</span><span class="is-active">EN</span>
-        </a>
-        <button class="hamburger" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span><span></span>
-        </button>
+      <div class="kop__util">
+        <button class="thema" type="button" aria-pressed="false" aria-label="Dark mode" data-thema-knop><span class="thema__kant thema__kant--zon"><svg viewBox="0 0 16.7 16.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8.35" cy="8.35" r="2.75"/><path d="M13.95 8.35h2M12.31 12.31l1.41 1.41M8.35 13.95v2M4.39 12.31l-1.41 1.41M2.75 8.35h-2M4.39 4.39 2.98 2.98M8.35 2.75v-2M12.31 4.39l1.41-1.41"/></svg></span><span class="thema__kant thema__kant--maan"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.82 1.61A5.5 5.5 0 0 0 14.39 9.18 6.5 6.5 0 1 1 6.82 1.61Z"/></svg></span></button>
+        <div class="taal" role="group" aria-label="Language"><a href="/nl/projecten.html" hreflang="nl" lang="nl"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/projects.html" hreflang="en" lang="en" aria-current="true"><span class="visueel-verborgen">English: </span>EN</a></div>
       </div>
+      <button class="kop__menuknop" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <span>Menu</span>
+        <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M2 7h18M2 15h18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
     </div>
   </header>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <a class="mobile-menu__link" data-idx="01" href="index.html">Home</a>
-    <a class="mobile-menu__link" data-idx="02" href="about.html">About</a>
-    <a class="mobile-menu__link" data-idx="03" href="projects.html">Projects</a>
-    <a class="mobile-menu__link" data-idx="04" href="contact.html">Contact</a>
-    <div class="mobile-menu__meta">
-      <a class="icon-btn tip" data-tip="GitHub" href="https://github.com/MaartenDeKlerkPXL" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
-      <a class="icon-btn tip" data-tip="LinkedIn" href="https://www.linkedin.com/in/maarten-deklerk0123/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-      <a class="icon-btn tip" data-tip="Email" href="mailto:maartendeklerk2002@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+  <div class="menu" id="menu" hidden data-menu>
+    <div class="menu__top">
+      <a class="kop__merk" href="/en/" aria-label="Maarten de Klerk, go to the homepage"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span aria-hidden="true">Maarten de Klerk</span></a>
+      <button class="kop__menuknop" type="button" data-menu-sluit aria-label="Close menu">
+        <span aria-hidden="true">Close</span>
+        <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M4 4l14 14M18 4 4 18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <nav class="menu__nav" aria-label="Main menu">
+      <ul><li><a class="" href="/en/">Home</a></li><li><a class="" href="/en/about.html">About</a></li><li><a class="" href="/en/projects.html" aria-current="page">Projects</a></li><li><a class="" href="/en/contact.html">Contact</a></li></ul>
+    </nav>
+    <div class="menu__util">
+      <button class="thema" type="button" aria-pressed="false" aria-label="Dark mode" data-thema-knop><span class="thema__kant thema__kant--zon"><svg viewBox="0 0 16.7 16.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8.35" cy="8.35" r="2.75"/><path d="M13.95 8.35h2M12.31 12.31l1.41 1.41M8.35 13.95v2M4.39 12.31l-1.41 1.41M2.75 8.35h-2M4.39 4.39 2.98 2.98M8.35 2.75v-2M12.31 4.39l1.41-1.41"/></svg></span><span class="thema__kant thema__kant--maan"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.82 1.61A5.5 5.5 0 0 0 14.39 9.18 6.5 6.5 0 1 1 6.82 1.61Z"/></svg></span></button>
+      <div class="taal" role="group" aria-label="Language"><a href="/nl/projecten.html" hreflang="nl" lang="nl"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/projects.html" hreflang="en" lang="en" aria-current="true"><span class="visueel-verborgen">English: </span>EN</a></div>
     </div>
   </div>
+  <!-- /schil:header -->
 
-  <main>
-    <section class="page-hero">
-      <canvas id="projects-canvas" class="page-hero__canvas" aria-hidden="true"></canvas>
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a><span class="sep">›</span><span>Projects</span>
-        </nav>
-        <h1 class="page-title">Projects</h1>
-        <p class="lead">A selection of what I've built and designed — from mobile apps to complete web platforms.</p>
-      </div>
-    </section>
-
-    <section class="section section--tight">
-      <div class="container">
-        <h2 class="sr-only">All projects</h2>
-        <div class="filters" data-filters role="group" aria-label="Filter projects" style="margin-bottom: var(--sp-5)">
-          <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
-          <button class="filter-btn" data-filter="app" aria-pressed="false">App</button>
-          <button class="filter-btn" data-filter="design" aria-pressed="false">Design</button>
-          <button class="filter-btn" data-filter="motion" aria-pressed="false">Motion</button>
+  <main id="inhoud" tabindex="-1">
+    <!-- ============ Hero ============ -->
+    <section class="hero werk-hero" aria-labelledby="hero-titel">
+      <div class="kolommen" aria-hidden="true"><div class="wrap raster"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="wrap">
+        <div class="hero__kopblok werk-hero__kopblok">
+          <h1 id="hero-titel" class="band-kop werk-hero__kop" data-band data-cap="geen">
+            <span class="band-kop__regel"><span class="band-kop__tekst">Work.</span></span>
+          </h1>
+          <p class="werk-hero__aantal" data-aantal aria-live="polite">4 projects</p>
         </div>
 
-        <div class="project-grid" data-project-grid>
-          <div class="reveal-wrap has-details" data-category="web" data-reveal="fade-up" data-delay="0">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://agro.mdeklerk.online/" aria-describedby="pd-agro-tycoon" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/agro-tycoon.webp" type="image/webp" />
-                    <img src="../assets/agro-tycoon.jpg" alt="Agro Tycoon 2.0, farming game in the browser" loading="lazy" width="1100" height="536" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View project
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">Web · Game</span><span class="project-card__year">2026</span></div>
-                  <h3>Agro Tycoon 2.0</h3>
-                  <p>Farming tycoon you play in the browser, with twelve crops, staff, factories and your own fleet of machines.</p>
-                  <div class="project-card__tags"><span class="tag">Game</span><span class="tag">JavaScript</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-agro-tycoon-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-agro-tycoon">
-                    <div class="project-details__item"><dt>Idea</dt><dd>A personal project, inspired by the Steam game Agro Tycoon. You start as a farmer on your own yard with €20,000 and grow into a farming tycoon.</dd></div>
-                    <div class="project-details__item"><dt>Gameplay</dt><dd>You drive the tractor, seed drill and combine yourself, or hire staff to plough, sow and harvest your fields. There are twelve crops with their own sowing months, and weather, seasons, soil and market prices decide what you earn. Barns and factories make your harvest worth more.</dd></div>
-                    <div class="project-details__item"><dt>Tech</dt><dd>Built in vanilla JavaScript with ES modules and Vite. The game logic has unit tests, a game test runs in a real browser, and a balance script puts every price and yield into a spreadsheet. Your progress is saved, even after an update.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://agro.mdeklerk.online/" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-agro-tycoon-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
+        <div class="raster werk-hero__onder">
+          <p class="werk-hero__intro">A selection of websites, apps and brands I designed and built, from first sketch to launch.</p>
+          <div class="filters" role="group" aria-label="Filter projects by type" data-filters>
+            <button type="button" class="filter" aria-pressed="true" data-filter="alles">All <span class="filter__aantal">4</span></button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="website">Website <span class="filter__aantal">2</span></button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="app">App <span class="filter__aantal">1</span></button>
+            <button type="button" class="filter" aria-pressed="false" data-filter="eigen">Own product <span class="filter__aantal">1</span></button>
           </div>
-
-          <div class="reveal-wrap has-details" data-category="design" data-reveal="fade-up" data-delay="60">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://www.figma.com/proto/BvBnRXEd3lDPcGdgH7vSCi/Mr-cookies---portfolio?node-id=3-32&amp;viewport=513%2C40%2C0.24&amp;t=Dry5AuGxi9sntjFO-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" aria-describedby="pd-mr-cookies" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/mr-cookies.webp" type="image/webp" />
-                    <img src="../assets/mr-cookies.jpg" alt="Mr. Cookies homepage design" loading="lazy" width="1183" height="750" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View Figma prototype
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">Design</span><span class="project-card__year">2026</span></div>
-                  <h3>Mr. Cookies</h3>
-                  <p>Playful homepage for a fictional cookie bakery in Hasselt, with its own design system and a clickable prototype.</p>
-                  <div class="project-card__tags"><span class="tag">UI/UX</span><span class="tag">Figma</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-mr-cookies-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-mr-cookies">
-                    <div class="project-details__item"><dt>Brief</dt><dd>For UI Design 2, I designed three hero sections in three styles for the same bakery, keeping the logo, copy and a maximum of two typefaces. I then spent a week turning the chosen hero into a full homepage.</dd></div>
-                    <div class="project-details__item"><dt>Approach</dt><dd>A moodboard of cookie shops, donut places and a sneaker brand gave me tilted stickers, stamp badges and flying crumbs. The style follows the cartoon mascot, with Luckiest Guy for headings and Grandstander for body text. There's no webshop, so I rewrote the hero from ordering to visiting. That's why "Visit us" is always in the navigation.</dd></div>
-                    <div class="project-details__item"><dt>Outcome</dt><dd>A clickable prototype with six colour variables, seven text styles and components with hover states. Playful elements stay at the edges and never sit on top of text.</dd></div>
-                    <div class="project-details__item"><dt>Next time</dt><dd>Real product photos for each cookie, a mobile version and a quick test with real people.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://www.figma.com/proto/BvBnRXEd3lDPcGdgH7vSCi/Mr-cookies---portfolio?node-id=3-32&amp;viewport=513%2C40%2C0.24&amp;t=Dry5AuGxi9sntjFO-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1" target="_blank" rel="noopener">View Figma prototype <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-mr-cookies-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
-          </div>
-
-          <div class="reveal-wrap has-details" data-category="design" data-reveal="fade-up" data-delay="120">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://www.figma.com/proto/ppclsypKD8HUY7tvXjRwOS/Furnilux-website---Portfolio?node-id=1-2&amp;viewport=783%2C279%2C0.12&amp;t=5A4g36BqwA0YdhSA-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=1%3A2&amp;show-proto-sidebar=1&amp;page-id=0%3A1" aria-describedby="pd-furnilux" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/furnilux.webp" type="image/webp" />
-                    <img src="../assets/furnilux.jpg" alt="Furnilux homepage design" loading="lazy" width="934" height="589" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View Figma prototype
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">Design</span><span class="project-card__year">2026</span></div>
-                  <h3>Furnilux</h3>
-                  <p>Dark, calm homepage for a fictional furniture brand from Antwerp, on desktop and mobile.</p>
-                  <div class="project-card__tags"><span class="tag">UI/UX</span><span class="tag">Figma</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-furnilux-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-furnilux">
-                    <div class="project-details__item"><dt>Brief</dt><dd>For UI Design 2, a homepage for a fictional furniture brand, on desktop and mobile. The brief asked for dark, minimal and exclusive, with affordable quality as the promise.</dd></div>
-                    <div class="project-details__item"><dt>Approach</dt><dd>The page builds trust before it asks for anything: first impression, showroom, products, reviews and then the newsletter. No pure black, but #121212 with cream text. Gold only sits on dark, because on cream it fails the contrast check. The product section sits on cream so the furniture stands out.</dd></div>
-                    <div class="project-details__item"><dt>Outcome</dt><dd>After feedback, the hero became asymmetric, the headings got bolder and the reviews turned into a grid with arrows. Fraunces made way for one modern typeface, Hanken Grotesk. Mobile was rethought rather than squeezed.</dd></div>
-                    <div class="project-details__item"><dt>Next time</dt><dd>Build components from the start and test with real users.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://www.figma.com/proto/ppclsypKD8HUY7tvXjRwOS/Furnilux-website---Portfolio?node-id=1-2&amp;viewport=783%2C279%2C0.12&amp;t=5A4g36BqwA0YdhSA-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=1%3A2&amp;show-proto-sidebar=1&amp;page-id=0%3A1" target="_blank" rel="noopener">View Figma prototype <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-furnilux-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
-          </div>
-
-          <div class="reveal-wrap has-details" data-category="web design" data-reveal="fade-up" data-delay="180">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://jpjfotografie.netlify.app/" aria-describedby="pd-jpj-fotografie" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/jpjfotografie.webp" type="image/webp" />
-                    <img src="../assets/jpjfotografie.jpg" alt="JPJ Fotografie website" loading="lazy" width="1100" height="550" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View project
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">Web · Design</span><span class="project-card__year">2026</span></div>
-                  <h3>JPJ Fotografie</h3>
-                  <p>Portfolio site for a photographer from South Limburg, covering newborn, portrait, weddings and architecture.</p>
-                  <div class="project-card__tags"><span class="tag">Website</span><span class="tag">Design</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-jpj-fotografie-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-jpj-fotografie">
-                    <div class="project-details__item"><dt>Brief</dt><dd>A new site for a photographer who's a friend of mine. His old site was dated and very bare, and the goal was to attract new clients.</dd></div>
-                    <div class="project-details__item"><dt>Approach</dt><dd>The site first explains why you'd book him and who he is, so you already know him a little before you get in touch. The portfolio then shows what he can do per category, and a contact page closes it off. The layout stays quiet so the photos do the work. I did the design and code myself in two to three weeks, in HTML, CSS and JavaScript.</dd></div>
-                    <div class="project-details__item"><dt>Outcome</dt><dd>Based on his feedback, I made the cursor easier to see and picked a different header photo. The site isn't in use yet.</dd></div>
-                    <div class="project-details__item"><dt>Next time</dt><dd>Think the project through properly before I start building.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://jpjfotografie.netlify.app/" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-jpj-fotografie-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
-          </div>
-
-          <div class="reveal-wrap has-details" data-category="web" data-reveal="fade-up" data-delay="240">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://spirithorses-be.netlify.app/" aria-describedby="pd-spirithorses" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/spirithorses.webp" type="image/webp" />
-                    <img src="../assets/spirithorses.jpg" alt="Spirithorses website" loading="lazy" width="1100" height="550" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View project
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">Web</span><span class="project-card__year">2026</span></div>
-                  <h3>Spirithorses</h3>
-                  <p>Website for a natural horse livery in Belgian Limburg, where the owners edit the copy themselves.</p>
-                  <div class="project-card__tags"><span class="tag">Website</span><span class="tag">Frontend</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-spirithorses-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-spirithorses">
-                    <div class="project-details__item"><dt>Brief</dt><dd>Spirit Horses is a horse livery in Riemst. The old site had 21 pages with rates, services and extras mixed together. The owners wanted something simple where they could edit the copy themselves.</dd></div>
-                    <div class="project-details__item"><dt>Approach</dt><dd>I cut the structure down to 10 pages. Livery comes first in the navigation because it's the main service, followed by hoof trimming and courses. The tent rental on Vlieland sits apart as a side activity. The colours are named after the farm, from saddle leather to dry hay. WhatsApp is the main button, because the owners spend their days outside with the horses.</dd></div>
-                    <div class="project-details__item"><dt>Outcome</dt><dd>Live, with Sanity CMS behind it. A change goes online within about a minute. Lighthouse performance on the homepage went from 80 to 93, and every page was checked for accessibility with axe-core.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://spirithorses-be.netlify.app/" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-spirithorses-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
-          </div>
-
-          <div class="reveal-wrap has-details" data-category="web design" data-reveal="fade-up" data-delay="300">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://maartendeklerkpxl.github.io/zeecontainers-concept/index.html" aria-describedby="pd-zeecontainers-concept" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/zeecontainers-concept.webp" type="image/webp" />
-                    <img src="../assets/zeecontainers-concept.jpg" alt="Zeecontainers concept website" loading="lazy" width="1100" height="550" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View project
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">Web · Design</span><span class="project-card__year">2026</span></div>
-                  <h3>Zeecontainers Concept</h3>
-                  <p>Concept for a container dealer, with a 3D configurator that shows size, weight and a guide price live.</p>
-                  <div class="project-card__tags"><span class="tag">Website</span><span class="tag">3D</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-zeecontainers-concept-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-zeecontainers-concept">
-                    <div class="project-details__item"><dt>Brief</dt><dd>A concept site for an existing Belgian container dealer, as the basis for their new website. Built in two days.</dd></div>
-                    <div class="project-details__item"><dt>Approach</dt><dd>Buyers, private or business, mainly want to know size, price, availability and delivery. That's why the configurator takes centre stage. You pick size, type, condition and options, and instantly see outer dimensions, volume, weight and a guide price. Your choice is carried over into the quote request. The type cards on the homepage open the configurator with that type already selected.</dd></div>
-                    <div class="project-details__item"><dt>Tech</dt><dd>There was no 3D model yet, so I built the container procedurally in Three.js, with ribs, corner castings and doors. The real model can be dropped in later. Prices in this concept are example figures.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://maartendeklerkpxl.github.io/zeecontainers-concept/index.html" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-zeecontainers-concept-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
-          </div>
-
-          <div class="reveal-wrap has-details" data-category="web" data-reveal="fade-up" data-delay="360">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://maartendeklerkpxl.github.io/rijscholen-demos/rijschool%20will.nl/" aria-describedby="pd-rijschool-will" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/rijschool-will.webp" type="image/webp" />
-                    <img src="../assets/rijschool-will.jpg" alt="Rijschool Will website" loading="lazy" width="1100" height="550" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View project
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">Web</span><span class="project-card__year">2026</span></div>
-                  <h3>Rijschool Will</h3>
-                  <p>Demo site for a driving school in Veldhoven, with a step-by-step route, packages and a cost calculator.</p>
-                  <div class="project-card__tags"><span class="tag">Website</span><span class="tag">Frontend</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-rijschool-will-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-rijschool-will">
-                    <div class="project-details__item"><dt>Brief</dt><dd>A demo for Rijschool Will, built from a template I made for driving schools. Prices and figures are example content.</dd></div>
-                    <div class="project-details__item"><dt>Approach</dt><dd>The site talks to two people. The student gets a casual tone and 2toDrive from age 16.5. The parent who pays reads that parents can ride along every 10 lessons and that you pay per lesson. A clickable five-step route follows the real CBR process, from free trial lesson to driving test. Four packages sit side by side, with a calculator for 5 to 50 lessons. One button sends your plan by WhatsApp or email.</dd></div>
-                    <div class="project-details__item"><dt>Trust</dt><dd>The pass rate sits next to the national average, with Google reviews below it. If there's no real figure, that block disappears on its own.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://maartendeklerkpxl.github.io/rijscholen-demos/rijschool%20will.nl/" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-rijschool-will-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
-          </div>
-
-          <div class="reveal-wrap has-details" data-category="app design" data-reveal="fade-up" data-delay="420">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://www.figma.com/proto/8naGKoPp9s6wzw9ctjrkT6/Campus-karting-App---portfolio?node-id=1-863&viewport=198%2C214%2C0.26&t=KV0E3e67MBYP3A11-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A863&page-id=0%3A1" aria-describedby="pd-campus-karting-app" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/campuskartingapp.webp" type="image/webp" />
-                    <img src="../assets/campuskartingapp.png" alt="Campus Karting mobile app" loading="lazy" width="393" height="600" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View Figma prototype
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">App</span><span class="project-card__year">2026</span></div>
-                  <h3>Campus Karting App</h3>
-                  <p>Event app for the Campus Karting Student League, with live standings, a venue map and a ticket wallet.</p>
-                  <div class="project-card__tags"><span class="tag">Mobile App</span><span class="tag">UI/UX</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-campus-karting-app-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-campus-karting-app">
-                    <div class="project-details__item"><dt>Brief</dt><dd>Karting Genk wanted to bring more students to the track. Our team came up with the Campus Karting Student League, a race weekend where PXL, UCLL and UHasselt compete against each other. This was our Work Placement 2 project.</dd></div>
-                    <div class="project-details__item"><dt>Approach</dt><dd>The app is for the race day itself. You follow live lap times and the school standings, find your way with a map of the venue, and get food and drinks with digital vouchers from a ticket wallet. I designed the UI in Figma, built the user flows and prototypes, and wrote the microcopy.</dd></div>
-                    <div class="project-details__item"><dt>Team</dt><dd>Four designers, one web coder and three developers. I was also Scrum Master and ran the daily stand-ups. Some Figma animations turned out hard to build, so I adjusted the design without losing the flow.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://www.figma.com/proto/8naGKoPp9s6wzw9ctjrkT6/Campus-karting-App---portfolio?node-id=1-863&viewport=198%2C214%2C0.26&t=KV0E3e67MBYP3A11-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A863&page-id=0%3A1" target="_blank" rel="noopener">View Figma prototype <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-campus-karting-app-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
-          </div>
-
-          <div class="reveal-wrap has-details" data-category="web design" data-reveal="fade-up" data-delay="480">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://www.figma.com/proto/uVIVMtHAuVKpu4QCEdKCjQ/WPL2--Karting-Genk?node-id=2157-5604&viewport=-2233%2C155%2C0.11&t=IGvo1Y5aUlt6CcJ2-1&scaling=min-zoom&content-scaling=fixed&page-id=2157%3A5503" aria-describedby="pd-campus-karting-website" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/campuskarting-web.webp" type="image/webp" />
-                    <img src="../assets/campuskarting-web.png" alt="Campus Karting website" loading="lazy" width="760" height="1150" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View Figma prototype
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">Web</span><span class="project-card__year">2026</span></div>
-                  <h3>Campus Karting Website</h3>
-                  <p>Recruitment site for the Student League, with schedule, rules, tickets and which schools have signed up.</p>
-                  <div class="project-card__tags"><span class="tag">Website</span><span class="tag">Frontend</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-campus-karting-website-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-campus-karting-website">
-                    <div class="project-details__item"><dt>Brief</dt><dd>Same project as the app. The website is the event's shop window: get students excited, get teams to sign up and attract schools.</dd></div>
-                    <div class="project-details__item"><dt>Approach</dt><dd>Rules and a changing schedule had to become clear for a young audience. The site shows the schedule, rules, ticket prices and track occupancy, plus which schools have already signed up. I worked on the visual style and structure in Figma, wrote the copy, and picked and edited the photos.</dd></div>
-                    <div class="project-details__item"><dt>Outcome</dt><dd>A responsive design for desktop, tablet and mobile, built by our web coder. The Student League's sporty style carries through from site to app.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://www.figma.com/proto/uVIVMtHAuVKpu4QCEdKCjQ/WPL2--Karting-Genk?node-id=2157-5604&viewport=-2233%2C155%2C0.11&t=IGvo1Y5aUlt6CcJ2-1&scaling=min-zoom&content-scaling=fixed&page-id=2157%3A5503" target="_blank" rel="noopener">View Figma prototype <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-campus-karting-website-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
-          </div>
-
-          <div class="reveal-wrap has-details" data-category="web design" data-reveal="fade-up" data-delay="480">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://maartendeklerkpxl.github.io/IBEmotion-Bob/" aria-describedby="pd-ibe-motion" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/ibemotion.webp" type="image/webp" />
-                    <img src="../assets/ibemotion.png" alt="IBE Motion portfolio platform" loading="lazy" width="1100" height="538" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View project
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">Web · Design</span><span class="project-card__year">2026</span></div>
-                  <h3>IBE Motion</h3>
-                  <p>Portfolio site for a motion studio from Landgraaf, where videos only play when you point at them.</p>
-                  <div class="project-card__tags"><span class="tag">UI/UX</span><span class="tag">Motion</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-ibe-motion-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-ibe-motion">
-                    <div class="project-details__item"><dt>Brief</dt><dd>IBE Motion Studio from Landgraaf makes motion, branding and content for brands. The studio needed a place to show its work to companies it wants as clients.</dd></div>
-                    <div class="project-details__item"><dt>Approach</dt><dd>The site steers towards results and a free intro call. Portfolio cards show a calm logo, and the video only starts when you hover over it. On touch, they play in a loop. Videos preload only their first frame, and the Three.js scenes only start once they're in view. The work can be filtered by motion, branding, content and website.</dd></div>
-                    <div class="project-details__item"><dt>Motion</dt><dd>The site itself moves a lot, with particle waves, a 90-frame scroll animation and a custom cursor. If you've set your system to reduce motion, you get a calm version.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://maartendeklerkpxl.github.io/IBEmotion-Bob/" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-ibe-motion-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
-          </div>
-
-          <div class="reveal-wrap" data-category="web" data-reveal="fade-up" data-delay="480">
-            <a class="project-card tilt" data-tilt href="https://maartendeklerkpxl.github.io/uren-invuller/" target="_blank" rel="noopener">
-              <div class="project-card__media">
-                <picture>
-                  <source srcset="../assets/urenregistratie.webp" type="image/webp" />
-                  <img src="../assets/urenregistratie.png" alt="Time tracking web app" loading="lazy" width="1100" height="538" />
-                </picture>
-                <div class="project-card__overlay"><span>View project
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-card__cat">Web</span><span class="project-card__year">2026</span></div>
-                <h3>Time Tracker App</h3>
-                <p>A web app for my courier job that logs hours and syncs straight to Google Sheets.</p>
-                <div class="project-card__tags"><span class="tag">Web App</span><span class="tag">Automation</span></div>
-              </div>
-              <span class="tilt__glare" aria-hidden="true"></span>
-            </a>
-          </div>
-
-          <div class="reveal-wrap" data-category="motion" data-reveal="fade-up" data-delay="480">
-            <div class="project-card tilt" data-tilt data-video-src="../assets/music-match.mp4" data-video-title="Music Match" role="button" tabindex="0" aria-label="Play video: Music Match">
-              <div class="project-card__media project-card__media--reel">
-                <span class="project-card__reel-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></svg></span>
-                <span class="project-card__reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-card__cat">Motion</span><span class="project-card__year">2025</span></div>
-                <h3>Music Match</h3>
-                <p>Motion design in After Effects: a playful character animation cut tightly to the music.</p>
-                <div class="project-card__tags"><span class="tag">Video</span></div>
-              </div>
-              <span class="tilt__glare" aria-hidden="true"></span>
-            </div>
-          </div>
-
-          <div class="reveal-wrap" data-category="motion" data-reveal="fade-up" data-delay="480">
-            <div class="project-card tilt" data-tilt data-video-src="../assets/blender-render-3d.mp4" data-video-title="Blender Render 3D" role="button" tabindex="0" aria-label="Play video: Blender Render 3D">
-              <div class="project-card__media project-card__media--reel">
-                <span class="project-card__reel-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span>
-                <span class="project-card__reel-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-card__cat">Motion</span><span class="project-card__year">2025</span></div>
-                <h3>Blender Render 3D</h3>
-                <p>3D scene modelled, lit and rendered in Blender — from modelling to final render.</p>
-                <div class="project-card__tags"><span class="tag">Video</span></div>
-              </div>
-              <span class="tilt__glare" aria-hidden="true"></span>
-            </div>
-          </div>
-
-          <div class="reveal-wrap has-details" data-category="web" data-reveal="fade-up" data-delay="480">
-            <div class="project-unit">
-              <a class="project-card tilt" data-tilt href="https://Brightnews.online" aria-describedby="pd-brightnews" target="_blank" rel="noopener">
-                <div class="project-card__media">
-                  <picture>
-                    <source srcset="../assets/brightnews.webp" type="image/webp" />
-                    <img src="../assets/brightnews.png" alt="BrightNews news portal" loading="lazy" width="602" height="910" />
-                  </picture>
-                  <div class="project-card__overlay"><span>View project
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-                </div>
-                <div class="project-card__body">
-                  <div class="project-card__meta"><span class="project-card__cat">Web</span><span class="project-card__year">2025</span></div>
-                  <h3>BrightNews</h3>
-                  <p>News site that only lets feel-good stories through, filtered in two steps.</p>
-                  <div class="project-card__tags"><span class="tag">Website</span><span class="tag">Sentiment Analysis</span></div>
-                </div>
-                <span class="tilt__glare" aria-hidden="true"></span>
-              </a>
-              <div class="project-details" id="pd-brightnews-panel" data-details>
-                <div class="project-details__inner">
-                  <dl class="project-details__body" id="pd-brightnews">
-                    <div class="project-details__item"><dt>Brief</dt><dd>A news site that only shows feel-good stories. I've been building it since January 2026.</dd></div>
-                    <div class="project-details__item"><dt>Approach</dt><dd>Twice a day, a GitHub Action pulls in news via RSS. First, AFINN removes clearly negative English items. Then Claude Haiku scores each article on feel-good value, positive wording and relevance. Only articles scoring at least 8 out of 10, with no score below 2, make it through.</dd></div>
-                    <div class="project-details__item"><dt>Outcome</dt><dd>The site runs in five languages, with accounts and premium through Supabase and Stripe. The homepage sits behind a coming-soon page until launch.</dd></div>
-                  </dl>
-                  <div class="project-details__foot">
-                    <a class="project-details__link" href="https://Brightnews.online" target="_blank" rel="noopener">View project <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="project-details__toggle" aria-expanded="false" aria-controls="pd-brightnews-panel" data-more="Read more" data-less="Read less" hidden>Read more</button>
-          </div>
-
-          <div class="reveal-wrap" data-category="design" data-reveal="fade-up" data-delay="480">
-            <a class="project-card tilt" data-tilt href="https://portfolio-maartendeklerk.netlify.app/assets/Brandbook%20Updog.pdf" target="_blank" rel="noopener">
-              <div class="project-card__media">
-                <picture>
-                  <source srcset="../assets/brandbook-updog.webp" type="image/webp" />
-                  <img src="../assets/brandbook-updog.jpg" alt="Updog brand book" loading="lazy" width="1100" height="619" />
-                </picture>
-                <div class="project-card__overlay"><span>View project
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-card__cat">Design</span><span class="project-card__year">2024</span></div>
-                <h3>Brandbook Updog</h3>
-                <p>A complete brand guide with visual identity and guidelines for Updog.</p>
-                <div class="project-card__tags"><span class="tag">Branding</span><span class="tag">Identity</span></div>
-              </div>
-              <span class="tilt__glare" aria-hidden="true"></span>
-            </a>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="cta-banner float-glow" data-reveal="rise-up">
-          <div class="cta-banner__inner hero-stagger">
-            <h2>Your project here?</h2>
-            <p>I always have room for a new challenge. Let's talk.</p>
-            <a class="btn btn--ghost btn--lg" href="contact.html">Get in touch
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+    <!-- ============ Projectindex ============ -->
+    <section class="index" aria-labelledby="index-titel">
+      <div class="wrap">
+        <h2 id="index-titel" class="visueel-verborgen">All projects</h2>
+        <div class="index__kop raster redline" aria-hidden="true">
+          <span>Project</span><span>Year</span><span>Type</span><span>Role</span>
+        </div>
+        <ul class="index__lijst" data-index>
+          <li class="index__rij raster" data-type="eigen" data-voorbeeld="/assets/img/brightnews-640.webp">
+            <h3 class="index__naam"><a href="/en/cases/brightnews.html"><span class="index__tekst">BrightNews</span></a></h3>
+            <dl class="index__meta">
+              <div class="index__jaar"><dt>Year</dt><dd>2025</dd></div>
+              <div class="index__type"><dt>Type</dt><dd>Own product</dd></div>
+              <div class="index__rol"><dt>Role</dt><dd>Brand, design and code</dd></div>
+            </dl>
+            <span class="index__case" aria-hidden="true">View case</span>
+          </li>
+          <li class="index__rij raster" data-type="website" data-voorbeeld="/assets/img/jpj-fotografie-640.webp">
+            <h3 class="index__naam"><a href="/en/cases/jpj-fotografie.html"><span class="index__tekst">JPJ Fotografie</span></a></h3>
+            <dl class="index__meta">
+              <div class="index__jaar"><dt>Year</dt><dd>2025</dd></div>
+              <div class="index__type"><dt>Type</dt><dd>Website</dd></div>
+              <div class="index__rol"><dt>Role</dt><dd>Web design and development</dd></div>
+            </dl>
+            <span class="index__case" aria-hidden="true">View case</span>
+          </li>
+          <li class="index__rij raster" data-type="website" data-voorbeeld="/assets/img/campus-karting-640.webp">
+            <h3 class="index__naam"><a href="/en/cases/campus-karting.html"><span class="index__tekst">Campus Karting</span></a></h3>
+            <dl class="index__meta">
+              <div class="index__jaar"><dt>Year</dt><dd>2026</dd></div>
+              <div class="index__type"><dt>Type</dt><dd>Website</dd></div>
+              <div class="index__rol"><dt>Role</dt><dd>Web development</dd></div>
+            </dl>
+            <span class="index__case" aria-hidden="true">View case</span>
+          </li>
+          <li class="index__rij raster" data-type="app" data-voorbeeld="/assets/img/campus-karting-app-393.webp" data-voorbeeld-staand>
+            <!-- TODO: de app heeft nog geen eigen case; de rij linkt naar de Campus Karting-case -->
+            <h3 class="index__naam"><a href="/en/cases/campus-karting.html"><span class="index__tekst">Campus Karting app</span></a></h3>
+            <dl class="index__meta">
+              <div class="index__jaar"><dt>Year</dt><dd>2026</dd></div>
+              <div class="index__type"><dt>Type</dt><dd>Mobile app</dd></div>
+              <div class="index__rol"><dt>Role</dt><dd>UI/UX design</dd></div>
+            </dl>
+            <span class="index__case" aria-hidden="true">View case</span>
+          </li>
+        </ul>
+        <p class="index__leeg" data-leeg hidden>No projects of this type.</p>
+        <!-- TODO: tekst bij een lege filter is een voorstel; komt niet voor zolang elk type een project heeft -->
+      </div>
+      <div class="voorbeeld" aria-hidden="true" data-voorbeeld-kaart><img alt="" width="640" height="400" decoding="async" /></div>
+    </section>
+
+    <!-- ============ Casussen ============ -->
+    <section class="sectie uitgelicht" aria-labelledby="uit-titel">
+      <div class="sectie__gids" aria-hidden="true"><span class="sectie__gids-label">Case studies</span></div>
+      <div class="wrap">
+        <h2 id="uit-titel" class="h2">Featured.</h2>
+
+        <article class="uit raster" aria-labelledby="uit-bn">
+          <div class="uit__beeldvak">
+            <div class="beeld uit__beeld uit__beeld--bn">
+              <div class="beeld__maat maat redline" aria-hidden="true"><span>1280</span></div>
+              <div class="browser">
+                <div class="browser__balk" aria-hidden="true"><i></i><i></i><i></i></div>
+                <picture>
+                  <source type="image/avif" srcset="/assets/img/brightnews-640.avif 640w, /assets/img/brightnews-1280.avif 1280w" sizes="(min-width: 1024px) 36vw, 90vw" />
+                  <source type="image/webp" srcset="/assets/img/brightnews-640.webp 640w, /assets/img/brightnews-1280.webp 1280w" sizes="(min-width: 1024px) 36vw, 90vw" />
+                  <img src="/assets/img/brightnews-1280.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="BrightNews homepage with today's stories" />
+                </picture>
+              </div>
+            </div>
+            <p class="uit__teller redline" aria-hidden="true">1 / 3</p>
           </div>
+          <div class="uit__tekst">
+            <h3 id="uit-bn" class="uit__titel">BrightNews</h3>
+            <p class="uit__intro">A news platform that shows only good news. AI selects and summarises; the design keeps it calm and readable, in five languages.</p>
+            <dl class="titelblok uit__titelblok">
+              <div><dt>Client</dt><dd>Own product</dd></div>
+              <div><dt>Year</dt><dd>2025</dd></div>
+              <div><dt>Type</dt><dd>News platform</dd></div>
+              <div><dt>Languages</dt><dd>5</dd></div>
+              <div><dt>Role</dt><dd>Brand, design and code</dd></div>
+              <div><dt>Status</dt><dd>Live</dd></div>
+            </dl>
+            <div class="knoprij">
+              <a class="knop" href="/en/cases/brightnews.html">Read the case</a>
+              <!-- Let op: brightnews.online toont nu nog de "binnenkort"-pagina -->
+              <a class="link" href="https://brightnews.online/" rel="noopener">Visit brightnews.online</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="uit uit--spiegel raster" aria-labelledby="uit-jpj">
+          <div class="uit__beeldvak">
+            <div class="beeld uit__beeld uit__beeld--jpj">
+              <div class="browser">
+                <div class="browser__balk" aria-hidden="true"><i></i><i></i><i></i></div>
+                <picture>
+                  <source type="image/avif" srcset="/assets/img/jpj-fotografie-640.avif 640w, /assets/img/jpj-fotografie-1100.avif 1100w" sizes="(min-width: 1024px) 45vw, 90vw" />
+                  <source type="image/webp" srcset="/assets/img/jpj-fotografie-640.webp 640w, /assets/img/jpj-fotografie-1100.webp 1100w" sizes="(min-width: 1024px) 45vw, 90vw" />
+                  <img src="/assets/img/jpj-fotografie-1100.jpg" width="1100" height="550" loading="lazy" decoding="async" alt="JPJ Fotografie homepage" />
+                </picture>
+              </div>
+            </div>
+            <p class="uit__teller redline" aria-hidden="true">2 / 3</p>
+          </div>
+          <div class="uit__tekst">
+            <h3 id="uit-jpj" class="uit__titel">JPJ Fotografie</h3>
+            <p class="uit__intro">A portfolio site for a photographer from South Limburg. The photos do the work; calm typography and plenty of space lead to contact.</p>
+            <dl class="titelblok uit__titelblok">
+              <div><dt>Client</dt><dd>JPJ Fotografie</dd></div>
+              <div><dt>Year</dt><dd>2025</dd></div>
+              <div><dt>Type</dt><dd>Portfolio site</dd></div>
+              <div><dt>Region</dt><dd>South Limburg</dd></div>
+              <div><dt>Role</dt><dd>Web design and development</dd></div>
+              <div><dt>Status</dt><dd>Live</dd></div>
+            </dl>
+            <div class="knoprij">
+              <a class="knop" href="/en/cases/jpj-fotografie.html">Read the case</a>
+              <!-- TODO: Figma noemt jpjfotografie.nl; de site staat nu op jpjfotografie.netlify.app. Link aanpassen zodra het domein live is. -->
+              <a class="link" href="https://jpjfotografie.netlify.app/" rel="noopener">Visit jpjfotografie.nl</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="uit raster" aria-labelledby="uit-ck">
+          <div class="uit__beeldvak">
+            <div class="beeld uit__beeld uit__beeld--ck">
+              <div class="browser">
+                <div class="browser__balk" aria-hidden="true"><i></i><i></i><i></i></div>
+                <picture>
+                  <source type="image/avif" srcset="/assets/img/campus-karting-640.avif 640w, /assets/img/campus-karting-760.avif 760w" sizes="(min-width: 1024px) 45vw, 90vw" />
+                  <source type="image/webp" srcset="/assets/img/campus-karting-640.webp 640w, /assets/img/campus-karting-760.webp 760w" sizes="(min-width: 1024px) 45vw, 90vw" />
+                  <img src="/assets/img/campus-karting-760.jpg" width="760" height="475" loading="lazy" decoding="async" alt="Campus Karting homepage" />
+                </picture>
+              </div>
+            </div>
+            <p class="uit__teller redline" aria-hidden="true">3 / 3</p>
+          </div>
+          <div class="uit__tekst">
+            <h3 id="uit-ck" class="uit__titel">Campus Karting</h3>
+            <p class="uit__intro">A sporty web platform with a simple booking system, and an app with live lap times, standings and heat booking.</p>
+            <dl class="titelblok uit__titelblok">
+              <div><dt>Client</dt><dd>Campus Karting</dd></div>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Type</dt><dd>Website and app</dd></div>
+              <div><dt>Parts</dt><dd>Booking, lap times</dd></div>
+              <div><dt>Role</dt><dd>UI/UX and web development</dd></div>
+              <div><dt>Tools</dt><dd>Figma, HTML, CSS, JS</dd></div>
+            </dl>
+            <div class="knoprij">
+              <a class="knop" href="/en/cases/campus-karting.html">Read the case</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" aria-labelledby="cta-titel">
+      <div class="wrap">
+        <h2 id="cta-titel" class="cta__kop">Got a project in mind?</h2>
+        <div class="knoprij">
+          <a class="knop" href="/en/contact.html">Get in touch</a>
+          <a class="link" href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer float-glow">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="wordmark" href="index.html"><span class="wordmark__logo" aria-hidden="true"><img class="wordmark__img wordmark__img--on-dark" src="../assets/logo/m-logo-wit.svg" alt="" width="30" height="30" /><img class="wordmark__img wordmark__img--on-light" src="../assets/logo/m-logo-zwart.svg" alt="" width="30" height="30" /></span><span class="wordmark__name">Maarten de Klerk</span></a>
-          <p>UI/UX Designer &amp; Web Developer from Nijswiller. Brand and web for small businesses in Limburg.</p>
-          <div class="footer__social">
-            <a class="icon-btn tip" data-tip="GitHub" href="https://github.com/MaartenDeKlerkPXL" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
-            <a class="icon-btn tip" data-tip="LinkedIn" href="https://www.linkedin.com/in/maarten-deklerk0123/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-            <a class="icon-btn tip" data-tip="Email" href="mailto:maartendeklerk2002@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
-          </div>
+  <!-- schil:footer -->
+  <footer class="voet">
+    <div class="wrap">
+      <div class="raster voet__raster">
+        <div class="voet__merk">
+          <a class="voet__naam" href="/en/"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span>Maarten de Klerk</span></a>
+          <p class="voet__tagline">UI/UX Designer &amp; Web Developer</p>
         </div>
-        <div>
-          <h3>Navigation</h3>
-          <div class="footer__links">
-            <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
-          </div>
+        <nav class="voet__kol voet__kol--nav" aria-label="Navigation">
+          <h2>Navigation</h2>
+          <ul><li><a href="/en/">Home</a></li><li><a href="/en/about.html">About</a></li><li><a href="/en/projects.html">Projects</a></li><li><a href="/en/contact.html">Contact</a></li><li><a href="/en/privacy.html">Privacy</a></li></ul>
+        </nav>
+        <div class="voet__kol voet__kol--contact">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a></li>
+            <li><a href="tel:+31644208005">+31 6 44208005</a></li>
+            <li>Nijswiller, the Netherlands</li>
+          </ul>
         </div>
-        <div>
-          <h3>Contact</h3>
-          <div class="footer__links">
-            <a href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a>
-            <a href="tel:+31644208005">+31 6 44208005</a>
-            <span style="color: var(--text-muted)">Nijswiller, Netherlands</span>
-          </div>
+        <div class="voet__kol voet__kol--bedrijf">
+          <h2>Company details</h2>
+          <ul>
+            <li>Maarten de Klerk</li>
+            <li>Sole proprietorship</li>
+            <li>KVK 42048341</li>
+            <li>Vossenstraat 19</li>
+            <li>6286 BW Wittem</li>
+          </ul>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span class="footer__legal">Maarten de Klerk · sole proprietorship · Chamber of Commerce (KVK) no. 42048341 · Vossenstraat 19, 6286BW Wittem, Netherlands</span>
-        <span>Made with <span class="heart">❤</span> by Maarten de Klerk · © <span data-year>2026</span></span>
-        <span>UI/UX Designer &amp; Web Developer</span>
+      <div class="voet__onder">
+        <p>© 2026 Maarten de Klerk, UI/UX Designer &amp; Web Developer</p>
+        <div class="taal" role="group" aria-label="Language"><a href="/nl/projecten.html" hreflang="nl" lang="nl"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/projects.html" hreflang="en" lang="en" aria-current="true"><span class="visueel-verborgen">English: </span>EN</a></div>
       </div>
     </div>
   </footer>
-
-  <button class="scroll-top" id="scrollTop" aria-label="Back to top">
-    <svg class="scroll-top__ring" viewBox="0 0 44 44">
-      <defs>
-        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#32CD32"/>
-          <stop offset="100%" stop-color="#7BE07B"/>
-        </linearGradient>
-      </defs>
-      <rect x="2" y="2" width="40" height="40" rx="10" class="ring-track"/>
-      <rect x="2" y="2" width="40" height="40" rx="10" class="ring-fill" id="scrollRingFill"/>
-    </svg>
-    <svg class="scroll-top__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>
-  </button>
-
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
-  <script defer src="../claude%20skills/theme-toggle.js"></script>
-  <script defer src="../claude%20skills/cursor.js"></script>
-  <script defer src="../claude%20skills/magnetic.js"></script>
-  <script defer src="../claude%20skills/tilt.js"></script>
-  <script defer src="../claude%20skills/typewriter.js"></script>
-  <script defer src="../claude%20skills/reveal.js"></script>
-  <script defer src="../claude%20skills/counter.js"></script>
-  <script defer src="../claude%20skills/video-lightbox.js"></script>
-  <script defer src="../claude%20skills/page-transition.js"></script>
-  <script defer src="../ui/js/three-scene.js"></script>
-  <script defer src="../ui/js/animations.js"></script>
-  <script defer src="../ui/js/projects.js"></script>
-  <script defer src="../ui/js/project-details.js"></script>
-  <script defer src="../ui/js/silk-glow.js"></script>
-  <script defer src="../ui/js/main.js"></script>
+  <!-- /schil:footer -->
 </body>
 </html>

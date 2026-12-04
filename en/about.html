@@ -1,601 +1,351 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
+<!-- Vertaling: voorstel op basis van nl/over.html, laten nalezen (TODO) -->
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://unpkg.com 'sha256-bsIc6P//SoFYo1DS1od1VPsWhvFCRt+s/elRqEMHSZU=' 'sha256-oR4gNsHfkxev5dmHxoPA6BW5lWsMYsch1kAU5/af6wY=' 'sha256-4nvfliBIzTAPpaXcL7Wf2KkpKMPa3QecCYOlggvidY4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="description" content="About Maarten de Klerk — UI/UX Designer & web developer from Nijswiller, studying Digital Design at Hogeschool PXL. Frontend, design, motion and more." />
-  <meta name="theme-color" content="#0A0A0A" />
-  <title>About — Maarten de Klerk</title>
-
-  <!-- SEO: canonical, taalversies en social preview -->
+  <!-- schil:head -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bxYMt4Ufl6e9E8zeNnxGZjgXTdlrmfAIHqSBmvK0mYs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#eeeeea" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)" />
+  <script>!function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);d.className+=" js"}();</script>
+  <link rel="preload" href="/assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/nav.js" defer></script>
+  <script src="/assets/js/bands.js" defer></script>
+  <!-- /schil:head -->
+  <title>About me, Maarten de Klerk</title>
+  <meta name="description" content="UI/UX designer and web developer from South Limburg. I design brands and build websites for small businesses in Limburg, and study Digital Design at Hogeschool PXL." />
   <link rel="canonical" href="https://mdeklerk.online/en/about.html" />
   <link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/over.html" />
   <link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/about.html" />
-  <link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/nl/over.html" />
-  <meta property="og:type" content="website" />
+  <link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="en_GB" />
   <meta property="og:site_name" content="Maarten de Klerk" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="About — Maarten de Klerk" />
-  <meta property="og:description" content="About Maarten de Klerk — UI/UX Designer & web developer from Nijswiller, studying Digital Design at Hogeschool PXL. Frontend, design, motion and more." />
+  <meta property="og:title" content="About me, Maarten de Klerk" />
+  <meta property="og:description" content="UI/UX designer and web developer from South Limburg." />
   <meta property="og:url" content="https://mdeklerk.online/en/about.html" />
-  <meta property="og:image" content="https://mdeklerk.online/assets/og-banner.jpg" />
+  <meta property="og:image" content="https://mdeklerk.online/assets/img/og-banner.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-
-  <script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){}</script>
-  <style id="mk-loader-css">
-/* Slash-loader tussen pagina's (kritiek, inline zodat hij bij de eerste paint al staat).
-   Paneel in var(--bg) met een groene schuine balk (14 graden) op beide randen:
-   inkomend staat hij dicht, uitgaand veegt hij van links naar rechts dicht,
-   en bij de reveal veegt hij naar rechts weg. Gedrag: claude skills/page-transition.js */
-.mk-loader{position:fixed;inset:0;z-index:99990;pointer-events:none;visibility:hidden;overflow:hidden}
-.mk-loader__panel{position:absolute;top:-12vh;bottom:-12vh;left:calc(-16vh - 60px);width:calc(100vw + 32vh + 120px);background:var(--bg);transform:translateX(calc(-100% - 90px)) skewX(-14deg);will-change:transform}
-.mk-loader__panel::before,.mk-loader__panel::after{content:"";position:absolute;top:0;bottom:0;width:22px;background:var(--accent,#32CD32);box-shadow:0 0 38px 8px rgba(50,205,50,.42)}
-.mk-loader__panel::after{right:-25px;border-right:3px solid #A8EBA8}
-.mk-loader__panel::before{left:-25px;border-left:3px solid #A8EBA8}
-.mk-loader__logo{position:absolute;left:50%;top:50%;width:56px;height:57px;margin:-28px 0 0 -28px;opacity:0;transition:opacity .25s ease}
-.mk-loader__logo svg{display:block;width:100%;height:100%;overflow:visible}
-.mk-loader__body{fill:var(--text)}
-.mk-loader__accent{fill:#32CD32;animation:mkLoaderGlow 1.1s var(--ease-in-out,ease-in-out) infinite}
-.mk-loader__knife{animation:mkLoaderKnife 1.1s var(--ease-in-out,ease-in-out) infinite}
-@keyframes mkLoaderKnife{from{transform:translateX(330px)}to{transform:translateX(-80px)}}
-@keyframes mkLoaderGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(50,205,50,0))}50%{filter:drop-shadow(0 0 9px rgba(50,205,50,.75))}}
-/* Inkomend: al dicht bij de eerste paint (class gezet door het inline script) */
-html.mk-loading .mk-loader{visibility:visible;animation:mkLoaderFailsafe .01s linear 5s forwards}
-html.mk-loading .mk-loader__panel{transform:translateX(0) skewX(-14deg)}
-html.mk-loading .mk-loader__logo{opacity:1}
-html.mk-loading #mk-intro{display:none}
-/* Uitgaand: van links naar rechts dichtvegen, dan het logo */
-.mk-loader.is-covering{visibility:visible;pointer-events:all}
-.mk-loader.is-covering .mk-loader__panel{transform:translateX(0) skewX(-14deg);transition:transform .45s var(--ease-in-out,ease-in-out)}
-.mk-loader.is-covered .mk-loader__logo{opacity:1}
-/* Reveal: naar rechts wegvegen; logo verdwijnt eerst */
-html.mk-loading .mk-loader.is-revealing .mk-loader__panel{transform:translateX(calc(100% + 90px)) skewX(-14deg);transition:transform .6s var(--ease-in-out,ease-in-out)}
-html.mk-loading .mk-loader.is-revealing .mk-loader__logo{opacity:0;transition:opacity .15s ease}
-.mk-loader.no-anim,.mk-loader.no-anim *{transition:none!important}
-/* Vangnet: hangt de JS, dan verdwijnt de loader na 5 s alsnog */
-@keyframes mkLoaderFailsafe{to{visibility:hidden;opacity:0}}
-/* Reduced motion: geen sweep, alleen een korte fade */
-@media (prefers-reduced-motion:reduce){
-.mk-loader__panel,html.mk-loading .mk-loader__panel,.mk-loader.is-covering .mk-loader__panel,html.mk-loading .mk-loader.is-revealing .mk-loader__panel{transform:none;transition:none}
-.mk-loader__panel::before,.mk-loader__panel::after{display:none}
-.mk-loader{transition:opacity .25s ease}
-html.mk-loading .mk-loader.is-revealing{opacity:0}
-.mk-loader__knife,.mk-loader__accent{animation:none}
-}
-  </style>
-  <script>try{if(sessionStorage.getItem('mk_visited')){document.documentElement.classList.add('mk-loading');window.__mkLoaderAt=performance.now();}}catch(e){}</script>
-  <!-- Zonder JavaScript: alles wat normaal via scroll-animaties binnenkomt meteen tonen -->
-  <noscript><style>[data-reveal],.hero-stagger>*,.s-beat__card{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}.mk-intro{display:none!important}.mk-loader{display:none!important}</style></noscript>
-
-  <link rel="stylesheet" href="../ui/css/fonts.css" />
-
-  <link rel="stylesheet" href="../ui/css/themes.css" />
-  <link rel="stylesheet" href="../ui/css/style.css" />
-  <link rel="stylesheet" href="../ui/css/animations.css" />
-  <link rel="stylesheet" href="../ui/css/components.css" />
-
-  <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml" />
-
-  <!-- Three.js core (UMD build — werkt via file:// en http://) -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
-
-  <!-- Three.js addons als losse scripts — moeten NA de core geladen worden
-       (defer behoudt de documentvolgorde, dus dat blijft gegarandeerd) -->
-  <script defer src="https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js" integrity="sha384-fljlqkjWlmSFjkESkQvm77heIZpoWmXEOzlCA7kOpGUH+95Zk0yGfQieWM2q136E" crossorigin="anonymous"></script>
-  <script defer src="https://unpkg.com/three@0.128.0/examples/js/environments/RoomEnvironment.js" integrity="sha384-UpJYDNQ/8wDmBlzh4lZ9VMbunag9yRAOGFiBWYVaf6/FCnrwc9qlto25EZVLhpph" crossorigin="anonymous"></script>
-  <script defer src="https://unpkg.com/three@0.128.0/examples/js/lights/RectAreaLightUniformsLib.js" integrity="sha384-f0w8ZriaESf/n239V7IQ/yRvdiq9iGIMrf/S4l/sBZRSvi2yZZ7P29qGbRAtajP7" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/assets/css/pages/over.css" />
+  <script src="/assets/js/meet.js" defer></script>
+  <script src="/assets/js/onthul.js" defer></script>
 </head>
-
-<body>
-  <!-- Slash-loader tussen pagina's (zie page-transition.js) -->
-  <div class="mk-loader" id="mk-loader" aria-hidden="true">
-    <div class="mk-loader__panel"></div>
-    <div class="mk-loader__logo">
-      <svg viewBox="0 0 275.5 278.1" width="56" height="57" focusable="false">
-        <defs>
-          <clipPath id="mkLoaderClip">
-            <path d="M220.89,22.98c-8.7,38.6-17.4,77.2-26.1,115.8,2.63,20.93,5.27,41.85,7.9,62.78,6.33-2.31,12.67-4.61,19-6.92L270.5,5.03c-16.54,5.98-33.07,11.97-49.61,17.95Z"/>
-            <path d="M221.3,22.83c-25.95,9.45-51.91,18.89-77.86,28.34-9.99,39.07-19.98,78.15-29.97,117.22l-30.19-57.79h-.46c-25.94,9.41-51.89,18.83-77.83,28.24v134.28c16.25-5.78,32.5-11.56,48.75-17.34v-99.46h.01s36.87,86.05,36.87,86.05c16.58-6.04,33.17-12.07,49.75-18.11l32.56-127.35v115.5c16.25-5.92,32.5-11.83,48.75-17.75l-.38-171.83Z"/>
-          </clipPath>
-          <linearGradient id="mkLoaderKnifeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#C9F5C9" stop-opacity="0"/>
-            <stop offset=".5" stop-color="#E4FBE4" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#C9F5C9" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path class="mk-loader__accent" d="M220.89,22.98c-8.7,38.6-17.4,77.2-26.1,115.8,2.63,20.93,5.27,41.85,7.9,62.78,6.33-2.31,12.67-4.61,19-6.92L270.5,5.03c-16.54,5.98-33.07,11.97-49.61,17.95Z"/>
-        <path class="mk-loader__body" d="M221.3,22.83c-25.95,9.45-51.91,18.89-77.86,28.34-9.99,39.07-19.98,78.15-29.97,117.22l-30.19-57.79h-.46c-25.94,9.41-51.89,18.83-77.83,28.24v134.28c16.25-5.78,32.5-11.56,48.75-17.34v-99.46h.01s36.87,86.05,36.87,86.05c16.58-6.04,33.17-12.07,49.75-18.11l32.56-127.35v115.5c16.25-5.92,32.5-11.83,48.75-17.75l-.38-171.83Z"/>
-        <g clip-path="url(#mkLoaderClip)">
-          <g class="mk-loader__knife">
-            <rect x="-22" y="-60" width="20" height="400" fill="url(#mkLoaderKnifeGrad)" transform="rotate(14 -12 140)"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-  </div>
-  <div class="bg-mesh" aria-hidden="true"></div>
-  <div class="bg-grain" aria-hidden="true"></div>
-  <canvas id="stars-canvas" class="stars-canvas" aria-hidden="true"></canvas>
-
-  <header class="nav">
-    <div class="nav__inner">
-      <a class="wordmark" href="index.html" aria-label="Maarten de Klerk — home">
-        <span class="wordmark__logo" aria-hidden="true"><img class="wordmark__img wordmark__img--on-dark" src="../assets/logo/m-logo-wit.svg" alt="" width="30" height="30" /><img class="wordmark__img wordmark__img--on-light" src="../assets/logo/m-logo-zwart.svg" alt="" width="30" height="30" /></span>
-        <span class="wordmark__name">Maarten de Klerk</span>
-      </a>
-      <nav class="nav__links" aria-label="Main menu">
-        <a class="nav__link" href="index.html">Home</a>
-        <a class="nav__link" href="about.html" aria-current="page">About</a>
-        <a class="nav__link" href="projects.html">Projects</a>
-        <a class="nav__link" href="contact.html">Contact</a>
+<body data-pagina="over">
+  <!-- schil:header -->
+  <a class="skiplink" href="#inhoud">Skip to content</a>
+  <header class="kop">
+    <div class="wrap kop__binnen">
+      <a class="kop__merk" href="/en/" aria-label="Maarten de Klerk, go to the homepage"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span class="kop__merk-naam" aria-hidden="true">Maarten de Klerk</span></a>
+      <nav class="kop__nav" aria-label="Main menu">
+        <ul><li><a class="navlink" href="/en/">Home</a></li><li><a class="navlink" href="/en/about.html" aria-current="page">About</a></li><li><a class="navlink" href="/en/projects.html">Projects</a></li><li><a class="navlink" href="/en/contact.html">Contact</a></li></ul>
       </nav>
-      <div class="nav__controls">
-        <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Toggle theme">
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-        <a class="icon-btn lang-toggle" href="../nl/over.html" data-no-transition aria-label="Schakel naar Nederlands">
-          <span>NL</span><span class="sep">/</span><span class="is-active">EN</span>
-        </a>
-        <button class="hamburger" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span><span></span>
-        </button>
+      <div class="kop__util">
+        <button class="thema" type="button" aria-pressed="false" aria-label="Dark mode" data-thema-knop><span class="thema__kant thema__kant--zon"><svg viewBox="0 0 16.7 16.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8.35" cy="8.35" r="2.75"/><path d="M13.95 8.35h2M12.31 12.31l1.41 1.41M8.35 13.95v2M4.39 12.31l-1.41 1.41M2.75 8.35h-2M4.39 4.39 2.98 2.98M8.35 2.75v-2M12.31 4.39l1.41-1.41"/></svg></span><span class="thema__kant thema__kant--maan"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.82 1.61A5.5 5.5 0 0 0 14.39 9.18 6.5 6.5 0 1 1 6.82 1.61Z"/></svg></span></button>
+        <div class="taal" role="group" aria-label="Language"><a href="/nl/over.html" hreflang="nl" lang="nl"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/about.html" hreflang="en" lang="en" aria-current="true"><span class="visueel-verborgen">English: </span>EN</a></div>
       </div>
+      <button class="kop__menuknop" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <span>Menu</span>
+        <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M2 7h18M2 15h18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
     </div>
   </header>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <a class="mobile-menu__link" data-idx="01" href="index.html">Home</a>
-    <a class="mobile-menu__link" data-idx="02" href="about.html">About</a>
-    <a class="mobile-menu__link" data-idx="03" href="projects.html">Projects</a>
-    <a class="mobile-menu__link" data-idx="04" href="contact.html">Contact</a>
-    <div class="mobile-menu__meta">
-      <a class="icon-btn tip" data-tip="GitHub" href="https://github.com/MaartenDeKlerkPXL" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
-      <a class="icon-btn tip" data-tip="LinkedIn" href="https://www.linkedin.com/in/maarten-deklerk0123/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-      <a class="icon-btn tip" data-tip="Email" href="mailto:maartendeklerk2002@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+  <div class="menu" id="menu" hidden data-menu>
+    <div class="menu__top">
+      <a class="kop__merk" href="/en/" aria-label="Maarten de Klerk, go to the homepage"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span aria-hidden="true">Maarten de Klerk</span></a>
+      <button class="kop__menuknop" type="button" data-menu-sluit aria-label="Close menu">
+        <span aria-hidden="true">Close</span>
+        <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M4 4l14 14M18 4 4 18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <nav class="menu__nav" aria-label="Main menu">
+      <ul><li><a class="" href="/en/">Home</a></li><li><a class="" href="/en/about.html" aria-current="page">About</a></li><li><a class="" href="/en/projects.html">Projects</a></li><li><a class="" href="/en/contact.html">Contact</a></li></ul>
+    </nav>
+    <div class="menu__util">
+      <button class="thema" type="button" aria-pressed="false" aria-label="Dark mode" data-thema-knop><span class="thema__kant thema__kant--zon"><svg viewBox="0 0 16.7 16.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8.35" cy="8.35" r="2.75"/><path d="M13.95 8.35h2M12.31 12.31l1.41 1.41M8.35 13.95v2M4.39 12.31l-1.41 1.41M2.75 8.35h-2M4.39 4.39 2.98 2.98M8.35 2.75v-2M12.31 4.39l1.41-1.41"/></svg></span><span class="thema__kant thema__kant--maan"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.82 1.61A5.5 5.5 0 0 0 14.39 9.18 6.5 6.5 0 1 1 6.82 1.61Z"/></svg></span></button>
+      <div class="taal" role="group" aria-label="Language"><a href="/nl/over.html" hreflang="nl" lang="nl"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/about.html" hreflang="en" lang="en" aria-current="true"><span class="visueel-verborgen">English: </span>EN</a></div>
     </div>
   </div>
+  <!-- /schil:header -->
 
-  <main>
-    <section class="page-hero page-hero--about">
-      <div class="container">
-        <div class="avail-badge" data-reveal="fade-up" style="margin-inline:auto">
-          <span class="avail-dot" aria-hidden="true"></span>
-          <span>Available for new projects</span>
-        </div>
-        <h1 class="page-hero__name" data-reveal="fade-up" data-delay="1">Maarten<br>de&nbsp;Klerk.</h1>
-        <p class="page-hero__role" data-reveal="fade-up" data-delay="2">UI/UX Designer &amp; Web Developer · South Limburg</p>
-        <div class="page-hero__stats" data-reveal="fade-up" data-delay="3">
-          <div class="page-hero__stat">
-            <span class="page-hero__stat-n" data-live-stat="years">5+</span>
-            <span class="page-hero__stat-l">years experience</span>
-          </div>
-          <span class="page-hero__stat-div" aria-hidden="true"></span>
-          <div class="page-hero__stat">
-            <span class="page-hero__stat-n" data-live-stat="projects">15+</span>
-            <span class="page-hero__stat-l">projects</span>
-          </div>
-          <span class="page-hero__stat-div" aria-hidden="true"></span>
-          <div class="page-hero__stat">
-            <span class="page-hero__stat-n">11+</span>
-            <span class="page-hero__stat-l">skills &amp; tools</span>
-          </div>
-        </div>
-        <div class="page-hero__scroll-hint" data-reveal="fade-up" data-delay="4">
-          <span>Scroll for the story</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- S-CURVE SCROLL SECTION (v6.2 — stars + GLB MacBook) -->
-    <section class="s-story section" id="sStory" aria-label="About me">
-      <div class="container">
-
-        <div class="s-laptop-stage" id="sLaptopStage">
-          <canvas id="s-laptop-canvas" class="s-laptop-canvas"></canvas>
-          <div class="s-laptop-halo" aria-hidden="true"></div>
+  <main id="inhoud" tabindex="-1">
+    <!-- ============ Hero ============ -->
+    <section class="hero over-hero" aria-labelledby="hero-titel">
+      <div class="kolommen" aria-hidden="true"><div class="wrap raster"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="wrap">
+        <div class="hero__kopblok">
+          <h1 id="hero-titel" class="band-kop over-hero__kop" data-band data-cap="eerste">
+            <span class="band-kop__regel"><span class="band-kop__tekst">Hi, I'm</span></span>
+            <span class="band-kop__regel"><span class="band-kop__tekst">Maarten.</span></span>
+          </h1>
         </div>
 
-        <div class="s-path-wrap" aria-hidden="true">
-          <svg class="s-path-svg" id="sStorySvg" viewBox="0 0 800 4000" preserveAspectRatio="xMidYMid meet" fill="none">
-            <defs>
-              <linearGradient id="pathGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%"   stop-color="#32CD32" stop-opacity="0"/>
-                <stop offset="20%"  stop-color="#46D946" stop-opacity="0.7"/>
-                <stop offset="50%"  stop-color="#7BE07B" stop-opacity="0.9"/>
-                <stop offset="80%"  stop-color="#46D946" stop-opacity="0.7"/>
-                <stop offset="100%" stop-color="#32CD32" stop-opacity="0"/>
-              </linearGradient>
-              <filter id="pathGlow">
-                <feGaussianBlur stdDeviation="2.5" result="blur"/>
-                <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-            <path id="sPath"
-              d="M 400 0 C 400 300, 680 400, 680 650 C 680 900, 120 1000, 120 1250 C 120 1500, 680 1600, 680 1850 C 680 2100, 120 2200, 120 2450 C 120 2700, 680 2800, 680 3050 C 680 3300, 400 3600, 400 4000"
-              stroke="url(#pathGrad)" stroke-width="1.5" filter="url(#pathGlow)"
-              stroke-dasharray="5500" stroke-dashoffset="5500"/>
-          </svg>
-        </div>
-
-        <div class="s-beats-wrap" id="sBeatsWrap">
-
-          <!-- BEAT 0: Photo -->
-          <div class="s-beat s-beat--left" data-beat="0">
-            <div class="s-beat__line" aria-hidden="true"></div>
-            <div class="s-beat__card" data-card>
-              <div class="s-beat__photo-ring">
-                <picture>
-                  <source srcset="../assets/Overmij-foto.webp" type="image/webp" />
-                  <img src="../assets/Overmij-foto.jpg" alt="Maarten de Klerk" class="s-beat__photo" loading="lazy" width="700" height="641" />
-                </picture>
-              </div>
-              <div class="s-beat__chips">
-                <span class="chip">📍 Nijswiller, NL</span>
-                <span class="chip">🎓 Digital Design · PXL</span>
-                <span class="chip chip--green">💼 Available</span>
-              </div>
-            </div>
+        <div class="hero__onder raster">
+          <div class="over-hero__intro">
+            <p class="over-hero__lead">UI/UX designer and web developer from South Limburg.</p>
+            <p class="tekst">I design brands and build websites for small businesses in Limburg. I also study Digital Design at Hogeschool PXL and am building my own news platform, BrightNews.</p>
+            <dl class="minicijfers">
+              <div><dt>Years of experience</dt><dd>5+</dd></div>
+              <div><dt>Projects</dt><dd>15+</dd></div>
+              <div><dt>Skills &amp; tools</dt><dd>11+</dd></div>
+            </dl>
           </div>
 
-          <!-- BEAT 1: Intro -->
-          <div class="s-beat s-beat--right" data-beat="1">
-            <div class="s-beat__line" aria-hidden="true"></div>
-            <div class="s-beat__card" data-card>
-              <span class="s-beat__num">01</span>
-              <span class="eyebrow">Intro</span>
-              <h2>Hi, I'm<br>Maarten.</h2>
-              <p>UI/UX Designer and web developer from the beautiful South Limburg region. I design brands and build websites for small businesses in Limburg.</p>
-              <div class="s-beat__stat-row">
-                <div class="s-beat__stat">
-                  <span class="s-beat__stat-n" data-counter data-target="5" data-suffix="+" data-live-stat="years">5+</span>
-                  <span class="s-beat__stat-l">Years experience</span>
-                </div>
-                <div class="s-beat__stat">
-                  <span class="s-beat__stat-n" data-counter data-target="19" data-suffix="+" data-live-stat="projects">15+</span>
-                  <span class="s-beat__stat-l">Projects</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="portret">
+            <figure class="portret__figuur">
+              <div class="portret__maat portret__maat--b maat redline" aria-hidden="true"><span data-maat="b" data-maat-van="#portret-foto">421</span></div>
+              <div class="portret__maat portret__maat--h maat maat--v redline" aria-hidden="true"><span data-maat="h" data-maat-van="#portret-foto">562</span></div>
+              <picture>
+                <source type="image/avif" srcset="/assets/img/maarten-portret-480.avif" />
+                <source type="image/webp" srcset="/assets/img/maarten-portret-480.webp" />
+                <img id="portret-foto" class="portret__foto" src="/assets/img/maarten-portret-480.jpg" width="480" height="640" alt="Portrait of Maarten de Klerk" />
+              </picture>
+              <figcaption class="portret__fig redline">Fig. 1&nbsp; Maarten de Klerk, 3&nbsp;:&nbsp;4</figcaption>
+            </figure>
+            <!-- TODO: portret in hogere resolutie aanleveren (nu 480 × 640, bijsnede van de oude Overmij-foto) -->
 
-          <!-- BEAT 2: UI/UX -->
-          <div class="s-beat s-beat--left" data-beat="2">
-            <div class="s-beat__line" aria-hidden="true"></div>
-            <div class="s-beat__card" data-card>
-              <span class="s-beat__num">02</span>
-              <span class="eyebrow">Skill</span>
-              <h2>UI/UX<br>Design.</h2>
-              <p>From wireframe to prototype. I design with the user at the centre and think in systems.</p>
-              <div class="s-beat__tools">
-                <span class="s-beat__tool" style="--i:0"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.354-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.019 3.019 3.019h3.117V1.471H8.148zm4.587 15.019H3.648V9.471h9.088v6.019zm-7.617-1.471h6.146v-3.077H5.118v3.077zm7.617 7.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zm-4.587-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.019 3.019 3.019h3.117v-6.038H8.148zm9.704-2.471h-4.588v-8.981h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491z"/></svg>Figma</span>
-                <span class="s-beat__tool" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>Wireframing</span>
-                <span class="s-beat__tool" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>Prototyping</span>
-              </div>
+            <div class="portret__leiders" aria-hidden="true">
+              <svg viewBox="0 0 433.33 562" preserveAspectRatio="none" focusable="false">
+                <path d="M433.33 34 371.56 236.04" />
+                <path d="M433.33 201.04 387.62 67.44" />
+                <path d="M433.33 367.98 235.94 359.68" />
+                <path d="M417.33 535.02 328.64 483.32" />
+              </svg>
+              <span class="portret__punt" style="left: 85.75%; top: 42%"></span>
+              <span class="portret__punt" style="left: 89.45%; top: 12%"></span>
+              <span class="portret__punt" style="left: 54.45%; top: 64%"></span>
+              <span class="portret__punt" style="left: 75.84%; top: 86%"></span>
             </div>
-          </div>
 
-          <!-- BEAT 3: Web Dev -->
-          <div class="s-beat s-beat--right" data-beat="3">
-            <div class="s-beat__line" aria-hidden="true"></div>
-            <div class="s-beat__card" data-card>
-              <span class="s-beat__num">03</span>
-              <span class="eyebrow">Skill</span>
-              <h2>Web<br>Development.</h2>
-              <p>Vanilla HTML, CSS and JavaScript. Three.js, animations from scratch. No framework needed when you know the basics.</p>
-              <div class="s-beat__tools">
-                <span class="s-beat__tool" style="--i:0"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>HTML/CSS</span>
-                <span class="s-beat__tool" style="--i:1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>JavaScript</span>
-                <span class="s-beat__tool" style="--i:2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"/></svg>Three.js</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- BEAT 4: Visual Design -->
-          <div class="s-beat s-beat--left" data-beat="4">
-            <div class="s-beat__line" aria-hidden="true"></div>
-            <div class="s-beat__card" data-card>
-              <span class="s-beat__num">04</span>
-              <span class="eyebrow">Skill</span>
-              <h2>Visual<br>Design.</h2>
-              <p>From logo to landing page. Visuals with a purpose, not just decoration.</p>
-              <div class="s-beat__tools">
-                <span class="s-beat__tool" style="--i:0"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg>Illustrator</span>
-                <span class="s-beat__tool" style="--i:1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg>Photoshop</span>
-                <span class="s-beat__tool" style="--i:2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.25.3C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm11.31 5.13h2.03c.05-.01.09.03.1.07v9.54c0 .18.01.38.02.6.02.21.03.41.04.58 0 .07-.03.13-.1.16-.52.22-1.07.38-1.63.48-.5.09-1.02.14-1.54.14-.74.01-1.48-.14-2.15-.45-.63-.29-1.15-.77-1.51-1.36-.37-.61-.55-1.37-.55-2.28-.01-.74.18-1.47.55-2.11.38-.65.93-1.19 1.59-1.55.7-.39 1.54-.58 2.53-.58.05 0 .12 0 .21.01s.19.01.31.02V5.54c0-.07.03-.11.1-.11zm-8.93.86h1.95c.06-.01.12.03.13.1.01.01.01.02.01.03v10.26c0 .11-.05.16-.14.16H6.62c-.09 0-.13-.05-.13-.16V6.42c0-.09.05-.13.14-.13zm8.23 4.24c-.39 0-.78.08-1.13.26-.34.17-.63.42-.85.74-.22.32-.33.75-.33 1.27-.01.35.05.7.17 1.03.1.27.25.51.45.71.19.18.42.32.68.4.27.09.55.13.83.13.15 0 .29-.01.42-.02.13.01.25-.01.36-.05v-4.4c-.09-.02-.18-.04-.27-.05-.11-.01-.22-.02-.33-.02z"/></svg>InDesign</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- BEAT 5: Motion & 3D -->
-          <div class="s-beat s-beat--right" data-beat="5">
-            <div class="s-beat__line" aria-hidden="true"></div>
-            <div class="s-beat__card" data-card>
-              <span class="s-beat__num">05</span>
-              <span class="eyebrow">Skill</span>
-              <h2>Motion<br>&amp; 3D.</h2>
-              <p>After Effects for motion, Blender for 3D. Animation is communication, not decoration.</p>
-              <div class="s-beat__tools">
-                <span class="s-beat__tool" style="--i:0"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></svg>After Effects</span>
-                <span class="s-beat__tool" style="--i:1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg>Blender</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- BEAT 6: CTA -->
-          <div class="s-beat s-beat--left" data-beat="6">
-            <div class="s-beat__line" aria-hidden="true"></div>
-            <div class="s-beat__card s-beat__card--cta float-glow" data-card>
-              <span class="s-beat__num">06</span>
-              <span class="eyebrow">Available now</span>
-              <h2>Let's<br>build.</h2>
-              <p>Looking for a developer or designer? I'd love to hear what you need.</p>
-              <a class="btn btn--primary" href="contact.html">Get in touch
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--tight" id="skills-section">
-      <div class="container">
-        <div class="section-head" data-reveal="fade-up">
-          <span class="diag-bar sm"></span>
-          <span class="eyebrow">Skills</span>
-          <h2>What I bring to the table</h2>
-        </div>
-        <div class="skills-grid">
-          <article class="card skill-card" data-reveal="fade-up" data-delay="0">
-            <div class="skill-card__top">
-              <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-              <h3>Frontend Development</h3>
-            </div>
-            <p class="skill-card__sub">HTML, CSS, JavaScript</p>
-            <div class="skill-card__tags" style="margin-top:14px">
-              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
-            </div>
-          </article>
-          <article class="card skill-card" data-reveal="fade-up" data-delay="80">
-            <div class="skill-card__top">
-              <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span>
-              <h3>UI/UX Design</h3>
-            </div>
-            <p class="skill-card__sub">Figma, wireframing, prototyping</p>
-            <div class="skill-card__tags" style="margin-top:14px">
-              <span class="tag">Figma</span><span class="tag">Wireframing</span><span class="tag">Prototyping</span>
-            </div>
-          </article>
-          <article class="card skill-card" data-reveal="fade-up" data-delay="160">
-            <div class="skill-card__top">
-              <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span>
-              <h3>Responsive Design</h3>
-            </div>
-            <p class="skill-card__sub">Mobile-first, cross-browser</p>
-            <div class="skill-card__tags" style="margin-top:14px">
-              <span class="tag">Mobile-first</span><span class="tag">Cross-browser</span>
-            </div>
-          </article>
-          <article class="card skill-card" data-reveal="fade-up" data-delay="0">
-            <div class="skill-card__top">
-              <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span>
-              <h3>Graphic Design</h3>
-            </div>
-            <p class="skill-card__sub">Illustrator, Photoshop, InDesign</p>
-            <div class="skill-card__tags" style="margin-top:14px">
-              <span class="tag">Illustrator</span><span class="tag">Photoshop</span><span class="tag">InDesign</span>
-            </div>
-          </article>
-          <article class="card skill-card" data-reveal="fade-up" data-delay="80">
-            <div class="skill-card__top">
-              <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg></span>
-              <h3>Motion &amp; 3D</h3>
-            </div>
-            <p class="skill-card__sub">After Effects, Blender</p>
-            <div class="skill-card__tags" style="margin-top:14px">
-              <span class="tag">After Effects</span><span class="tag">Blender</span>
-            </div>
-          </article>
-          <article class="card skill-card" data-reveal="fade-up" data-delay="160">
-            <div class="skill-card__top">
-              <span class="skill-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/><path d="m12 12 4-4"/></svg></span>
-              <h3>Web Performance</h3>
-            </div>
-            <p class="skill-card__sub">SEO, accessibility, Lighthouse</p>
-            <div class="skill-card__tags" style="margin-top:14px">
-              <span class="tag">SEO</span><span class="tag">Accessibility</span><span class="tag">Lighthouse</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--tight">
-      <div class="container">
-        <div class="section-head" data-reveal="fade-up">
-          <span class="eyebrow">Toolbox</span>
-          <h2>Software &amp; tools</h2>
-        </div>
-        <div class="tools-grid tools-grid--capped" data-reveal="fade-up">
-          <div class="tool-group">
-            <span class="tool-group__label">Code</span>
-            <div class="tool-group__row">
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg></span><span>HTML</span></div>
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg></span><span>CSS</span></div>
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg></span><span>JavaScript</span></div>
-            </div>
-          </div>
-          <div class="tool-group">
-            <span class="tool-group__label">Design</span>
-            <div class="tool-group__row">
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></span><span>Figma</span></div>
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg></span><span>Illustrator</span></div>
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg></span><span>Photoshop</span></div>
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.25.3C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm11.31 5.13h2.03c.05-.01.09.03.1.07v9.54c0 .18.01.38.02.6.02.21.03.41.04.58 0 .07-.03.13-.1.16-.52.22-1.07.38-1.63.48-.5.09-1.02.14-1.54.14-.74.01-1.48-.14-2.15-.45-.63-.29-1.15-.77-1.51-1.36-.37-.61-.55-1.37-.55-2.28-.01-.74.18-1.47.55-2.11.38-.65.93-1.19 1.59-1.55.7-.39 1.54-.58 2.53-.58.05 0 .12 0 .21.01s.19.01.31.02V5.54c0-.07.03-.11.1-.11zm-8.93.86h1.95c.06-.01.12.03.13.1.01.01.01.02.01.03v10.26c0 .11-.05.16-.14.16H6.62c-.09 0-.13-.05-.13-.16V6.42c0-.09.05-.13.14-.13zm8.23 4.24c-.39 0-.78.08-1.13.26-.34.17-.63.42-.85.74-.22.32-.33.75-.33 1.27-.01.35.05.7.17 1.03.1.27.25.51.45.71.19.18.42.32.68.4.27.09.55.13.83.13.15 0 .29-.01.42-.02.13.01.25-.01.36-.05v-4.4c-.09-.02-.18-.04-.27-.05-.11-.01-.22-.02-.33-.02z"/></svg></span><span>InDesign</span></div>
-            </div>
-          </div>
-          <div class="tool-group">
-            <span class="tool-group__label">Motion &amp; Dev</span>
-            <div class="tool-group__row">
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></svg></span><span>After Effects</span></div>
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg></span><span>Blender</span></div>
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></span><span>GitHub</span></div>
-              <div class="tool"><span class="tool__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.53 4.306v15.363q0 .807-.472 1.433-.472.627-1.253.85l-6.888 1.974q-.136.037-.29.055-.156.019-.293.019-.396 0-.72-.105-.321-.106-.656-.292l-4.505-2.544q-.248-.137-.391-.366-.143-.23-.143-.515 0-.434.304-.738.304-.305.739-.305h5.831V4.964l-4.38 1.563q-.533.187-.856.658-.322.472-.322 1.03v8.078q0 .496-.248.912-.25.416-.683.651l-2.072 1.13q-.286.148-.571.148-.497 0-.844-.347-.348-.347-.348-.844V6.563q0-.62.33-1.19.328-.571.874-.881L11.07.285q.248-.136.534-.21.285-.075.57-.075.211 0 .38.031.166.031.364.093l6.888 1.899q.384.11.7.329.317.217.547.52.23.305.353.67.125.367.125.764zm-1.588 15.363V4.306q0-.273-.16-.478-.163-.204-.423-.28l-3.388-.93q-.397-.111-.794-.23-.397-.117-.794-.216v19.68l4.976-1.427q.26-.074.422-.28.161-.204.161-.477z"/></svg></span><span>MS Office</span></div>
-            </div>
+            <dl class="portret__notities">
+              <div><dt>Role</dt><dd>UI/UX designer and web developer</dd></div>
+              <div><dt>Based in</dt><dd>Nijswiller, South Limburg</dd></div>
+              <div><dt>Education</dt><dd>Digital Design, Hogeschool PXL</dd></div>
+              <div><dt>Status</dt><dd class="status">Available for new projects</dd></div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EDUCATION -->
-    <section class="section section--tight" id="education-section">
-      <div class="container">
-        <div class="section-head" data-reveal="fade-up">
-          <span class="eyebrow">Education</span>
-          <h2>Digital Design</h2>
-          <p>Associate degree (Graduaat Digitale Vormgeving) at Hogeschool PXL in Hasselt, 2024 to 2027. These are the courses I took each year.</p>
-        </div>
-        <div class="edu-grid">
-          <article class="card edu-card" data-reveal="fade-up" data-delay="0">
-            <div class="edu-card__top">
-              <h3>2024–25</h3>
-              <span class="chip">Completed</span>
+    <!-- ============ Wat ik kan ============ -->
+    <section class="sectie kunde" aria-labelledby="kunde-titel">
+      <div class="sectie__gids" aria-hidden="true"><span class="sectie__gids-label">What I can do</span></div>
+      <div class="wrap">
+        <h2 id="kunde-titel" class="h2">What I can do.</h2>
+        <ul class="kunde__lijst">
+          <li class="kunde__rij raster">
+            <div class="kunde__kopvak">
+              <h3 class="kunde__kop kunde__kop--selectie" id="kunde-uiux">
+                UI/UX Design
+                <span class="selectie" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="selectie__maat" data-maat="bh" data-maat-van="#kunde-uiux .selectie">466 × 92</span></span>
+              </h3>
             </div>
-            <p class="edu-card__count">6 courses</p>
-            <ul class="edu-card__list">
-              <li>Graphic Skills 1</li>
-              <li>Graphic Skills 2</li>
-              <li>Digital Branding</li>
-              <li>UX Design 1</li>
-              <li>Data Essentials</li>
-              <li>Scripting</li>
+            <div class="kunde__tekst">
+              <p>From wireframe to prototype. I design from the user's point of view and think in systems.</p>
+              <p class="kunde__tools">Figma, wireframing, prototyping</p>
+            </div>
+          </li>
+          <li class="kunde__rij raster">
+            <div class="kunde__kopvak">
+              <h3 class="kunde__kop kunde__kop--code"><span class="kunde__tag" aria-hidden="true">&lt;h3&gt;</span><span>Web Development</span><span class="kunde__tag" aria-hidden="true">&lt;/h3&gt;</span><span class="kunde__cursor" aria-hidden="true"></span></h3>
+              <!-- In Figma staat <h2>; op de pagina is dit een h3, dus de tag zegt <h3>. -->
+            </div>
+            <div class="kunde__tekst">
+              <p>HTML, CSS and JavaScript, plus Three.js and custom animation. If you master the basics, you don't need a framework.</p>
+              <p class="kunde__tools">HTML, CSS, JavaScript, Three.js</p>
+            </div>
+          </li>
+          <li class="kunde__rij raster">
+            <div class="kunde__kopvak">
+              <h3 class="kunde__kop kunde__kop--hulplijnen">
+                Graphic design
+                <span class="hulplijnen" aria-hidden="true">
+                  <span class="hulplijn hulplijn--cap"><span>cap height</span></span>
+                  <span class="hulplijn hulplijn--x"><span>x-height</span></span>
+                  <span class="hulplijn hulplijn--base"><span>baseline</span></span>
+                </span>
+              </h3>
+              <p class="kunde__spec redline" aria-hidden="true">Archivo ExtraBold, 72 / 84, −4%</p>
+            </div>
+            <div class="kunde__tekst">
+              <p>From logo to landing page. Visuals with a purpose, not decoration.</p>
+              <p class="kunde__tools">Illustrator, Photoshop, InDesign</p>
+            </div>
+          </li>
+          <li class="kunde__rij raster" data-onthul>
+            <div class="kunde__kopvak">
+              <h3 class="kunde__kop kunde__kop--beweging">
+                <span class="spoor" aria-hidden="true"><span>Motion &amp; 3D</span><span>Motion &amp; 3D</span><span>Motion &amp; 3D</span></span>
+                <span class="beweging__pijl" aria-hidden="true"></span>
+                <span class="beweging__tekst">Motion &amp; 3D</span>
+                <span class="easing" aria-hidden="true">
+                  <svg viewBox="0 0 80 56" focusable="false"><path d="M0 56C17.6 0 28.8 0 80 0" /></svg>
+                  <span class="easing__label">ease-out, 320 ms</span>
+                </span>
+              </h3>
+            </div>
+            <div class="kunde__tekst">
+              <p>After Effects for motion, Blender for 3D. Movement that explains something.</p>
+              <p class="kunde__tools">After Effects, Blender</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Principes ============ -->
+    <section class="sectie principes" aria-labelledby="principes-titel">
+      <div class="sectie__gids" aria-hidden="true"><span class="sectie__gids-label">Principles</span></div>
+      <div class="wrap">
+        <div class="raster sectiekop">
+          <h2 id="principes-titel" class="h2">What I believe in.</h2>
+          <p class="sectiekop__intro">Three sentences I rewrite often, until they are right.</p>
+        </div>
+        <ul class="principes__lijst" data-onthul>
+          <li>
+            <p class="principe__label">On visuals</p>
+            <p class="principe__zin"><span class="visueel-verborgen">Visuals with a purpose.</span><span aria-hidden="true">Visuals <del>as decoration</del><span class="caret"></span> <ins>with a purpose</ins>.</span></p>
+          </li>
+          <li>
+            <p class="principe__label">On motion</p>
+            <p class="principe__zin"><span class="visueel-verborgen">Animation that explains something.</span><span aria-hidden="true">Animation <del>for show</del><span class="caret"></span> <ins>that explains something</ins>.</span></p>
+          </li>
+          <li>
+            <p class="principe__label">On code</p>
+            <p class="principe__zin"><span class="visueel-verborgen">The basics, well mastered.</span><span aria-hidden="true"><del>A framework</del><span class="caret"></span> <ins>The basics</ins>, well mastered.</span></p>
+          </li>
+        </ul>
+        <p class="principes__noot redline" aria-hidden="true">Struck through and inserted the way an editor corrects, in the colour of the redlines.</p>
+      </div>
+    </section>
+
+    <!-- ============ Opleiding ============ -->
+    <section class="sectie opleiding" aria-labelledby="opleiding-titel">
+      <div class="sectie__gids" aria-hidden="true"><span class="sectie__gids-label">Education</span></div>
+      <div class="wrap">
+        <div class="raster sectiekop">
+          <h2 id="opleiding-titel" class="h2">Digital Design<br />at Hogeschool PXL.</h2>
+          <p class="sectiekop__intro">Associate degree in Hasselt, from 2024 to 2027.</p>
+        </div>
+
+        <div class="tijdbalk" data-onthul style="--voortgang: 0.75">
+          <div class="maat maat--midden redline" aria-hidden="true"><span>Associate degree in Digital Design, 3 years</span></div>
+          <div class="liniaal" aria-hidden="true">
+            <span class="liniaal__balk"></span>
+            <i style="left: 0"></i><i class="kort" style="left: 16.667%"></i><i style="left: 33.333%"></i><i class="kort" style="left: 50%"></i><i style="left: 66.667%"></i><i class="kort" style="left: 83.333%"></i><i style="left: 100%"></i>
+            <!-- TODO: datum en percentage bijwerken zodra het volgende semester begint -->
+            <span class="liniaal__nu"><span>Now, December 2026, 75%</span></span>
+          </div>
+          <p class="visueel-verborgen">Progress: by December 2026, about 75% of the programme is complete.</p>
+        </div>
+
+        <div class="raster jaren">
+          <div class="jaar">
+            <h3 class="jaar__titel">2024–25</h3>
+            <p class="jaar__status">Completed, 6 courses</p>
+            <ul class="vakken">
+              <li class="is-af">Graphic Skills 1</li>
+              <li class="is-af">Graphic Skills 2</li>
+              <li class="is-af">Digital Branding</li>
+              <li class="is-af">UX Design 1</li>
+              <li class="is-af">Data Essentials</li>
+              <li class="is-af">Scripting</li>
             </ul>
-          </article>
-          <article class="card edu-card" data-reveal="fade-up" data-delay="80">
-            <div class="edu-card__top">
-              <h3>2025–26</h3>
-              <span class="chip">Completed</span>
-            </div>
-            <p class="edu-card__count">12 courses</p>
-            <ul class="edu-card__list">
-              <li>Web Essentials</li>
-              <li>UI Design 1</li>
-              <li>Interaction Design</li>
-              <li>Motion Design</li>
-              <li>CMS – Web</li>
-              <li>CMS – Design</li>
-              <li>Digital Marketing</li>
-              <li>IT Organisation</li>
-              <li>Communication Skills 1</li>
-              <li>Communication Skills 2</li>
-              <li>Work-based Learning 1</li>
-              <li>Work-based Learning 2</li>
+          </div>
+          <div class="jaar">
+            <h3 class="jaar__titel">2025–26</h3>
+            <p class="jaar__status">Completed, 12 courses</p>
+            <ul class="vakken">
+              <li class="is-af">Web Essentials</li>
+              <li class="is-af">UI Design 1</li>
+              <li class="is-af">Interaction Design</li>
+              <li class="is-af">Motion Design</li>
+              <li class="is-af">CMS – Web</li>
+              <li class="is-af">CMS – Design</li>
+              <li class="is-af">Digital Marketing</li>
+              <li class="is-af">IT Organisation</li>
+              <li class="is-af">Communication Skills 1</li>
+              <li class="is-af">Communication Skills 2</li>
+              <li class="is-af">Work-based Learning 1</li>
+              <li class="is-af">Work-based Learning 2</li>
             </ul>
-          </article>
-          <article class="card edu-card is-current" data-reveal="fade-up" data-delay="160">
-            <div class="edu-card__top">
-              <h3>2026–27</h3>
-              <span class="chip chip--green">In progress</span>
-            </div>
-            <p class="edu-card__count">5 courses this semester</p>
-            <ul class="edu-card__list">
+          </div>
+          <div class="jaar">
+            <h3 class="jaar__titel">2026–27</h3>
+            <p class="jaar__status jaar__status--nu">In progress, 5 courses this semester</p>
+            <ul class="vakken">
               <li>UI Design 2</li>
               <li>UX Design 2</li>
               <li>Data Visualisation – Design</li>
               <li>Project Management</li>
               <li>Work-based Learning 3 – Design</li>
             </ul>
-            <p class="edu-card__next">Still to come: Work-based Learning 4 and the graduation project.</p>
-          </article>
+            <p class="jaar__daarna">Still to come: Work-based Learning 4 and the graduation project.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="cta-banner float-glow" data-reveal="rise-up">
-          <div class="cta-banner__inner hero-stagger">
-            <h2>Curious what we could make together?</h2>
-            <p>Take a look at my work or send me a quick message.</p>
-            <a class="btn btn--ghost btn--lg" href="projects.html">View projects
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
+    <!-- ============ CTA ============ -->
+    <section class="cta" aria-labelledby="cta-titel">
+      <div class="wrap">
+        <h2 id="cta-titel" class="cta__kop">Curious what we could make together?</h2>
+        <div class="knoprij">
+          <a class="knop" href="/en/contact.html">Get in touch</a>
+          <a class="link" href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer float-glow">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="wordmark" href="index.html"><span class="wordmark__logo" aria-hidden="true"><img class="wordmark__img wordmark__img--on-dark" src="../assets/logo/m-logo-wit.svg" alt="" width="30" height="30" /><img class="wordmark__img wordmark__img--on-light" src="../assets/logo/m-logo-zwart.svg" alt="" width="30" height="30" /></span><span class="wordmark__name">Maarten de Klerk</span></a>
-          <p>UI/UX Designer &amp; Web Developer from Nijswiller. Brand and web for small businesses in Limburg.</p>
-          <div class="footer__social">
-            <a class="icon-btn tip" data-tip="GitHub" href="https://github.com/MaartenDeKlerkPXL" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
-            <a class="icon-btn tip" data-tip="LinkedIn" href="https://www.linkedin.com/in/maarten-deklerk0123/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-            <a class="icon-btn tip" data-tip="Email" href="mailto:maartendeklerk2002@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
-          </div>
+  <!-- schil:footer -->
+  <footer class="voet">
+    <div class="wrap">
+      <div class="raster voet__raster">
+        <div class="voet__merk">
+          <a class="voet__naam" href="/en/"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span>Maarten de Klerk</span></a>
+          <p class="voet__tagline">UI/UX Designer &amp; Web Developer</p>
         </div>
-        <div>
-          <h3>Navigation</h3>
-          <div class="footer__links">
-            <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
-          </div>
+        <nav class="voet__kol voet__kol--nav" aria-label="Navigation">
+          <h2>Navigation</h2>
+          <ul><li><a href="/en/">Home</a></li><li><a href="/en/about.html">About</a></li><li><a href="/en/projects.html">Projects</a></li><li><a href="/en/contact.html">Contact</a></li><li><a href="/en/privacy.html">Privacy</a></li></ul>
+        </nav>
+        <div class="voet__kol voet__kol--contact">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a></li>
+            <li><a href="tel:+31644208005">+31 6 44208005</a></li>
+            <li>Nijswiller, the Netherlands</li>
+          </ul>
         </div>
-        <div>
-          <h3>Contact</h3>
-          <div class="footer__links">
-            <a href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a>
-            <a href="tel:+31644208005">+31 6 44208005</a>
-            <span style="color: var(--text-muted)">Nijswiller, Netherlands</span>
-          </div>
+        <div class="voet__kol voet__kol--bedrijf">
+          <h2>Company details</h2>
+          <ul>
+            <li>Maarten de Klerk</li>
+            <li>Sole proprietorship</li>
+            <li>KVK 42048341</li>
+            <li>Vossenstraat 19</li>
+            <li>6286 BW Wittem</li>
+          </ul>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span class="footer__legal">Maarten de Klerk · sole proprietorship · Chamber of Commerce (KVK) no. 42048341 · Vossenstraat 19, 6286BW Wittem, Netherlands</span>
-        <span>Made with <span class="heart">❤</span> by Maarten de Klerk · © <span data-year>2026</span></span>
-        <span>UI/UX Designer &amp; Web Developer</span>
+      <div class="voet__onder">
+        <p>© 2026 Maarten de Klerk, UI/UX Designer &amp; Web Developer</p>
+        <div class="taal" role="group" aria-label="Language"><a href="/nl/over.html" hreflang="nl" lang="nl"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/about.html" hreflang="en" lang="en" aria-current="true"><span class="visueel-verborgen">English: </span>EN</a></div>
       </div>
     </div>
   </footer>
-
-  <button class="scroll-top" id="scrollTop" aria-label="Back to top">
-    <svg class="scroll-top__ring" viewBox="0 0 44 44">
-      <defs>
-        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#32CD32"/>
-          <stop offset="100%" stop-color="#7BE07B"/>
-        </linearGradient>
-      </defs>
-      <rect x="2" y="2" width="40" height="40" rx="10" class="ring-track"/>
-      <rect x="2" y="2" width="40" height="40" rx="10" class="ring-fill" id="scrollRingFill"/>
-    </svg>
-    <svg class="scroll-top__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>
-  </button>
-
-  <script defer src="../claude%20skills/theme-toggle.js"></script>
-  <script defer src="../claude%20skills/cursor.js"></script>
-  <script defer src="../claude%20skills/magnetic.js"></script>
-  <script defer src="../claude%20skills/tilt.js"></script>
-  <script defer src="../claude%20skills/typewriter.js"></script>
-  <script defer src="../claude%20skills/reveal.js"></script>
-  <script defer src="../claude%20skills/counter.js"></script>
-  <script defer src="../claude%20skills/live-stats.js"></script>
-  <script defer src="../claude%20skills/page-transition.js"></script>
-  <script defer src="../ui/js/three-scene.js"></script>
-  <script defer src="../ui/js/animations.js"></script>
-  <script defer src="../ui/js/projects.js"></script>
-  <script defer src="../ui/js/silk-glow.js"></script>
-  <script defer src="../ui/js/main.js"></script>
-  <script defer src="../ui/js/s-story.js"></script>
+  <!-- /schil:footer -->
 </body>
 </html>
