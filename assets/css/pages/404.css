@@ -1,0 +1,212 @@
+/* ==========================================================================
+   404: de laatste 4 is uit het raster gevallen
+   Alles in em van --nf (440 px op 1440), zodat het als één geheel schaalt.
+   ========================================================================== */
+.nf {
+  --nf: clamp(120px, 30.56vw, 440px);
+  --pt: clamp(108px, 9vw, 130px); /* bovenkant van de cijfers */
+  /* baseline en cap height binnen een regel van 0,9545 em */
+  --base: calc((0.9545em - (var(--m-asc) + var(--m-desc)) * 1em) / 2 + var(--m-asc) * 1em);
+  --cap: calc(var(--base) - var(--m-cap) * 1em);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: var(--pt);
+  padding-bottom: clamp(72px, 7vw, 100px);
+}
+
+/* ---- Hulplijnen en band (volle breedte) ---- */
+.nf__lagen {
+  position: absolute;
+  inset: var(--pt) 0 auto;
+  z-index: -1;
+  height: 1em;
+  font-size: var(--nf);
+  pointer-events: none;
+}
+.nf__band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--base) - 0.3635em);
+  height: 0.3635em;
+  background: var(--highlight);
+  opacity: var(--band-opacity);
+}
+.nf__lijn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--guide);
+}
+.nf__lijn--cap {
+  top: var(--cap);
+}
+.nf__lijn--base {
+  top: var(--base);
+}
+.nf__lijn span {
+  position: absolute;
+  right: max(var(--margin), (100% - var(--max)) / 2);
+  bottom: 5px;
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.nf__lijn--base span {
+  color: var(--markup-on-highlight);
+}
+:root[data-theme="dark"] .nf__lijn--base span {
+  color: var(--markup);
+}
+
+/* ---- Beeld ---- */
+.nf__beeld {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 1.62em;
+  font-size: var(--nf);
+}
+.nf__cijfer {
+  position: absolute;
+  top: 0;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9545;
+}
+.nf__cijfer--4 {
+  left: -0.036em;
+}
+.nf__cijfer--0 {
+  left: 0.5727em;
+}
+/* Lege plek: van cap height tot baseline */
+.nf__plek {
+  position: absolute;
+  left: 1.2066em;
+  top: var(--cap);
+  width: 0.57em;
+  height: calc(var(--base) - var(--cap));
+  border: 1.5px dashed var(--markup);
+}
+.nf__plek span,
+.nf__hoek span {
+  position: absolute;
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.nf__plek span {
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+/* De gevallen 4: midden op 1,499 em, 0,26 em onder de baseline, 17° */
+.nf__cijfer--val {
+  left: 1.499em;
+  top: calc(var(--base) + 0.2595em);
+  transform: translate(-50%, -50%) rotate(17deg);
+}
+.nf__pijl {
+  position: absolute;
+  left: 1.8447em;
+  top: calc(var(--base) + 0.0455em);
+  width: 0.0806em;
+  height: 0.2727em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--markup);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.nf__pijl path {
+  vector-effect: non-scaling-stroke;
+}
+.nf__pijl path:first-child {
+  stroke-dasharray: 4 4;
+}
+.nf__hoek {
+  position: absolute;
+  left: 1.94em;
+  top: calc(var(--base) + 0.227em);
+}
+.nf__hoek span {
+  top: 0;
+  left: 0;
+}
+
+/* Animatiemoment: de 4 valt uit de lege plek (320 ms, ease-out) */
+@media (prefers-reduced-motion: no-preference) {
+  .nf__cijfer--val {
+    animation: val 320ms var(--ease-out) 250ms both;
+  }
+  .nf__pijl,
+  .nf__hoek {
+    animation: verschijn-nf 200ms var(--ease-out) 570ms both;
+  }
+}
+@keyframes val {
+  from {
+    transform: translate(-50%, -50%) translate(-0.007em, -0.5935em) rotate(0deg);
+  }
+}
+@keyframes verschijn-nf {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- Tekst ---- */
+.nf__tekst {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+}
+.nf__code {
+  color: var(--markup);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.nf__kop {
+  max-width: 7.2em;
+  margin-top: 10px;
+  font-size: clamp(34px, 3.06vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05; /* 46 / 44 */
+}
+.nf__uitleg {
+  max-width: 310px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 28px;
+}
+.nf__acties {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  margin-top: 32px;
+}
+
+@media (min-width: 1024px) {
+  .nf__beeld {
+    grid-column: 1 / span 9;
+    grid-row: 1;
+  }
+  .nf__tekst {
+    grid-column: 10 / -1;
+    grid-row: 1;
+    /* 40 px onder de baseline van de cijfers */
+    margin-top: calc(var(--nf) * 0.8114 + 40px);
+  }
+  .nf__beeld {
+    height: auto;
+  }
+}
