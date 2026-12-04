@@ -1,0 +1,853 @@
+/* ==========================================================================
+   Home
+   ========================================================================== */
+
+/* ---- Hero ---- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(108px, 8.9vw, 128px);
+  padding-bottom: clamp(64px, 6.6vw, 95px);
+}
+.hero__kopblok {
+  position: relative;
+}
+.hero__kop {
+  font-size: var(--fs-hero);
+  line-height: 0.8793; /* 204 / 232 */
+}
+.hero__spec {
+  display: none;
+  position: absolute;
+  left: calc((100% + var(--gutter)) / 12 * 9);
+  top: calc(var(--fs-hero) * 0.927);
+  font-size: 13px;
+  line-height: 20px;
+}
+.hero__marge {
+  position: absolute;
+  z-index: 1; /* boven de bandlaag van de kop */
+  right: 100%;
+  top: calc(var(--fs-hero) * 0.4267);
+  width: var(--margin);
+  height: 9px;
+  border-inline: 1px solid var(--markup);
+}
+.hero__marge::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 1px;
+  background: var(--markup);
+}
+.hero__marge span::before {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--markup-on-highlight);
+  font-size: 12px;
+  line-height: 1;
+  content: "20";
+}
+@media (min-width: 768px) {
+  .hero__marge span::before {
+    content: "40";
+  }
+}
+@media (min-width: 1024px) {
+  .hero__spec {
+    display: block;
+  }
+  .hero__marge span::before {
+    content: "48";
+  }
+}
+@media (min-width: 1280px) {
+  .hero__marge span::before {
+    content: "64";
+  }
+}
+:root[data-theme="dark"] .hero__marge span::before {
+  color: var(--markup);
+}
+
+.hero__onder {
+  margin-top: clamp(40px, 4.9vw, 71px);
+  row-gap: 48px;
+}
+.hero__intro {
+  grid-column: 1 / -1;
+}
+.hero__intro .lead {
+  max-width: 25em;
+}
+.hero__intro .tekst {
+  margin-top: 16px;
+  max-width: 532px;
+  font-size: 18px;
+  line-height: 28px;
+}
+.hero__intro .knoprij {
+  margin-top: 40px;
+}
+.hero__zij {
+  grid-column: 1 / -1;
+  align-self: end;
+  display: grid;
+  gap: 16px;
+  padding-bottom: 3px;
+}
+.hero__sociaal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.hero__sociaal a {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hero__sociaal a:hover {
+  color: var(--ink);
+}
+@media (min-width: 1024px) {
+  .hero__intro {
+    grid-column: 1 / span 7;
+  }
+  .hero__zij {
+    grid-column: 10 / span 3;
+  }
+}
+
+/* ---- Wat ik doe ---- */
+.sectie__kop {
+  row-gap: 24px;
+}
+.doe__titel {
+  grid-column: 1 / -1;
+  letter-spacing: -0.03em;
+  max-width: 7.5em;
+}
+.doe__intro {
+  grid-column: 1 / -1;
+}
+.doe__intro .tekst {
+  margin-bottom: 20px;
+}
+@media (min-width: 1024px) {
+  .doe__titel {
+    grid-column: 1 / span 5;
+  }
+  .doe__intro {
+    grid-column: 7 / span 5;
+    padding-top: 12px;
+  }
+}
+
+.tijdlijn {
+  position: relative;
+  height: 25px;
+  margin-top: clamp(40px, 3.4vw, 48px);
+}
+.tijdlijn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 1px;
+  background: var(--markup);
+}
+.tijdlijn::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  bottom: 2px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--markup);
+  border-right: 1px solid var(--markup);
+  transform: rotate(45deg);
+}
+.tijdlijn__stap {
+  position: absolute;
+  bottom: 0;
+  padding: 0 0 13px 8px;
+  white-space: nowrap;
+}
+.tijdlijn__stap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1.5px;
+  height: 10px;
+  background: var(--markup);
+}
+.tijdlijn__stap--1 {
+  left: 0;
+}
+.tijdlijn__stap--2 {
+  left: calc((100% + var(--gutter)) / 3);
+}
+.tijdlijn__stap--3 {
+  left: calc((100% + var(--gutter)) / 3 * 2);
+}
+.tijdlijn__eind {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 13px;
+}
+@media (min-width: 1024px) {
+  .tijdlijn__eind {
+    display: block;
+  }
+}
+
+.diensten {
+  row-gap: 48px;
+  margin-top: 31px;
+}
+.dienst {
+  grid-column: 1 / -1;
+}
+.dienst__beeld {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 421.33 / 320;
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+}
+.dienst .h3 {
+  margin-top: 28px;
+}
+.dienst__tekst {
+  margin-top: 12px;
+  max-width: 24em;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 26px;
+}
+.dienst .meta {
+  margin-top: 12px;
+}
+@media (min-width: 768px) {
+  .dienst {
+    grid-column: span 4;
+  }
+}
+@media (min-width: 1024px) {
+  .diensten {
+    row-gap: 0;
+  }
+}
+
+/* SVG-illustraties: kleuren volgen het thema */
+.r-stroke {
+  stroke: var(--markup);
+  fill: none;
+}
+.r-label:not([font-size]) {
+  font-size: 11px;
+}
+.r-label {
+  fill: var(--markup);
+  font-weight: 500;
+}
+.r-ink {
+  fill: var(--ink);
+}
+.r-highlight {
+  fill: var(--highlight);
+}
+.r-stroke-ink {
+  stroke: var(--ink);
+}
+
+/* ---- Recente projecten ---- */
+.werk__kop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+.werk__alle {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+.werk__raster {
+  row-gap: 48px;
+  margin-top: clamp(40px, 3.9vw, 56px);
+}
+.project {
+  position: relative;
+  grid-column: 1 / -1;
+}
+.project .bijschrift__titel a:focus-visible {
+  outline: none;
+}
+.project:has(.bijschrift__titel a:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+@media (min-width: 1024px) {
+  .project--groot {
+    grid-column: 1 / span 8;
+    grid-row: 1 / span 2;
+  }
+  .project--klein {
+    grid-column: 9 / span 4;
+  }
+  .werk__raster {
+    row-gap: 40px;
+  }
+}
+
+.beeld--bn {
+  padding: clamp(48px, 5vw, 72px) clamp(20px, 3.9vw, 56px) clamp(32px, 4.7vw, 68px);
+  background: #0a120d;
+}
+.beeld--jpj,
+.beeld--ck {
+  aspect-ratio: 533 / 250;
+  padding: clamp(20px, 2.1vw, 30px) clamp(24px, 2.8vw, 40px) 0;
+}
+.beeld--jpj {
+  background: #2a2724;
+}
+.beeld--ck {
+  padding-top: clamp(24px, 2.8vw, 40px);
+  background: #121212;
+}
+.beeld__maat {
+  position: absolute;
+  top: clamp(26px, 3.4vw, 50px);
+  left: clamp(20px, 3.9vw, 56px);
+  right: clamp(20px, 3.9vw, 56px);
+  border-color: var(--highlight);
+}
+.beeld__maat::before {
+  background: var(--highlight);
+}
+.beeld__maat > span {
+  color: var(--highlight);
+}
+.browser {
+  overflow: hidden;
+  border-radius: 6px 6px 0 0;
+  background: #f2f2ee;
+}
+.beeld--bn .browser {
+  border-radius: 6px;
+}
+.browser__balk {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  height: clamp(18px, 2.1vw, 30px);
+  padding-inline: 12px;
+  background: #e4e7e2;
+}
+.browser__balk i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(18 18 18 / 0.25);
+}
+.browser img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---- BrightNews ---- */
+.bn__raster {
+  row-gap: 64px;
+}
+.bn__tekst {
+  grid-column: 1 / -1;
+}
+.bn__intro {
+  margin-top: 32px;
+  max-width: 532px;
+}
+.bn__stappen {
+  margin-top: 40px;
+  max-width: 532px;
+}
+
+.schaal {
+  margin-top: 40px;
+  max-width: 532px;
+}
+.schaal__as {
+  position: relative;
+  height: 56px;
+  max-width: 520px;
+  margin-top: 0;
+}
+.schaal__as::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 31px;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0.6;
+}
+.schaal__bereik {
+  position: absolute;
+  left: 80%;
+  width: 20%;
+  top: 27px;
+  height: 8px;
+  background: var(--highlight);
+}
+.schaal__drempel {
+  position: absolute;
+  left: 80%;
+  top: 9px;
+  width: 1.5px;
+  height: 30px;
+  background: var(--markup);
+}
+.schaal__drempel span {
+  position: absolute;
+  left: 6px;
+  top: -2px;
+  color: var(--markup);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+.schaal__ticks {
+  position: absolute;
+  inset: 26px 0 auto;
+  display: flex;
+  justify-content: space-between;
+}
+.schaal__ticks li {
+  position: relative;
+  width: 0;
+  height: 10px;
+  border-left: 1px solid var(--ink);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+.schaal__ticks li::after {
+  content: none;
+}
+.schaal__ticks li {
+  text-indent: 0;
+}
+.schaal__ticks li {
+  display: flex;
+  justify-content: center;
+  padding-top: 17px;
+  white-space: nowrap;
+}
+
+.bn__feiten {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 180px));
+  gap: 24px;
+  margin-top: 40px;
+}
+.bn__tekst .knoprij {
+  margin-top: 46px;
+}
+@media (min-width: 1024px) {
+  .bn__tekst {
+    grid-column: 1 / span 5;
+  }
+  .bn__raster > .laptop {
+    grid-column: 7 / span 6;
+  }
+}
+
+/* Animatieruimte 3D-laptop (gestippeld kader, geen layout shift) */
+.laptop {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 4 / 5;
+  border: 1px dashed var(--markup);
+  background: var(--panel);
+  overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .laptop {
+    aspect-ratio: 644 / 919;
+  }
+}
+.laptop__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.laptop__canvas,
+.laptop__poster,
+.laptop__poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.laptop__poster img {
+  object-fit: contain;
+}
+.laptop__canvas {
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out);
+}
+.laptop.is-3d .laptop__canvas {
+  opacity: 1;
+}
+.laptop.is-3d .laptop__poster {
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out);
+}
+.laptop__gloed {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 72%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--highlight) 45%, transparent), transparent);
+  filter: blur(8px);
+  opacity: var(--gloed, 1);
+}
+.laptop__scrubber {
+  position: relative;
+  height: 46px;
+  margin: 0 24px clamp(40px, 6vw, 96px);
+}
+.laptop__as {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: 6px;
+  height: 1px;
+  background: color-mix(in srgb, var(--markup) 40%, transparent);
+}
+.laptop__voortgang {
+  position: absolute;
+  inset: 0;
+  background: var(--markup);
+  transform: scaleX(var(--p, 1));
+  transform-origin: left center;
+}
+.laptop__kf {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+.laptop__kf i {
+  width: 10px;
+  height: 10px;
+  margin-top: 1px;
+  background: var(--markup);
+  transform: rotate(45deg);
+}
+.laptop__kf--0 {
+  left: 7px;
+}
+.laptop__kf--45 {
+  left: calc(7px + (100% - 14px) * 0.45);
+}
+.laptop__kf--100 {
+  left: calc(100% - 7px);
+}
+
+/* ---- Waar ik mee werk ---- */
+.tools__raster {
+  row-gap: 40px;
+}
+.tools__links,
+.tools__groepen {
+  grid-column: 1 / -1;
+}
+.tools__stappen {
+  display: none;
+}
+.tools__groep + .tools__groep {
+  margin-top: 48px;
+}
+.tools__groeptitel {
+  margin-bottom: 16px;
+  font-size: var(--fs-sub);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.tegels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (min-width: 600px) {
+  .tegels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.tegel {
+  display: flex;
+  flex-direction: column;
+  min-height: 176px;
+  padding: 23px;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+}
+.tegel h4 {
+  margin-top: auto;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.tegel p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.tegel__logo {
+  display: flex;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 30px;
+  color: var(--ink);
+}
+.tegel__logo > svg {
+  width: 40px;
+  height: 40px;
+  fill: currentColor;
+}
+.tegel__logo > svg[viewBox] {
+  width: auto;
+  height: 56px;
+}
+.tegel__logo--letters {
+  justify-content: center;
+  border: 1.5px solid var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.tegel__logo--breed {
+  width: auto;
+  gap: 12px;
+}
+.tegel--verder {
+  display: none;
+  border: 1px dashed var(--line-strong);
+  background: transparent;
+}
+.tegel--verder .tegel__pijl {
+  width: 12px;
+  height: 30px;
+  color: var(--ink);
+}
+.tegel--verder p {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.t-ring {
+  stroke: var(--line-soft);
+}
+.t-score {
+  stroke: var(--highlight);
+  stroke-dasharray: 157.08;
+  stroke-dashoffset: 0;
+}
+.t-ink,
+.t-ink-fill {
+  fill: var(--ink);
+}
+.t-hl {
+  fill: var(--highlight);
+}
+.t-markup {
+  stroke: var(--markup);
+  fill: none;
+}
+.t-pix-zacht {
+  fill: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.t-label-svg {
+  fill: var(--markup);
+  font-size: 11px;
+  font-weight: 500;
+}
+.t-spoor {
+  fill: #ffffff;
+}
+.t-knop {
+  fill: #ffffff;
+  stroke: rgb(18 18 18 / 0.12);
+}
+.t-aa {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.t-label {
+  color: var(--markup);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Sticky-stand: alleen op grote schermen en zonder reduced motion.
+   tools-sticky.js zet .is-sticky en data-stap. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .tools.is-sticky {
+    padding: 0;
+  }
+  .tools.is-sticky .tools__baan {
+    height: 300vh;
+  }
+  .tools.is-sticky .tools__plak {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    padding-top: var(--section-pad);
+    padding-bottom: 40px;
+  }
+  .tools.is-sticky .tools__links {
+    grid-column: 1 / span 5;
+  }
+  .tools.is-sticky .tools__groepen {
+    grid-column: 7 / span 6;
+    display: grid;
+  }
+  .tools.is-sticky .tools__groep {
+    grid-area: 1 / 1;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 280ms var(--ease-out);
+  }
+  .tools.is-sticky .tools__groep.is-actief {
+    opacity: 1;
+  }
+  .tools.is-sticky .tools__groeptitel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tools.is-sticky .tegel--verder {
+    display: flex;
+  }
+  .tools.is-sticky .tools__stappen {
+    display: block;
+    margin-top: 66px;
+  }
+  .tools__stappen li {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    min-height: 44px;
+    padding-left: 24px;
+  }
+  .tools__stappen li + li {
+    margin-top: 20px;
+  }
+  .tools__stappen li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 44px;
+    background: var(--line-soft);
+    transition: background-color 280ms var(--ease-out);
+  }
+  .tools__stapnaam {
+    color: var(--ink-34);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 44px;
+    transition: color 280ms var(--ease-out);
+  }
+  .tools__aantal {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 280ms var(--ease-out);
+  }
+  .tools__stappen li.is-actief::before {
+    background: var(--highlight);
+  }
+  .tools__stappen li.is-actief .tools__stapnaam {
+    color: var(--ink);
+  }
+  .tools__stappen li.is-actief .tools__aantal {
+    opacity: 1;
+  }
+}
+
+/* ---- Cijfers ---- */
+.cijfers {
+  padding-block: 96px;
+}
+.cijfers__lijst {
+  row-gap: 40px;
+}
+.cijfer {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+}
+.cijfer dd {
+  order: -1;
+  font-size: var(--fs-stat);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+.cijfer dt {
+  font-size: clamp(20px, 1.67vw, 24px);
+  font-weight: 500;
+  line-height: 32px;
+}
+@media (min-width: 768px) {
+  .cijfer {
+    grid-column: span 4;
+  }
+  .cijfer:nth-child(3) {
+    grid-column: 1 / span 4;
+  }
+}
+@media (min-width: 1024px) {
+  .cijfer,
+  .cijfer:nth-child(3) {
+    grid-column: span 4;
+  }
+}

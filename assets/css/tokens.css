@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Tokens — "Redline"
+   Thema via data-theme="light|dark" op <html>.
+   Kleurstand via data-brand="brightnews" (actief). Andere standen staan klaar.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/assets/fonts/archivo-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/assets/fonts/archivo-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/assets/fonts/archivo-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/assets/fonts/archivo-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/assets/fonts/archivo-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Terugvalfont met dezelfde maten, zodat er bij het wisselen niets verspringt. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 103%;
+  ascent-override: 85%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* ---- Thema: licht (standaard) ---- */
+  --paper: #eeeeea;
+  --ink: #121212;
+  --muted: #55554f;
+  --panel: #f7f7f3;
+  --grid-col: rgb(255 255 255 / 0.3);
+  --footer: #121212;
+  --footer-ink: #eeeeea;
+  --footer-muted: #a9a9a1;
+  --error: #b3261e;
+  --band-opacity: 1;
+  --logo-m: #0a0a0a;
+
+  /* Hairlines (ink op 18 / 12 / 30 %) */
+  --line: color-mix(in srgb, var(--ink) 18%, transparent);
+  --line-soft: color-mix(in srgb, var(--ink) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 30%, transparent);
+  --ink-34: color-mix(in srgb, var(--ink) 34%, transparent);
+
+  /* ---- Kleurstand BrightNews (actief) ---- */
+  --accent: #186f49;
+  --on-accent: #ffffff;
+  --highlight: #ffc933;
+  --markup: #186f49;
+  --markup-on-highlight: #0a120d;
+  --guide: color-mix(in srgb, var(--markup) 85%, transparent);
+
+  /* ---- Typografie ---- */
+  --font: "Archivo", "Archivo Fallback", system-ui, sans-serif;
+  /* Archivo ExtraBold (gemeten; bands.js verfijnt ze in de browser) */
+  --m-asc: 0.878;
+  --m-desc: 0.21;
+  --m-x: 0.527;
+  --m-cap: 0.687;
+
+  --fs-hero: clamp(60px, 16.1vw, 232px);   /* 232 / 204 */
+  --fs-werk: clamp(96px, 18.05vw, 260px);  /* 260 / 240 */
+  --fs-case: clamp(56px, 15.28vw, 220px);  /* 220 / 204 */
+  --fs-page: clamp(54px, 13.9vw, 200px);   /* 200 / 184 */
+  --fs-404: clamp(140px, 30.5vw, 440px);   /* 440 / 420 */
+  --fs-h2: clamp(40px, 5vw, 72px);
+  --fs-cta: clamp(46px, 8.33vw, 120px);
+  --fs-stat: clamp(88px, 13.9vw, 200px);
+  --fs-sub: clamp(24px, 2.4vw, 34px);
+  --fs-lead: clamp(21px, 1.95vw, 28px);
+  --fs-body: clamp(17px, 1.32vw, 19px);
+  --fs-label: 12px;
+
+  /* ---- Raster ---- */
+  --cols: 4;
+  --margin: 20px;
+  --gutter: 16px;
+  --max: 1312px;
+  --wrap: min(100% - 2 * var(--margin), var(--max));
+  --section-top: 64px;
+  --section-pad: clamp(88px, 8.4vw, 120px);
+
+  /* ---- Beweging ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 240ms;
+
+  color-scheme: light;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --cols: 8;
+    --margin: 40px;
+    --gutter: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --cols: 12;
+    --margin: 48px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --margin: 64px;
+  }
+}
+
+/* ---- Thema: donker ---- */
+:root[data-theme="dark"] {
+  --paper: #141513;
+  --ink: #edede7;
+  --muted: #a4a49c;
+  --panel: #1c1d1a;
+  --grid-col: rgb(27 28 25 / 0.3);
+  --footer: #0b0c0b;
+  --footer-ink: #edede7;
+  --footer-muted: #a4a49c;
+  --error: #ff8a80;
+  --band-opacity: 0.22;
+  --logo-m: #f4f4ee;
+  --markup: #5cc08f;
+  color-scheme: dark;
+}
+
+/* ---- Andere kleurstanden (klaargezet, niet actief) ---- */
+:root[data-brand="logo"] {
+  --accent: #32cd32;
+  --on-accent: #0a0a0a;
+  --highlight: #32cd32;
+  --markup: #1220b8;
+  --markup-on-highlight: #1220b8;
+}
+:root[data-brand="logo"][data-theme="dark"] {
+  --markup: #9aa3ff;
+}
+:root[data-brand="blauw"] {
+  --accent: #2e54ff;
+  --on-accent: #ffffff;
+}
+:root[data-brand="cyaan"] {
+  --accent: #00e7ff;
+  --on-accent: #111111;
+}
+:root[data-brand="geel"] {
+  --accent: #ffc933;
+  --on-accent: #0a120d;
+}
