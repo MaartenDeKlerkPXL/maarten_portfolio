@@ -735,7 +735,7 @@
     transition: background-color 280ms var(--ease-out);
   }
   .tools__stapnaam {
-    color: var(--ink-34);
+    color: var(--ink-50);
     font-size: 34px;
     font-weight: 800;
     letter-spacing: -0.03em;

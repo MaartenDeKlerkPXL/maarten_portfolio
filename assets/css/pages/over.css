@@ -521,7 +521,7 @@
   line-height: 1.2;
 }
 .principe__zin del {
-  color: color-mix(in srgb, var(--muted) 45%, transparent);
+  color: var(--ink-50);
   text-decoration: line-through;
   text-decoration-color: var(--markup);
   text-decoration-thickness: 0.067em;
