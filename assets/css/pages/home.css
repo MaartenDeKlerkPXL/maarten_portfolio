@@ -3,15 +3,6 @@
    ========================================================================== */
 
 /* ---- Hero ---- */
-.hero {
-  position: relative;
-  isolation: isolate;
-  padding-top: clamp(108px, 8.9vw, 128px);
-  padding-bottom: clamp(64px, 6.6vw, 95px);
-}
-.hero__kopblok {
-  position: relative;
-}
 .hero__kop {
   font-size: var(--fs-hero);
   line-height: 0.8793; /* 204 / 232 */
@@ -74,10 +65,6 @@
   color: var(--markup);
 }
 
-.hero__onder {
-  margin-top: clamp(40px, 4.9vw, 71px);
-  row-gap: 48px;
-}
 .hero__intro {
   grid-column: 1 / -1;
 }
@@ -850,4 +837,9 @@
   .cijfer:nth-child(3) {
     grid-column: span 4;
   }
+}
+
+/* CTA: breekt na "samen", zoals in het ontwerp */
+.cta__kop {
+  max-width: 9em;
 }

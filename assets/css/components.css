@@ -515,12 +515,11 @@
   color: var(--on-accent);
 }
 .cta__kop {
-  max-width: 10.5em;
+  max-width: 10em; /* 1199 / 120 in het ontwerp */
   font-size: var(--fs-cta);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 0.933;
-  text-wrap: balance;
 }
 .cta .knoprij {
   margin-top: clamp(56px, 11vw, 160px);
@@ -682,3 +681,54 @@
     font-size: 16px;
   }
 }
+
+/* ---- Paginahero (gedeeld: home, over, projecten, contact) ---- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(108px, 8.9vw, 128px);
+  padding-bottom: clamp(64px, 6.6vw, 95px);
+}
+.hero__kopblok {
+  position: relative;
+}
+.hero__onder {
+  margin-top: clamp(40px, 4.9vw, 71px);
+  row-gap: 48px;
+}
+
+/* ---- Sectiekop: titel links, inleiding rechts (kolom 9) ---- */
+.sectiekop {
+  row-gap: 20px;
+  align-items: start;
+}
+.sectiekop > .h2 {
+  grid-column: 1 / -1;
+}
+.sectiekop__intro {
+  grid-column: 1 / -1;
+  max-width: 28em;
+  color: var(--muted);
+  font-size: clamp(17px, 1.32vw, 19px);
+  line-height: 1.58;
+}
+@media (min-width: 1024px) {
+  .sectiekop > .h2 {
+    grid-column: 1 / span 8;
+  }
+  .sectiekop__intro {
+    grid-column: 9 / span 4;
+    margin-top: 20px;
+  }
+}
+
+/* ---- Onthullen: één animatiemoment per sectie (onthul.js) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-onthul] {
+    --onthul: 0;
+  }
+  .js [data-onthul].is-zichtbaar {
+    --onthul: 1;
+  }
+}
+
