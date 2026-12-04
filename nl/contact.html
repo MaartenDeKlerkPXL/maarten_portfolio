@@ -1,334 +1,248 @@
-<!DOCTYPE html>
-<html lang="nl" data-theme="dark">
+<!doctype html>
+<html lang="nl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://unpkg.com 'sha256-bsIc6P//SoFYo1DS1od1VPsWhvFCRt+s/elRqEMHSZU=' 'sha256-oR4gNsHfkxev5dmHxoPA6BW5lWsMYsch1kAU5/af6wY=' 'sha256-4nvfliBIzTAPpaXcL7Wf2KkpKMPa3QecCYOlggvidY4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="description" content="Neem contact op met Maarten de Klerk — UI/UX Designer & web developer uit Nijswiller. Beschikbaar voor nieuwe projecten." />
-  <meta name="theme-color" content="#0A0A0A" />
-  <title>Contact — Maarten de Klerk</title>
-
-  <!-- SEO: canonical, taalversies en social preview -->
+  <!-- schil:head -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bxYMt4Ufl6e9E8zeNnxGZjgXTdlrmfAIHqSBmvK0mYs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://formsubmit.co; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#eeeeea" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141513" media="(prefers-color-scheme: dark)" />
+  <script>!function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);d.className+=" js"}();</script>
+  <link rel="preload" href="/assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/nav.js" defer></script>
+  <script src="/assets/js/bands.js" defer></script>
+  <!-- /schil:head -->
+  <title>Contact, Maarten de Klerk</title>
+  <meta name="description" content="Vertel me wat je nodig hebt. Een nieuwe huisstijl, een website of allebei: je hoeft het nog niet precies te weten." />
   <link rel="canonical" href="https://mdeklerk.online/nl/contact.html" />
   <link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/contact.html" />
   <link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/contact.html" />
-  <link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/nl/contact.html" />
+  <link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Maarten de Klerk" />
   <meta property="og:locale" content="nl_NL" />
-  <meta property="og:title" content="Contact — Maarten de Klerk" />
-  <meta property="og:description" content="Neem contact op met Maarten de Klerk — UI/UX Designer & web developer uit Nijswiller. Beschikbaar voor nieuwe projecten." />
+  <meta property="og:site_name" content="Maarten de Klerk" />
+  <meta property="og:title" content="Contact, Maarten de Klerk" />
+  <meta property="og:description" content="Vertel me wat je nodig hebt. Een nieuwe huisstijl, een website of allebei." />
   <meta property="og:url" content="https://mdeklerk.online/nl/contact.html" />
-  <meta property="og:image" content="https://mdeklerk.online/assets/og-banner.jpg" />
+  <meta property="og:image" content="https://mdeklerk.online/assets/img/og-banner.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-
-  <script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){}</script>
-  <style id="mk-loader-css">
-/* Slash-loader tussen pagina's (kritiek, inline zodat hij bij de eerste paint al staat).
-   Paneel in var(--bg) met een groene schuine balk (14 graden) op beide randen:
-   inkomend staat hij dicht, uitgaand veegt hij van links naar rechts dicht,
-   en bij de reveal veegt hij naar rechts weg. Gedrag: claude skills/page-transition.js */
-.mk-loader{position:fixed;inset:0;z-index:99990;pointer-events:none;visibility:hidden;overflow:hidden}
-.mk-loader__panel{position:absolute;top:-12vh;bottom:-12vh;left:calc(-16vh - 60px);width:calc(100vw + 32vh + 120px);background:var(--bg);transform:translateX(calc(-100% - 90px)) skewX(-14deg);will-change:transform}
-.mk-loader__panel::before,.mk-loader__panel::after{content:"";position:absolute;top:0;bottom:0;width:22px;background:var(--accent,#32CD32);box-shadow:0 0 38px 8px rgba(50,205,50,.42)}
-.mk-loader__panel::after{right:-25px;border-right:3px solid #A8EBA8}
-.mk-loader__panel::before{left:-25px;border-left:3px solid #A8EBA8}
-.mk-loader__logo{position:absolute;left:50%;top:50%;width:56px;height:57px;margin:-28px 0 0 -28px;opacity:0;transition:opacity .25s ease}
-.mk-loader__logo svg{display:block;width:100%;height:100%;overflow:visible}
-.mk-loader__body{fill:var(--text)}
-.mk-loader__accent{fill:#32CD32;animation:mkLoaderGlow 1.1s var(--ease-in-out,ease-in-out) infinite}
-.mk-loader__knife{animation:mkLoaderKnife 1.1s var(--ease-in-out,ease-in-out) infinite}
-@keyframes mkLoaderKnife{from{transform:translateX(330px)}to{transform:translateX(-80px)}}
-@keyframes mkLoaderGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(50,205,50,0))}50%{filter:drop-shadow(0 0 9px rgba(50,205,50,.75))}}
-/* Inkomend: al dicht bij de eerste paint (class gezet door het inline script) */
-html.mk-loading .mk-loader{visibility:visible;animation:mkLoaderFailsafe .01s linear 5s forwards}
-html.mk-loading .mk-loader__panel{transform:translateX(0) skewX(-14deg)}
-html.mk-loading .mk-loader__logo{opacity:1}
-html.mk-loading #mk-intro{display:none}
-/* Uitgaand: van links naar rechts dichtvegen, dan het logo */
-.mk-loader.is-covering{visibility:visible;pointer-events:all}
-.mk-loader.is-covering .mk-loader__panel{transform:translateX(0) skewX(-14deg);transition:transform .45s var(--ease-in-out,ease-in-out)}
-.mk-loader.is-covered .mk-loader__logo{opacity:1}
-/* Reveal: naar rechts wegvegen; logo verdwijnt eerst */
-html.mk-loading .mk-loader.is-revealing .mk-loader__panel{transform:translateX(calc(100% + 90px)) skewX(-14deg);transition:transform .6s var(--ease-in-out,ease-in-out)}
-html.mk-loading .mk-loader.is-revealing .mk-loader__logo{opacity:0;transition:opacity .15s ease}
-.mk-loader.no-anim,.mk-loader.no-anim *{transition:none!important}
-/* Vangnet: hangt de JS, dan verdwijnt de loader na 5 s alsnog */
-@keyframes mkLoaderFailsafe{to{visibility:hidden;opacity:0}}
-/* Reduced motion: geen sweep, alleen een korte fade */
-@media (prefers-reduced-motion:reduce){
-.mk-loader__panel,html.mk-loading .mk-loader__panel,.mk-loader.is-covering .mk-loader__panel,html.mk-loading .mk-loader.is-revealing .mk-loader__panel{transform:none;transition:none}
-.mk-loader__panel::before,.mk-loader__panel::after{display:none}
-.mk-loader{transition:opacity .25s ease}
-html.mk-loading .mk-loader.is-revealing{opacity:0}
-.mk-loader__knife,.mk-loader__accent{animation:none}
-}
-  </style>
-  <script>try{if(sessionStorage.getItem('mk_visited')){document.documentElement.classList.add('mk-loading');window.__mkLoaderAt=performance.now();}}catch(e){}</script>
-  <!-- Zonder JavaScript: alles wat normaal via scroll-animaties binnenkomt meteen tonen -->
-  <noscript><style>[data-reveal],.hero-stagger>*,.s-beat__card{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}.mk-intro{display:none!important}.mk-loader{display:none!important}</style></noscript>
-
-  <link rel="stylesheet" href="../ui/css/fonts.css" />
-
-  <link rel="stylesheet" href="../ui/css/themes.css" />
-  <link rel="stylesheet" href="../ui/css/style.css" />
-  <link rel="stylesheet" href="../ui/css/animations.css" />
-  <link rel="stylesheet" href="../ui/css/components.css" />
-
-  <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/pages/contact.css" />
+  <script src="/assets/js/onthul.js" defer></script>
+  <script src="/assets/js/contact.js" defer></script>
 </head>
-
-<body>
-  <!-- Slash-loader tussen pagina's (zie page-transition.js) -->
-  <div class="mk-loader" id="mk-loader" aria-hidden="true">
-    <div class="mk-loader__panel"></div>
-    <div class="mk-loader__logo">
-      <svg viewBox="0 0 275.5 278.1" width="56" height="57" focusable="false">
-        <defs>
-          <clipPath id="mkLoaderClip">
-            <path d="M220.89,22.98c-8.7,38.6-17.4,77.2-26.1,115.8,2.63,20.93,5.27,41.85,7.9,62.78,6.33-2.31,12.67-4.61,19-6.92L270.5,5.03c-16.54,5.98-33.07,11.97-49.61,17.95Z"/>
-            <path d="M221.3,22.83c-25.95,9.45-51.91,18.89-77.86,28.34-9.99,39.07-19.98,78.15-29.97,117.22l-30.19-57.79h-.46c-25.94,9.41-51.89,18.83-77.83,28.24v134.28c16.25-5.78,32.5-11.56,48.75-17.34v-99.46h.01s36.87,86.05,36.87,86.05c16.58-6.04,33.17-12.07,49.75-18.11l32.56-127.35v115.5c16.25-5.92,32.5-11.83,48.75-17.75l-.38-171.83Z"/>
-          </clipPath>
-          <linearGradient id="mkLoaderKnifeGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#C9F5C9" stop-opacity="0"/>
-            <stop offset=".5" stop-color="#E4FBE4" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#C9F5C9" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path class="mk-loader__accent" d="M220.89,22.98c-8.7,38.6-17.4,77.2-26.1,115.8,2.63,20.93,5.27,41.85,7.9,62.78,6.33-2.31,12.67-4.61,19-6.92L270.5,5.03c-16.54,5.98-33.07,11.97-49.61,17.95Z"/>
-        <path class="mk-loader__body" d="M221.3,22.83c-25.95,9.45-51.91,18.89-77.86,28.34-9.99,39.07-19.98,78.15-29.97,117.22l-30.19-57.79h-.46c-25.94,9.41-51.89,18.83-77.83,28.24v134.28c16.25-5.78,32.5-11.56,48.75-17.34v-99.46h.01s36.87,86.05,36.87,86.05c16.58-6.04,33.17-12.07,49.75-18.11l32.56-127.35v115.5c16.25-5.92,32.5-11.83,48.75-17.75l-.38-171.83Z"/>
-        <g clip-path="url(#mkLoaderClip)">
-          <g class="mk-loader__knife">
-            <rect x="-22" y="-60" width="20" height="400" fill="url(#mkLoaderKnifeGrad)" transform="rotate(14 -12 140)"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-  </div>
-  <div class="bg-mesh" aria-hidden="true"></div>
-  <div class="bg-grain" aria-hidden="true"></div>
-
-  <header class="nav">
-    <div class="nav__inner">
-      <a class="wordmark" href="index.html" aria-label="Maarten de Klerk — home">
-        <span class="wordmark__logo" aria-hidden="true"><img class="wordmark__img wordmark__img--on-dark" src="../assets/logo/m-logo-wit.svg" alt="" width="30" height="30" /><img class="wordmark__img wordmark__img--on-light" src="../assets/logo/m-logo-zwart.svg" alt="" width="30" height="30" /></span>
-        <span class="wordmark__name">Maarten de Klerk</span>
-      </a>
-      <nav class="nav__links" aria-label="Hoofdmenu">
-        <a class="nav__link" href="index.html">Home</a>
-        <a class="nav__link" href="over.html">Over Mij</a>
-        <a class="nav__link" href="projecten.html">Projecten</a>
-        <a class="nav__link" href="contact.html" aria-current="page">Contact</a>
+<body data-pagina="contact">
+  <!-- schil:header -->
+  <a class="skiplink" href="#inhoud">Naar inhoud</a>
+  <header class="kop">
+    <div class="wrap kop__binnen">
+      <a class="kop__merk" href="/nl/" aria-label="Maarten de Klerk, naar de homepage"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span class="kop__merk-naam" aria-hidden="true">Maarten de Klerk</span></a>
+      <nav class="kop__nav" aria-label="Hoofdmenu">
+        <ul><li><a class="navlink" href="/nl/">Home</a></li><li><a class="navlink" href="/nl/over.html">Over mij</a></li><li><a class="navlink" href="/nl/projecten.html">Projecten</a></li><li><a class="navlink" href="/nl/contact.html" aria-current="page">Contact</a></li></ul>
       </nav>
-      <div class="nav__controls">
-        <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Wissel thema">
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-        <a class="icon-btn lang-toggle" href="../en/contact.html" data-no-transition aria-label="Switch to English">
-          <span class="is-active">NL</span><span class="sep">/</span><span>EN</span>
-        </a>
-        <button class="hamburger" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span><span></span>
-        </button>
+      <div class="kop__util">
+        <button class="thema" type="button" aria-pressed="false" aria-label="Donkere modus" data-thema-knop><span class="thema__kant thema__kant--zon"><svg viewBox="0 0 16.7 16.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8.35" cy="8.35" r="2.75"/><path d="M13.95 8.35h2M12.31 12.31l1.41 1.41M8.35 13.95v2M4.39 12.31l-1.41 1.41M2.75 8.35h-2M4.39 4.39 2.98 2.98M8.35 2.75v-2M12.31 4.39l1.41-1.41"/></svg></span><span class="thema__kant thema__kant--maan"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.82 1.61A5.5 5.5 0 0 0 14.39 9.18 6.5 6.5 0 1 1 6.82 1.61Z"/></svg></span></button>
+        <div class="taal" role="group" aria-label="Taal"><a href="/nl/contact.html" hreflang="nl" lang="nl" aria-current="true"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/contact.html" hreflang="en" lang="en"><span class="visueel-verborgen">English: </span>EN</a></div>
       </div>
+      <button class="kop__menuknop" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <span>Menu</span>
+        <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M2 7h18M2 15h18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
     </div>
   </header>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <a class="mobile-menu__link" data-idx="01" href="index.html">Home</a>
-    <a class="mobile-menu__link" data-idx="02" href="over.html">Over Mij</a>
-    <a class="mobile-menu__link" data-idx="03" href="projecten.html">Projecten</a>
-    <a class="mobile-menu__link" data-idx="04" href="contact.html">Contact</a>
-    <div class="mobile-menu__meta">
-      <a class="icon-btn tip" data-tip="GitHub" href="https://github.com/MaartenDeKlerkPXL" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
-      <a class="icon-btn tip" data-tip="LinkedIn" href="https://www.linkedin.com/in/maarten-deklerk0123/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-      <a class="icon-btn tip" data-tip="E-mail" href="mailto:maartendeklerk2002@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+  <div class="menu" id="menu" hidden data-menu>
+    <div class="menu__top">
+      <a class="kop__merk" href="/nl/" aria-label="Maarten de Klerk, naar de homepage"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span aria-hidden="true">Maarten de Klerk</span></a>
+      <button class="kop__menuknop" type="button" data-menu-sluit aria-label="Menu sluiten">
+        <span aria-hidden="true">Sluiten</span>
+        <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M4 4l14 14M18 4 4 18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <nav class="menu__nav" aria-label="Hoofdmenu">
+      <ul><li><a class="" href="/nl/">Home</a></li><li><a class="" href="/nl/over.html">Over mij</a></li><li><a class="" href="/nl/projecten.html">Projecten</a></li><li><a class="" href="/nl/contact.html" aria-current="page">Contact</a></li></ul>
+    </nav>
+    <div class="menu__util">
+      <button class="thema" type="button" aria-pressed="false" aria-label="Donkere modus" data-thema-knop><span class="thema__kant thema__kant--zon"><svg viewBox="0 0 16.7 16.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="8.35" cy="8.35" r="2.75"/><path d="M13.95 8.35h2M12.31 12.31l1.41 1.41M8.35 13.95v2M4.39 12.31l-1.41 1.41M2.75 8.35h-2M4.39 4.39 2.98 2.98M8.35 2.75v-2M12.31 4.39l1.41-1.41"/></svg></span><span class="thema__kant thema__kant--maan"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.82 1.61A5.5 5.5 0 0 0 14.39 9.18 6.5 6.5 0 1 1 6.82 1.61Z"/></svg></span></button>
+      <div class="taal" role="group" aria-label="Taal"><a href="/nl/contact.html" hreflang="nl" lang="nl" aria-current="true"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/contact.html" hreflang="en" lang="en"><span class="visueel-verborgen">English: </span>EN</a></div>
     </div>
   </div>
+  <!-- /schil:header -->
 
-  <main>
-    <section class="page-hero">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Kruimelpad">
-          <a href="index.html">Home</a><span class="sep">›</span><span>Contact</span>
-        </nav>
-        <h1 class="page-title">Contact</h1>
-        <p class="lead">Heb je een project in gedachten? Ik hoor het graag.</p>
+  <main id="inhoud" tabindex="-1">
+    <!-- ============ Hero ============ -->
+    <section class="hero contact-hero" aria-labelledby="hero-titel">
+      <div class="kolommen" aria-hidden="true"><div class="wrap raster"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="wrap">
+        <div class="hero__kopblok">
+          <h1 id="hero-titel" class="band-kop contact-hero__kop" data-band data-cap="geen">
+            <span class="band-kop__regel"><span class="band-kop__tekst">Laten we</span></span>
+            <span class="band-kop__regel"><span class="band-kop__tekst">praten.</span></span>
+          </h1>
+        </div>
+
+        <div class="hero__onder contact-hero__onder raster">
+          <div class="contact-hero__intro">
+            <p class="status">Beschikbaar voor nieuwe projecten</p>
+            <p class="contact-hero__tekst">Vertel me wat je nodig hebt. Een nieuwe huisstijl, een website of allebei: je hoeft het nog niet precies te weten.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section section--tight">
-      <div class="container">
-        <div class="contact-grid">
-          <!-- INFO -->
-          <aside class="cinfo-panel" data-reveal="fade-left">
-            <div class="avail-badge">
-              <span class="avail-dot" aria-hidden="true"></span>
-              <span>Beschikbaar voor nieuwe projecten</span>
+    <!-- ============ Bericht ============ -->
+    <section class="sectie bericht" aria-labelledby="bericht-titel">
+      <div class="sectie__gids" aria-hidden="true"><span class="sectie__gids-label">Bericht</span></div>
+      <div class="wrap raster bericht__raster">
+        <h2 id="bericht-titel" class="visueel-verborgen">Bericht</h2>
+
+        <div class="bericht__formvak">
+          <!-- Verzenden via FormSubmit (zoals de vorige site). Zonder JavaScript
+               post het formulier gewoon naar FormSubmit; met JavaScript via AJAX.
+               TODO: na de activatie (de eerste inzending stuurt een activatiemail)
+               het e-mailadres in action en data-endpoint vervangen door de
+               willekeurige FormSubmit-alias, zodat het adres niet als sleutel in
+               de pagina staat. -->
+          <form class="invul" method="post" action="https://formsubmit.co/maartendeklerk2002@gmail.com" data-endpoint="https://formsubmit.co/ajax/maartendeklerk2002@gmail.com" novalidate data-formulier>
+            <input type="hidden" name="_subject" value="Portfolio: nieuw bericht via mdeklerk.online" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+
+            <p class="invul__zin">
+              <span class="invul__regel">Hoi Maarten, ik ben
+              <span class="invul__heel"><label class="visueel-verborgen" for="f-naam">Je naam</label><input class="invul__veld invul__veld--naam" id="f-naam" name="naam" type="text" autocomplete="name" placeholder="je naam" required aria-describedby="f-naam-fout" /></span>
+              van
+              <span class="invul__heel"><label class="visueel-verborgen" for="f-bedrijf">Je bedrijf (optioneel)</label><input class="invul__veld invul__veld--bedrijf" id="f-bedrijf" name="bedrijf" type="text" autocomplete="organization" placeholder="je bedrijf" />.</span></span>
+              <span class="invul__regel">Ik zoek hulp bij
+              <span class="invul__heel"><label class="visueel-verborgen" for="f-onderwerp">Waar zoek je hulp bij?</label><span class="invul__keuze"><select class="invul__veld invul__veld--onderwerp" id="f-onderwerp" name="onderwerp" data-keuze>
+                <!-- TODO: voorstel, opties laten goedkeuren door Maarten -->
+                <option>een nieuwe website</option>
+                <option>een nieuwe huisstijl</option>
+                <option>een huisstijl en een website</option>
+                <option>een app of webapplicatie</option>
+                <option>iets anders</option>
+              </select><svg class="invul__pijl" viewBox="0 0 18 9" aria-hidden="true" focusable="false"><path d="M1 1l8 7 8-7" /></svg></span></span></span>
+              <span class="invul__regel">en wil graag starten
+              <span class="invul__heel"><label class="visueel-verborgen" for="f-start">Wanneer wil je starten?</label><span class="invul__keuze"><select class="invul__veld invul__veld--start" id="f-start" name="start" data-keuze>
+                <!-- TODO: voorstel, opties laten goedkeuren door Maarten -->
+                <option>zo snel mogelijk</option>
+                <option>binnen een maand</option>
+                <option>binnen drie maanden</option>
+                <option>later dit jaar</option>
+                <option>dat weet ik nog niet</option>
+              </select><svg class="invul__pijl" viewBox="0 0 18 9" aria-hidden="true" focusable="false"><path d="M1 1l8 7 8-7" /></svg></span>.</span></span>
+              <span class="invul__regel">Je bereikt me op
+              <span class="invul__heel"><label class="visueel-verborgen" for="f-email">Je e-mailadres</label><input class="invul__veld invul__veld--email" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="je e-mailadres" required aria-describedby="f-email-fout" />.</span></span>
+            </p>
+
+            <div class="invul__fouten">
+              <!-- TODO: tekst voor een lege naam komt van de vorige site; laten goedkeuren -->
+              <p class="fout" id="f-naam-fout" hidden><svg class="fout__icoon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9" /><path d="M9 4.5v5.5M9 12.5v1" /></svg><span>Vul je naam in.</span></p>
+              <p class="fout" id="f-email-fout" hidden><svg class="fout__icoon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9" /><path d="M9 4.5v5.5M9 12.5v1" /></svg><span>Vul een volledig e-mailadres in, bijvoorbeeld naam@bedrijf.nl.</span></p>
             </div>
 
-            <h2 class="cinfo-statement">Stuur een<br><span class="text-gradient">bericht.</span></h2>
-
-            <div class="creasons">
-              <div class="creason">
-                <span class="creason-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg></span>
-                <div>
-                  <p class="creason-t">Snelle reactie</p>
-                  <p class="creason-d">Binnen 24 uur. Meestal dezelfde dag.</p>
-                </div>
-              </div>
-              <div class="creason">
-                <span class="creason-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
-                <div>
-                  <p class="creason-t">Vrijblijvend</p>
-                  <p class="creason-d">Gewoon even kennismaken, nergens aan vast.</p>
-                </div>
-              </div>
-              <div class="creason">
-                <span class="creason-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                <div>
-                  <p class="creason-t">Snel van start</p>
-                  <p class="creason-d">Na het gesprek binnen een week van start.</p>
-                </div>
-              </div>
+            <div class="invul__extra">
+              <label class="invul__label" for="f-bericht">Wil je nog iets kwijt? (optioneel)</label>
+              <textarea class="invul__vak" id="f-bericht" name="bericht" rows="5" placeholder="Vertel kort over je project, je planning of je budget."></textarea>
             </div>
 
-            <hr class="divider" style="margin-block: var(--sp-4)" />
+            <div class="invul__honing" aria-hidden="true">
+              <label for="f-honing">Laat dit veld leeg</label>
+              <input type="text" id="f-honing" name="_honey" tabindex="-1" autocomplete="off" />
+            </div>
 
-            <div class="cinfo-details">
-              <a class="cinfo-row" href="mailto:maartendeklerk2002@gmail.com">
-                <span class="cinfo-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-                <div><span class="cinfo-row__label">E-mail</span><span class="cinfo-row__value">maartendeklerk2002@gmail.com</span></div>
-              </a>
-              <a class="cinfo-row" href="tel:+31644208005">
-                <span class="cinfo-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-                <div><span class="cinfo-row__label">Telefoon</span><span class="cinfo-row__value">+31 6 44208005</span></div>
-              </a>
-              <div class="cinfo-row">
-                <span class="cinfo-row__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-                <div><span class="cinfo-row__label">Locatie</span><span class="cinfo-row__value">Nijswiller, Nederland</span></div>
-              </div>
-              <a class="cinfo-row" href="https://github.com/MaartenDeKlerkPXL" target="_blank" rel="noopener">
-                <span class="cinfo-row__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></span>
-                <div><span class="cinfo-row__label">GitHub</span><span class="cinfo-row__value">MaartenDeKlerkPXL</span></div>
-              </a>
-              <a class="cinfo-row" href="https://www.linkedin.com/in/maarten-deklerk0123/" target="_blank" rel="noopener">
-                <span class="cinfo-row__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
-                <div><span class="cinfo-row__label">LinkedIn</span><span class="cinfo-row__value">maarten-deklerk0123</span></div>
-              </a>
+            <div class="knoprij invul__knoprij">
+              <button class="knop" type="submit">Verstuur bericht</button>
+              <p class="invul__direct">of mail direct naar <a class="link" href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a></p>
             </div>
-          </aside>
 
-          <!-- FORM -->
-          <form class="form float-glow" data-contact-form data-mailto="maartendeklerk2002@gmail.com" action="#" novalidate data-reveal="fade-right">
-            <div class="field">
-              <label for="name">Naam</label>
-              <input type="text" id="name" name="name" placeholder="Je naam" autocomplete="name" />
-              <svg class="field__icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <svg class="field__icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-              <div class="field__error" aria-live="polite"></div>
-            </div>
-            <div class="field">
-              <label for="email">E-mail</label>
-              <input type="email" id="email" name="email" placeholder="jij@voorbeeld.nl" autocomplete="email" />
-              <svg class="field__icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <svg class="field__icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-              <div class="field__error" aria-live="polite"></div>
-            </div>
-            <div class="field">
-              <label for="subject">Onderwerp</label>
-              <input type="text" id="subject" name="subject" placeholder="Waar gaat het over?" />
-              <svg class="field__icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <svg class="field__icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-              <div class="field__error" aria-live="polite"></div>
-            </div>
-            <div class="field">
-              <label for="message">Bericht</label>
-              <textarea id="message" name="message" placeholder="Vertel me over je project…"></textarea>
-              <svg class="field__icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <svg class="field__icon cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-              <div class="field__error" aria-live="polite"></div>
-            </div>
-            <!-- Honeypot tegen spambots: onzichtbaar en niet bereikbaar voor bezoekers -->
-            <div class="form__honey" aria-hidden="true">
-              <label for="hp-website">Website</label>
-              <input type="text" id="hp-website" name="_honey" tabindex="-1" autocomplete="off" />
-            </div>
-            <button type="submit" class="btn btn--primary btn--block form__submit">
-              <span class="label">Verstuur bericht
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-              </span>
-              <span class="spinner" aria-hidden="true"></span>
-              <svg class="check-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            </button>
-            <p class="form__status" role="status" aria-live="polite"></p>
+            <p class="invul__melding" role="alert" data-melding hidden></p>
           </form>
+
+          <div class="verzonden" role="status" tabindex="-1" data-verzonden hidden>
+            <svg class="verzonden__icoon" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="18" /><path d="M11 18.5l4.8 4.8L25 13.5" /></svg>
+            <div>
+              <p class="verzonden__titel">Bedankt, je bericht is verstuurd.</p>
+              <p class="verzonden__tekst">Ik neem zo snel mogelijk contact met je op via het e-mailadres dat je opgaf.</p>
+            </div>
+          </div>
         </div>
+
+        <aside class="direct" aria-labelledby="direct-titel">
+          <h2 id="direct-titel" class="direct__titel">Direct contact</h2>
+          <dl class="direct__lijst">
+            <div><dt>E-mail</dt><dd><a class="direct__mail" href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a></dd></div>
+            <div><dt>Telefoon</dt><dd><a href="tel:+31644208005">+31 6 44208005</a></dd></div>
+            <div><dt>Locatie</dt><dd>Nijswiller, Zuid-Limburg</dd></div>
+          </dl>
+          <ul class="direct__sociaal">
+            <li><a class="link" href="https://github.com/MaartenDeKlerkPXL" rel="me noopener">GitHub</a></li>
+            <li><a class="link" href="https://www.linkedin.com/in/maarten-deklerk0123/" rel="me noopener">LinkedIn</a></li>
+          </ul>
+          <p class="direct__bedrijf">Maarten de Klerk, eenmanszaak<br />KVK 42048341<br />Vossenstraat 19, 6286 BW Wittem</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ Daarna ============ -->
+    <section class="sectie daarna" aria-labelledby="daarna-titel" data-onthul>
+      <div class="sectie__gids" aria-hidden="true"><span class="sectie__gids-label">Daarna</span></div>
+      <div class="wrap">
+        <h2 id="daarna-titel" class="h2 daarna__kop">Wat er daarna gebeurt.</h2>
+        <ol class="tijdlijn">
+          <li><span class="tijdlijn__nr" aria-hidden="true">1</span><h3>Kennismaken</h3><p>We bellen of drinken koffie en bespreken wat je nodig hebt en wat je wilt bereiken.</p></li>
+          <li><span class="tijdlijn__nr" aria-hidden="true">2</span><h3>Voorstel</h3><p>Je krijgt een voorstel met aanpak, planning en prijs. Zo weet je vooraf waar je aan toe bent.</p></li>
+          <li><span class="tijdlijn__nr" aria-hidden="true">3</span><h3>Aan de slag</h3><p>Van eerste schets tot livegang, met vaste momenten waarop je meekijkt en bijstuurt.</p></li>
+        </ol>
       </div>
     </section>
   </main>
 
-  <footer class="footer float-glow">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="wordmark" href="index.html"><span class="wordmark__logo" aria-hidden="true"><img class="wordmark__img wordmark__img--on-dark" src="../assets/logo/m-logo-wit.svg" alt="" width="30" height="30" /><img class="wordmark__img wordmark__img--on-light" src="../assets/logo/m-logo-zwart.svg" alt="" width="30" height="30" /></span><span class="wordmark__name">Maarten de Klerk</span></a>
-          <p>UI/UX Designer &amp; Web Developer uit Nijswiller. Merk en web voor kleine ondernemers in Limburg.</p>
-          <div class="footer__social">
-            <a class="icon-btn tip" data-tip="GitHub" href="https://github.com/MaartenDeKlerkPXL" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.6-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></a>
-            <a class="icon-btn tip" data-tip="LinkedIn" href="https://www.linkedin.com/in/maarten-deklerk0123/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-            <a class="icon-btn tip" data-tip="E-mail" href="mailto:maartendeklerk2002@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
-          </div>
+  <!-- schil:footer -->
+  <footer class="voet">
+    <div class="wrap">
+      <div class="raster voet__raster">
+        <div class="voet__merk">
+          <a class="voet__naam" href="/nl/"><svg class="logo" viewBox="0 0 27.7382 28" aria-hidden="true" focusable="false"><path class="logo__slash" d="M22.2399 2.3137C21.364 6.20007 20.488 10.0864 19.6121 13.9728C19.8769 16.0801 20.1427 18.1864 20.4075 20.2937C21.0448 20.0611 21.6831 19.8296 22.3205 19.597L27.2348 0.506437C25.5695 1.10852 23.9052 1.71161 22.2399 2.3137Z"/><path class="logo__m" d="M22.2812 2.2986C19.6685 3.25005 17.0547 4.2005 14.442 5.15196C13.4362 9.08565 12.4303 13.0204 11.4245 16.954L8.3849 11.1356H8.33858C5.72686 12.083 3.11413 13.0314 0.50241 13.9789V27.4986C2.13851 26.9166 3.77461 26.3347 5.41072 25.7528V15.7388H5.41172L9.12391 24.4026C10.7932 23.7945 12.4636 23.1873 14.1329 22.5792L17.4111 9.75721V21.3861C19.0472 20.7901 20.6834 20.195 22.3195 19.599L22.2812 2.2986Z"/></svg><span>Maarten de Klerk</span></a>
+          <p class="voet__tagline">UI/UX Designer &amp; Web Developer</p>
         </div>
-        <div>
-          <h3>Navigatie</h3>
-          <div class="footer__links">
-            <a href="index.html">Home</a><a href="over.html">Over Mij</a><a href="projecten.html">Projecten</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
-          </div>
+        <nav class="voet__kol voet__kol--nav" aria-label="Navigatie">
+          <h2>Navigatie</h2>
+          <ul><li><a href="/nl/">Home</a></li><li><a href="/nl/over.html">Over mij</a></li><li><a href="/nl/projecten.html">Projecten</a></li><li><a href="/nl/contact.html">Contact</a></li><li><a href="/nl/privacy.html">Privacy</a></li></ul>
+        </nav>
+        <div class="voet__kol voet__kol--contact">
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a></li>
+            <li><a href="tel:+31644208005">+31 6 44208005</a></li>
+            <li>Nijswiller, Nederland</li>
+          </ul>
         </div>
-        <div>
-          <h3>Contact</h3>
-          <div class="footer__links">
-            <a href="mailto:maartendeklerk2002@gmail.com">maartendeklerk2002@gmail.com</a>
-            <a href="tel:+31644208005">+31 6 44208005</a>
-            <span style="color: var(--text-muted)">Nijswiller, Nederland</span>
-          </div>
+        <div class="voet__kol voet__kol--bedrijf">
+          <h2>Bedrijfsgegevens</h2>
+          <ul>
+            <li>Maarten de Klerk</li>
+            <li>Eenmanszaak</li>
+            <li>KVK 42048341</li>
+            <li>Vossenstraat 19</li>
+            <li>6286 BW Wittem</li>
+          </ul>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span class="footer__legal">Maarten de Klerk · eenmanszaak · KVK-nummer 42048341 · Vossenstraat 19, 6286BW Wittem</span>
-        <span>Gemaakt met <span class="heart">❤</span> door Maarten de Klerk · © <span data-year>2026</span></span>
-        <span>UI/UX Designer &amp; Web Developer</span>
+      <div class="voet__onder">
+        <p>© 2026 Maarten de Klerk, UI/UX Designer &amp; Web Developer</p>
+        <div class="taal" role="group" aria-label="Taal"><a href="/nl/contact.html" hreflang="nl" lang="nl" aria-current="true"><span class="visueel-verborgen">Nederlands: </span>NL</a><span class="taal__streep" aria-hidden="true">/</span><a href="/en/contact.html" hreflang="en" lang="en"><span class="visueel-verborgen">English: </span>EN</a></div>
       </div>
     </div>
   </footer>
-
-  <button class="scroll-top" id="scrollTop" aria-label="Terug naar boven">
-    <svg class="scroll-top__ring" viewBox="0 0 44 44">
-      <defs>
-        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#32CD32"/>
-          <stop offset="100%" stop-color="#7BE07B"/>
-        </linearGradient>
-      </defs>
-      <rect x="2" y="2" width="40" height="40" rx="10" class="ring-track"/>
-      <rect x="2" y="2" width="40" height="40" rx="10" class="ring-fill" id="scrollRingFill"/>
-    </svg>
-    <svg class="scroll-top__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>
-  </button>
-
-  <script defer src="../claude%20skills/theme-toggle.js"></script>
-  <script defer src="../claude%20skills/cursor.js"></script>
-  <script defer src="../claude%20skills/magnetic.js"></script>
-  <script defer src="../claude%20skills/reveal.js"></script>
-  <script defer src="../claude%20skills/page-transition.js"></script>
-  <script defer src="../ui/js/animations.js"></script>
-  <script defer src="../ui/js/projects.js"></script>
-  <script defer src="../ui/js/silk-glow.js"></script>
-  <script defer src="../ui/js/main.js"></script>
+  <!-- /schil:footer -->
 </body>
 </html>

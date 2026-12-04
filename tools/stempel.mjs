@@ -113,7 +113,7 @@ const CSP = [
   "object-src 'none'",
   "frame-src 'none'",
   "base-uri 'self'",
-  "form-action 'self'",
+  "form-action 'self' https://formsubmit.co",
 ].join("; ");
 
 const LOGO = (cls = "logo") =>

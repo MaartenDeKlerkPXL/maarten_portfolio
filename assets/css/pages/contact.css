@@ -1,0 +1,493 @@
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+
+/* ---- Hero ---- */
+.contact-hero {
+  padding-bottom: clamp(64px, 5.5vw, 80px);
+}
+.contact-hero__kop {
+  font-size: var(--fs-page);
+  line-height: 0.92; /* 184 / 200 */
+}
+.contact-hero__onder {
+  margin-top: 40px;
+}
+.contact-hero__intro {
+  grid-column: 1 / -1;
+}
+.contact-hero__tekst {
+  max-width: 421px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: 1.58; /* 30 / 19 */
+  text-wrap: pretty;
+}
+
+/* ---- Bericht: formulier als invulzin ---- */
+.bericht__raster {
+  row-gap: 72px;
+}
+.bericht__formvak {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.invul__zin {
+  font-size: clamp(26px, 3.06vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.95; /* 86 / 44: regelafstand van de invulzin */
+}
+.invul__regel {
+  display: block;
+}
+.invul__heel {
+  white-space: nowrap;
+}
+.invul__veld {
+  display: inline-block;
+  max-width: calc(100% - 0.4em);
+  margin: 0;
+  padding: 0 0.1em 0.08em;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1.36; /* 60 / 44 */
+  vertical-align: baseline;
+  box-shadow: inset 0 -2.5px 0 var(--ink);
+  caret-color: var(--ink);
+  transition: box-shadow var(--dur) var(--ease-out);
+}
+.invul__veld::placeholder {
+  color: color-mix(in srgb, var(--muted) 85%, transparent);
+  opacity: 1;
+}
+.invul__veld:focus {
+  outline: none;
+}
+/* Focus: gele lijn van 5 px, met een inktrand eronder voor genoeg contrast */
+.invul__veld:focus-visible,
+.invul__veld:focus {
+  box-shadow: inset 0 -5px 0 var(--highlight), 0 2px 0 var(--ink);
+}
+.invul__veld[aria-invalid="true"] {
+  box-shadow: inset 0 -2.5px 0 var(--error);
+}
+.invul__veld[aria-invalid="true"]:focus {
+  box-shadow: inset 0 -5px 0 var(--highlight), 0 2px 0 var(--error);
+}
+.invul__veld--naam {
+  width: 3.6em;
+}
+.invul__veld--bedrijf {
+  width: 4.4em;
+}
+.invul__veld--onderwerp {
+  width: 9.6em;
+}
+/* Velden groeien mee met de invoer (waar de browser dat kan) */
+@supports (field-sizing: content) {
+  .invul__veld--naam,
+  .invul__veld--bedrijf,
+  .invul__keuze .invul__veld {
+    field-sizing: content;
+    width: auto;
+  }
+  .invul__veld--naam,
+  .invul__veld--bedrijf {
+    min-width: 2.4em;
+    padding-right: 0.12em;
+  }
+}
+.invul__veld--start {
+  width: 7.5em;
+}
+.invul__veld--email {
+  width: 9.55em;
+}
+
+/* Keuzevelden: gewone select, eigen pijl */
+.invul__keuze {
+  position: relative;
+  display: inline-block;
+  max-width: calc(100% - 0.4em);
+}
+.invul__keuze .invul__veld {
+  max-width: 100%;
+  padding-right: 0.85em;
+  appearance: none;
+  color: color-mix(in srgb, var(--muted) 85%, transparent);
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.invul__keuze .invul__veld.is-gekozen {
+  color: var(--ink);
+}
+.invul__keuze option {
+  background: var(--paper);
+  color: var(--ink);
+}
+.invul__pijl {
+  position: absolute;
+  right: 0.15em;
+  top: 50%;
+  width: 0.41em;
+  height: 0.21em;
+  min-width: 12px;
+  min-height: 6px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Foutmeldingen onder de zin (gekoppeld via aria-describedby) */
+.invul__fouten:has(.fout:not([hidden])) {
+  margin-top: 8px;
+}
+.fout {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--error);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.fout[hidden] {
+  display: none;
+}
+.fout + .fout {
+  margin-top: 6px;
+}
+.fout__icoon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+  fill: var(--error);
+  stroke: var(--paper);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.invul__extra {
+  margin-top: 40px;
+}
+.invul__label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.invul__vak {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  padding: 16px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color var(--dur) var(--ease-out);
+}
+.invul__vak::placeholder {
+  color: color-mix(in srgb, var(--muted) 85%, transparent);
+  opacity: 1;
+}
+.invul__vak:hover,
+.invul__vak:focus {
+  border-color: var(--ink);
+}
+
+.invul__honing {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.invul__knoprij {
+  margin-top: 40px;
+  gap: 16px 28px;
+}
+.invul__knoprij .knop[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}
+.invul__direct {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.invul__direct .link {
+  overflow-wrap: anywhere;
+}
+
+.invul__melding {
+  margin-top: 20px;
+  color: var(--error);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.invul__melding a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Verzonden: statuspaneel krijgt focus */
+.verzonden {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 644px;
+  padding: 28px 28px 32px;
+  border: 1px solid var(--line-soft);
+  background: var(--panel);
+}
+.verzonden[hidden] {
+  display: none;
+}
+.verzonden__icoon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  fill: var(--accent);
+  stroke: var(--on-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.verzonden__titel {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.verzonden__tekst {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.53; /* 23 / 15 */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .verzonden:not([hidden]) {
+    animation: verschijn 280ms var(--ease-out);
+  }
+}
+@keyframes verschijn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---- Direct contact ---- */
+.direct {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.direct__titel {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.direct__lijst > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.direct__lijst dt {
+  color: var(--muted);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.direct__lijst dd {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.direct__lijst dd a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color var(--dur) var(--ease-out), text-underline-offset var(--dur) var(--ease-out);
+}
+.direct__lijst dd a:hover {
+  text-decoration-color: var(--markup);
+  text-underline-offset: 5px;
+}
+.direct__lijst .direct__mail {
+  font-size: 17px;
+}
+.direct__sociaal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding-top: 20px;
+}
+.direct__bedrijf {
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* ---- Wat er daarna gebeurt ---- */
+.daarna__kop {
+  max-width: 7.2em;
+}
+.tijdlijn {
+  --lijn: 18px;
+  position: relative;
+  display: grid;
+  gap: 40px;
+  margin-top: clamp(48px, 4.8vw, 70px);
+  padding-left: 28px;
+}
+/* Doorlopende lijn met pijlpunt (decoratief) */
+.tijdlijn::before,
+.tijdlijn::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.tijdlijn::before {
+  top: 0;
+  bottom: 6px;
+  left: 0;
+  width: 1px;
+  background: var(--guide);
+  transform: scaleY(var(--onthul, 1));
+  transform-origin: top center;
+  transition: transform 320ms var(--ease-out);
+}
+.tijdlijn::after {
+  bottom: 2px;
+  left: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--guide);
+  border-bottom: 1px solid var(--guide);
+  transform: rotate(45deg);
+  opacity: var(--onthul, 1);
+  transition: opacity 200ms var(--ease-out) 240ms;
+}
+.tijdlijn li {
+  position: relative;
+}
+.tijdlijn li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -28px;
+  width: 11px;
+  height: 1.5px;
+  background: var(--markup);
+}
+.tijdlijn__nr {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1;
+}
+.tijdlijn h3 {
+  font-size: clamp(26px, 2.25vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.tijdlijn p {
+  max-width: 381px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 26px;
+  text-wrap: pretty;
+}
+
+/* ---- Breakpoints ---- */
+@media (min-width: 768px) {
+  .contact-hero__intro {
+    grid-column: 5 / span 4;
+  }
+
+  .tijdlijn {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-left: 0;
+    padding-top: calc(var(--lijn) + 34px);
+  }
+  .tijdlijn::before {
+    top: var(--lijn);
+    bottom: auto;
+    left: 0;
+    right: 4px;
+    width: auto;
+    height: 1px;
+    transform: scaleX(var(--onthul, 1));
+    transform-origin: left center;
+  }
+  .tijdlijn::after {
+    top: calc(var(--lijn) - 4px);
+    bottom: auto;
+    left: auto;
+    right: 1px;
+    transform: rotate(-45deg);
+  }
+  .tijdlijn li::before {
+    top: calc(-34px - 5px);
+    left: 0;
+    width: 1.5px;
+    height: 11px;
+  }
+  .tijdlijn__nr {
+    position: absolute;
+    top: calc(-34px - var(--lijn));
+    left: 8px;
+    margin: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-hero__onder {
+    margin-top: 12px;
+  }
+  .contact-hero__intro {
+    grid-column: 9 / span 4;
+  }
+  .bericht__formvak {
+    grid-column: 1 / span 8;
+  }
+  .direct {
+    grid-column: 10 / span 3;
+  }
+}
