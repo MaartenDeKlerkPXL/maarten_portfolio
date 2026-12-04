@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Privacy
+   ========================================================================== */
+
+/* ---- Hero ---- */
+.privacy-hero {
+  padding-bottom: clamp(64px, 6.7vw, 96px);
+}
+.privacy-hero__kop {
+  font-size: var(--fs-case);
+  line-height: 0.927; /* 204 / 220 */
+}
+.privacy-hero__onder {
+  margin-top: 32px;
+}
+.privacy-hero__intro {
+  grid-column: 1 / -1;
+}
+.privacy-hero__datum {
+  color: var(--markup);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.privacy-hero__tekst {
+  max-width: 421px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+/* In het kort: drie vakken in een kader */
+.privacy-kort__label {
+  margin-top: 48px;
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.privacy-kort {
+  display: grid;
+  margin-top: 12px;
+  border: 2px solid var(--ink);
+}
+.privacy-kort li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 22px 26px;
+  font-size: clamp(19px, 1.53vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.32; /* 29 / 22 */
+}
+.privacy-kort li + li {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.vink {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.vink rect {
+  fill: var(--accent);
+}
+.vink path {
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Verklaring ---- */
+.verklaring__raster {
+  row-gap: 48px;
+  align-items: start;
+}
+.toc,
+.verklaring__tekst {
+  grid-column: 1 / -1;
+}
+.toc__label {
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.toc ol {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+.toc a {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0 6px 16px;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  transition: color var(--dur) var(--ease-out);
+}
+.toc a span {
+  margin-right: 4px;
+}
+.toc a::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 4px;
+  height: 20px;
+  background: var(--highlight);
+  transform: scaleY(0);
+  transition: transform var(--dur) var(--ease-out);
+}
+.toc a:hover {
+  color: var(--ink);
+}
+.toc a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.toc a[aria-current]::before {
+  transform: scaleY(1);
+}
+
+.artikel {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 680px);
+  column-gap: 8px;
+  scroll-margin-top: 48px;
+}
+.artikel + .artikel {
+  margin-top: clamp(48px, 4.4vw, 64px);
+}
+.artikel__nr {
+  padding-top: 0.9em;
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1;
+}
+.artikel h3 {
+  font-size: clamp(28px, 2.5vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.artikel p {
+  grid-column: 2;
+  margin-top: 20px;
+  font-size: var(--fs-body);
+  line-height: 1.68; /* 32 / 19 */
+  text-wrap: pretty;
+}
+.artikel a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.artikel a:hover {
+  text-decoration-color: var(--markup);
+}
+/* Nog in te vullen (staat bewust zichtbaar) */
+.invullen {
+  color: var(--markup);
+  font-weight: 500;
+}
+.verklaring__noot {
+  margin-top: 56px;
+  padding-left: 32px;
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+/* ---- Breakpoints ---- */
+@media (min-width: 768px) {
+  .privacy-hero__intro {
+    grid-column: 5 / span 4;
+  }
+  .privacy-kort {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .privacy-kort li + li {
+    border-top: 0;
+    border-left: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
+  }
+  .artikel {
+    grid-template-columns: 32px minmax(0, 680px);
+    column-gap: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .privacy-hero__onder {
+    margin-top: 10px;
+  }
+  .privacy-hero__intro {
+    grid-column: 9 / span 4;
+  }
+  .toc {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: 48px;
+  }
+  .verklaring__tekst {
+    grid-column: 5 / -1;
+  }
+}
