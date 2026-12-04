@@ -2,53 +2,115 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://mdeklerk.online/nl/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/index.html"/>
+    <loc>https://mdeklerk.online/nl/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
   <url>
-    <loc>https://mdeklerk.online/en/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/index.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/index.html"/>
+    <loc>https://mdeklerk.online/en/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
   <url>
     <loc>https://mdeklerk.online/nl/over.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/over.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
   <url>
     <loc>https://mdeklerk.online/en/about.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/over.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
   <url>
     <loc>https://mdeklerk.online/nl/projecten.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/projecten.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
   <url>
     <loc>https://mdeklerk.online/en/projects.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/projecten.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/projects.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
   <url>
     <loc>https://mdeklerk.online/nl/contact.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
   <url>
     <loc>https://mdeklerk.online/en/contact.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/contact.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
   <url>
     <loc>https://mdeklerk.online/nl/privacy.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
   <url>
     <loc>https://mdeklerk.online/en/privacy.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
+  </url>
+  <url>
+    <loc>https://mdeklerk.online/nl/cases/brightnews.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/cases/brightnews.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/cases/brightnews.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
+  </url>
+  <url>
+    <loc>https://mdeklerk.online/en/cases/brightnews.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/cases/brightnews.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/cases/brightnews.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
+  </url>
+  <url>
+    <loc>https://mdeklerk.online/nl/cases/jpj-fotografie.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/cases/jpj-fotografie.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/cases/jpj-fotografie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
+  </url>
+  <url>
+    <loc>https://mdeklerk.online/en/cases/jpj-fotografie.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/cases/jpj-fotografie.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/cases/jpj-fotografie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
+  </url>
+  <url>
+    <loc>https://mdeklerk.online/nl/cases/campus-karting.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/cases/campus-karting.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/cases/campus-karting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
+  </url>
+  <url>
+    <loc>https://mdeklerk.online/en/cases/campus-karting.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/cases/campus-karting.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/cases/campus-karting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
 </urlset>

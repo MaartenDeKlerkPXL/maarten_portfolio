@@ -1,19 +1,22 @@
-# Maarten de Klerk — Portfolio
+# Maarten de Klerk, portfolio
 
-> UI/UX Designer & Web Developer from Nijswiller, the Netherlands (South Limburg). Brand and web for small businesses in Limburg — visual identities, websites and web apps — combining frontend development, UI/UX design, and visual/motion design. Studies Digital Design (Graduaat Digitale Vormgeving) at Hogeschool PXL. Available for new projects.
+> UI/UX designer and web developer from Nijswiller, South Limburg (the Netherlands). Designs visual identities and builds the websites to match for small businesses in Limburg, from first sketch to launch. Studies Digital Design (Graduaat Digitale Vormgeving) at Hogeschool PXL. Available for new projects.
 
 ## Pages
 
-- [Home (NL)](/nl/index.html): Introduction, featured projects, and skills overview.
-- [Home (EN)](/en/index.html): English version of the homepage.
-- [About (NL)](/nl/over.html): Background, skills (frontend development, UI/UX design, graphic design, motion & 3D), and tools.
-- [About (EN)](/en/about.html): English version of the about page.
-- [Projects (NL)](/nl/projecten.html): Portfolio of web, app, design, and motion projects, filterable by category.
-- [Projects (EN)](/en/projects.html): English version of the projects page.
-- [Contact (NL)](/nl/contact.html): Contact form, email, phone, and social links.
-- [Contact (EN)](/en/contact.html): English version of the contact page.
+- [Home (NL)](/nl/) / [Home (EN)](/en/): introduction, services (Brand & Visual, UI/UX Design, Web Development), featured work, BrightNews and tools.
+- [Over mij (NL)](/nl/over.html) / [About (EN)](/en/about.html): background, skills, principles and education at Hogeschool PXL.
+- [Projecten (NL)](/nl/projecten.html) / [Projects (EN)](/en/projects.html): index of the four projects, filterable by type.
+- [Contact (NL)](/nl/contact.html) / [Contact (EN)](/en/contact.html): contact form, email, phone and what happens next.
+- [Privacy (NL)](/nl/privacy.html) / [Privacy (EN)](/en/privacy.html): privacy statement.
+
+## Case studies
+
+- [BrightNews (NL)](/nl/cases/brightnews.html) / [EN](/en/cases/brightnews.html): own news platform with only good news; AI selects and summarises in five languages.
+- [JPJ Fotografie (NL)](/nl/cases/jpj-fotografie.html) / [EN](/en/cases/jpj-fotografie.html): portfolio site for a photographer from South Limburg.
+- [Campus Karting (NL)](/nl/cases/campus-karting.html) / [EN](/en/cases/campus-karting.html): web platform with booking and an app with live lap times.
 
 ## Notes
 
-- The site is available in Dutch (default, under /nl/) and English (under /en/); each page links to its counterpart.
+- Dutch is the default language (/nl/); English lives under /en/. Every page links to its counterpart.
 - Contact: maartendeklerk2002@gmail.com
