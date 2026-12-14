@@ -29,6 +29,7 @@ export const PAGINAS = {
   "case-brightnews": { nl: "/nl/cases/brightnews.html", en: "/en/cases/brightnews.html" },
   "case-jpj-fotografie": { nl: "/nl/cases/jpj-fotografie.html", en: "/en/cases/jpj-fotografie.html" },
   "case-campus-karting": { nl: "/nl/cases/campus-karting.html", en: "/en/cases/campus-karting.html" },
+  bedankt: { nl: "/nl/bedankt.html", en: "/en/thanks.html" },
   "404": { nl: "/404.html", en: "/404.html" },
 };
 
@@ -42,6 +43,7 @@ const ACTIEF = {
   "case-brightnews": "projecten",
   "case-jpj-fotografie": "projecten",
   "case-campus-karting": "projecten",
+  bedankt: null,
   "404": null,
 };
 

@@ -108,6 +108,7 @@
     var data = new FormData(form);
     var onderwerp = form.elements.onderwerp ? form.elements.onderwerp.value : "";
     data.set("_subject", "Portfolio: " + onderwerp);
+    data.delete("_next"); /* alleen voor verzenden zonder JS */
     data.set("_replyto", form.elements.email.value.trim());
 
     bezig = true;

@@ -491,3 +491,14 @@
     grid-column: 10 / span 3;
   }
 }
+
+/* ---- Bedankpagina (nl/bedankt.html, en/thanks.html) ---- */
+.bedankt__acties {
+  margin-top: 40px;
+}
+/* Op smalle schermen botst het baseline-label met een lange kop */
+@media (max-width: 599px) {
+  .contact-hero__kop .band__label {
+    display: none;
+  }
+}
