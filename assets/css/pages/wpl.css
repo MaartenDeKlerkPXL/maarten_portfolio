@@ -111,6 +111,12 @@
   }
 }
 
+/* Lange Nederlandse koppen ("Ontwikkelingsgesprekken") mogen afbreken */
+.wpl-kop {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
 /* ---- Gedeelde kaartkoppen ---- */
 .wpl-rollen h3,
 .wpl-rollen h4,
@@ -320,4 +326,555 @@
 }
 .wpl-terugblik .wpl-kop {
   font-size: clamp(32px, 3.6vw, 52px);
+}
+
+/* ==========================================================================
+   WPL 3: overzicht, stage, documenten, intervisie
+   ========================================================================== */
+
+/* ---- Titelblok in de hero (stagebedrijf, coaches) ---- */
+.wpl-hero__titelblok {
+  grid-column: 1 / -1;
+  max-width: 560px;
+}
+@media (min-width: 1024px) {
+  .wpl-hero__intro {
+    grid-column: 1 / span 7;
+  }
+  .wpl-hero__titelblok {
+    grid-column: 8 / -1;
+    align-self: end;
+  }
+}
+
+/* ---- Overzicht van de zes onderdelen ---- */
+.wpl-inhoud {
+  display: grid;
+  gap: 8px;
+  margin-top: clamp(32px, 3.4vw, 48px);
+  counter-reset: none;
+}
+.wpl-inhoud a {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 56px;
+  padding: 16px 18px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+.wpl-inhoud a:hover {
+  border-color: var(--ink);
+  background: var(--panel);
+}
+.wpl-inhoud__nr {
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.wpl-inhoud__naam {
+  font-size: clamp(19px, 1.5vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.wpl-inhoud__status,
+.wpl-doc__status {
+  padding: 3px 8px;
+  border: 1px dashed var(--ink-50);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .wpl-inhoud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .wpl-inhoud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+}
+
+/* ---- Mijn stage ---- */
+.wpl-stage__blok {
+  row-gap: 28px;
+  margin-top: clamp(56px, 5.6vw, 80px);
+  padding-top: 28px;
+  border-top: 2px solid var(--ink);
+}
+.wpl-stage__tekst,
+.wpl-cijfers,
+.wpl-team,
+.wpl-taken {
+  grid-column: 1 / -1;
+}
+.wpl-subkop {
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.wpl-stage__tekst p {
+  max-width: 30em;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+@media (min-width: 1024px) {
+  .wpl-stage__tekst {
+    grid-column: 1 / span 5;
+  }
+  .wpl-cijfers,
+  .wpl-team,
+  .wpl-taken {
+    grid-column: 7 / -1;
+  }
+  .wpl-cijfers--klein {
+    grid-column: 7 / -1;
+  }
+}
+
+/* Cijfers: groot getal met de gele x-hoogteband, uitleg eronder */
+.wpl-cijfers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.wpl-cijfers > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.wpl-cijfers dd {
+  --t: calc(((1 - var(--m-asc) - var(--m-desc)) / 2 + var(--m-asc) - var(--m-x)) * 1em);
+  --b: calc(var(--t) + var(--m-x) * 1em);
+  --kleur: color-mix(in srgb, var(--highlight) calc(var(--band-opacity) * 100%), transparent);
+  align-self: flex-start;
+  padding: 0 0.08em;
+  margin-left: -0.08em;
+  font-size: clamp(40px, 4.4vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: linear-gradient(transparent var(--t), var(--kleur) var(--t), var(--kleur) var(--b), transparent var(--b));
+}
+.wpl-cijfers--klein dd {
+  font-size: clamp(28px, 2.6vw, 38px);
+}
+.wpl-cijfers dt {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.wpl-team {
+  display: grid;
+  gap: var(--gutter);
+}
+.wpl-team li {
+  padding: 22px 20px 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+}
+.wpl-team--accent {
+  border: 3px solid var(--highlight) !important;
+  padding: 20px 18px 22px !important;
+}
+.wpl-team h4,
+.wpl-taken h4 {
+  font-size: clamp(20px, 1.6vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.wpl-team p,
+.wpl-taken p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+@media (min-width: 768px) {
+  .wpl-team {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.wpl-taken {
+  display: grid;
+  border-bottom: 1px solid var(--line);
+}
+.wpl-taken li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 12px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+.wpl-taken li > :not(.wpl-taken__nr) {
+  grid-column: 2;
+}
+.wpl-taken__nr {
+  grid-row: 1 / span 2;
+  color: var(--markup);
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+/* ---- Documentkaarten (beschikbaar of "volgt") ---- */
+.wpl-docs {
+  display: grid;
+  gap: var(--gutter);
+  margin-top: clamp(40px, 4vw, 56px);
+}
+@media (min-width: 768px) {
+  .wpl-docs--drie {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.wpl-doc {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 24px 22px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+}
+.wpl-doc--volgt {
+  border-style: dashed;
+  border-color: var(--ink-50);
+  background: transparent;
+}
+.wpl-docs > .wpl-doc--volgt:only-child {
+  max-width: 420px;
+}
+.wpl-doc__soort {
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.wpl-doc__naam {
+  font-size: clamp(20px, 1.6vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.wpl-doc__naam a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line-strong);
+}
+.wpl-doc__naam a:hover {
+  text-decoration-color: var(--markup);
+}
+.wpl-doc--volgt .wpl-doc__naam {
+  color: var(--muted);
+}
+.wpl-doc__wat {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.wpl-doc__status {
+  margin-top: 6px;
+}
+.wpl-doc__pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.wpl-doc__pdf::before {
+  content: "↓" / "";
+  color: var(--markup);
+  font-weight: 800;
+  text-decoration: none;
+}
+.wpl-doc__pdf:hover {
+  text-decoration-color: var(--markup);
+}
+
+/* ---- Intervisie: de drie opdrachten ---- */
+.wpl-opdracht {
+  margin-top: clamp(72px, 7vw, 104px);
+  padding-top: 28px;
+  border-top: 3px solid var(--ink);
+  scroll-margin-top: 24px;
+}
+.wpl-opdracht__label {
+  color: var(--markup);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.wpl-opdracht__kop {
+  margin-top: 10px;
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.wpl-opdracht__tekst {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: 1.58;
+}
+.wpl-opdracht .wpl-kwadranten__kop {
+  margin-top: clamp(48px, 4.4vw, 64px);
+}
+@media (min-width: 768px) {
+  .wpl-kwadranten--twee {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .wpl-kwadranten--twee {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Lange kwadranttekst: titel vet, uitleg gewoon */
+.kwadrant dd strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+.wpl-kwadranten--twee .kwadrant dd {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.kwadrant h5 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+/* Uitklapblokken (competenties) */
+.wpl-rollen-uitklap {
+  margin-top: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.wpl-uitklap {
+  border-top: 1px solid var(--line);
+}
+.wpl-uitklap summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px 0;
+  cursor: pointer;
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  list-style: none;
+}
+.wpl-uitklap summary::-webkit-details-marker {
+  display: none;
+}
+.wpl-uitklap summary::after {
+  content: "+";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+  transition: transform var(--dur) var(--ease-out);
+}
+.wpl-uitklap[open] summary::after {
+  content: "−";
+}
+.wpl-uitklap summary:hover::after {
+  border-color: var(--ink);
+}
+.wpl-uitklap__inhoud {
+  display: grid;
+  gap: 16px;
+  max-width: 46em;
+  padding: 4px 0 32px;
+}
+.wpl-uitklap__inhoud p,
+.wpl-pop p,
+.wpl-pop li,
+.wpl-problemen p,
+.wpl-problemen ul li {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.wpl-uitklap__inhoud strong,
+.wpl-pop strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* POP: leerdoel links, acties rechts */
+.wpl-pop {
+  margin-top: 20px;
+}
+.wpl-pop > li {
+  display: grid;
+  gap: 20px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.wpl-pop > li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.wpl-pop h5 {
+  margin-bottom: 10px;
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.wpl-pop h6 {
+  margin-bottom: 10px;
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+}
+.wpl-pop__acties ul,
+.wpl-problemen ul {
+  display: grid;
+  gap: 10px;
+}
+.wpl-pop__acties li,
+.wpl-problemen ul li {
+  position: relative;
+  padding-left: 20px;
+}
+.wpl-pop__acties li::before,
+.wpl-problemen ul li::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 10px;
+  height: 2px;
+  background: var(--markup);
+}
+@media (min-width: 1024px) {
+  .wpl-pop > li {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .wpl-pop__doel {
+    grid-column: 1 / span 5;
+  }
+  .wpl-pop__acties {
+    grid-column: 7 / -1;
+  }
+}
+
+/* Pitch: de zes dia's */
+.wpl-dias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+.wpl-dias a {
+  display: block;
+  border: 1px solid var(--line-strong);
+  transition: border-color var(--dur) var(--ease-out);
+}
+.wpl-dias a:hover {
+  border-color: var(--ink);
+}
+.wpl-dias img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 1024px) {
+  .wpl-dias {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+}
+
+/* Probleemsituaties: probleem, acties, effect naast elkaar */
+.wpl-problemen {
+  margin-top: 28px;
+}
+.wpl-problemen > li {
+  padding: 28px 0 32px;
+  border-top: 1px solid var(--line);
+}
+.wpl-problemen > li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.wpl-problemen h4 {
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.wpl-problemen__rij {
+  display: grid;
+  gap: 24px;
+  margin-top: 20px;
+}
+.wpl-problemen h5 {
+  margin-bottom: 8px;
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+}
+@media (min-width: 1024px) {
+  .wpl-problemen__rij {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+  .wpl-problemen__rij > div + div {
+    padding-left: var(--gutter);
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* Spring-links landen niet onder de rand van het scherm */
+.wpl-sectie,
+.wpl-overzicht {
+  scroll-margin-top: 0;
 }

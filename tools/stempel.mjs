@@ -36,6 +36,8 @@ export const PAGINAS = {
      directe link (voor de docent). */
   "wpl-1": { nl: "/nl/wpl/wpl-1.html", en: "/en/wpl/wpl-1.html" },
   "wpl-2": { nl: "/nl/wpl/wpl-2.html", en: "/en/wpl/wpl-2.html" },
+  // WPL 3 bestaat alleen in het Nederlands (de opdrachten zijn Nederlandstalig)
+  "wpl-3": { nl: "/nl/wpl/wpl-3.html", en: "/nl/wpl/wpl-3.html" },
   "404": { nl: "/404.html", en: "/404.html" },
 };
 
@@ -54,6 +56,7 @@ const ACTIEF = {
   bedankt: null,
   "wpl-1": null,
   "wpl-2": null,
+  "wpl-3": null,
   "404": null,
 };
 
@@ -84,6 +87,7 @@ const T = {
     voetLabel: "Voettekst",
     wpl: "Werkplekleren",
     binnenkort: "binnenkort",
+    alleenNl: "alleen in het Nederlands",
   },
   en: {
     skip: "Skip to content",
@@ -111,6 +115,7 @@ const T = {
     voetLabel: "Footer",
     wpl: "Work placement",
     binnenkort: "coming soon",
+    alleenNl: "in Dutch",
   },
 };
 
@@ -292,7 +297,7 @@ function footer(lang, pagina) {
 const WPL = [
   { nr: 1, pagina: "wpl-1" },
   { nr: 2, pagina: "wpl-2" },
-  { nr: 3, pagina: null },
+  { nr: 3, pagina: "wpl-3" },
   { nr: 4, pagina: null },
 ];
 
@@ -303,7 +308,11 @@ function wplWissel(lang, pagina) {
       return `<li><span class="wpl-wissel__later"><span class="wpl-wissel__nr">WPL ${nr}</span><span class="wpl-wissel__status">${t.binnenkort}</span></span></li>`;
     }
     const huidig = p === pagina;
-    return `<li><a class="wpl-wissel__link" href="${PAGINAS[p][lang]}"${huidig ? ' aria-current="page"' : ""}><span class="wpl-wissel__nr">WPL ${nr}</span></a></li>`;
+    // Alleen in het Nederlands? Dan zegt de Engelse wissel dat erbij.
+    const alleenNl = lang === "en" && PAGINAS[p].en === PAGINAS[p].nl;
+    const extra = alleenNl ? ` hreflang="nl"` : "";
+    const status = alleenNl ? `<span class="wpl-wissel__status">${t.alleenNl}</span>` : "";
+    return `<li><a class="wpl-wissel__link" href="${PAGINAS[p][lang]}"${extra}${huidig ? ' aria-current="page"' : ""}><span class="wpl-wissel__nr">WPL ${nr}</span>${status}</a></li>`;
   }).join("");
   return `<nav class="wpl-wissel" aria-label="${t.wpl}"><ol>${items}</ol></nav>`;
 }

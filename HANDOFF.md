@@ -111,8 +111,14 @@ Gebouwd met de bestaande onderdelen van Redline, in dezelfde stijl:
   `llms.txt`. Wie de link heeft, kan de pagina openen. Zet hier dus niets op wat
   echt geheim moet blijven.
 - Links voor de docent:
-  `https://mdeklerk.online/nl/wpl/wpl-1.html` en `https://mdeklerk.online/nl/wpl/wpl-2.html`
-  (Engels: `/en/wpl/...`).
+  `https://mdeklerk.online/nl/wpl/wpl-1.html`, `https://mdeklerk.online/nl/wpl/wpl-2.html`
+  en `https://mdeklerk.online/nl/wpl/wpl-3.html` (WPL 1 en 2 ook in het Engels: `/en/wpl/...`).
+- **WPL 3** (`nl/wpl/wpl-3.html`, alleen Nederlands) volgt de opdracht van WPL 3, met
+  bovenaan een overzicht van de zes onderdelen: Mijn stage (uit de pitch), Logboek,
+  Ontwikkelingsgesprekken, Driehoeksgesprekken, Intervisie en Eindreflectie. Wat nog
+  ontbreekt staat er als gestippeld vak met "Volgt"; in de HTML staat per vak een TODO
+  met wat erin moet en hoe. Haal bij het aanvullen ook "Volgt" weg in het overzicht.
+  De Engelse wissel wijst naar de Nederlandse pagina, met "in Dutch" erbij.
 - De teksten zijn letterlijk overgenomen uit het oude portfolio
   (`MaartenDeKlerkPXL/Portfolio`, mappen `WPL1-Portfolio` en `WPL2-Portfolio`).
   Op WPL 2 staat eerst het WPL 2-deel en onderaan de "Terugblik op WPL 1" (in het oude
@@ -171,5 +177,9 @@ De plekken staan in de HTML als `<!-- TODO: … -->` (zoek op `TODO`).
     daarna het punt "nog niet getest met een schermlezer" aan. Keur de reactietermijn
     (vijf werkdagen) goed.
 15. **Bedankpagina**: tekst goedkeuren.
+17. **WPL 3 aanvullen**: logboek, overzicht van de ontwikkelingsgesprekken, de drie
+    beoordelingsdocumenten van de driehoeksgesprekken, de eindreflectie, en de
+    stageperiode in de hero. Vraag Ruben of het logboek en de beoordelingen online
+    mogen (de pagina is verborgen, maar niet beveiligd).
 16. **WPL-pagina's**: controleer of alles van het oude portfolio goed is overgekomen,
     en of de kop "Terugblik op WPL 1" op WPL 2 klopt.
