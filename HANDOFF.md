@@ -143,7 +143,7 @@ De plekken staan in de HTML als `<!-- TODO: … -->` (zoek op `TODO`).
 13. **Prijzen op Diensten goedkeuren**: pakketten (€ 950, € 2.450, € 3.950), maatwerk
     (vanaf € 4.500), extra's, onderhoud (€ 180 per jaar), doorlooptijden, correctierondes
     en de betaling (helft vooraf, helft bij livegang). Ga na of je onder de
-    kleineondernemersregeling (KOR) valt: dan rekent je geen btw en klopt "exclusief btw"
+    kleineondernemersregeling (KOR) valt: dan reken je geen btw en klopt "exclusief btw"
     niet.
 14. **Toegankelijkheidsverklaring**: test de site met VoiceOver (Mac en iPhone) en pas
     daarna het punt "nog niet getest met een schermlezer" aan. Keur de reactietermijn
