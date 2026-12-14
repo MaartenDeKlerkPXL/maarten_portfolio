@@ -23,9 +23,11 @@ const CONTROLE = process.argv.includes("--controle");
 export const PAGINAS = {
   home: { nl: "/nl/", en: "/en/" },
   over: { nl: "/nl/over.html", en: "/en/about.html" },
+  diensten: { nl: "/nl/diensten.html", en: "/en/services.html" },
   projecten: { nl: "/nl/projecten.html", en: "/en/projects.html" },
   contact: { nl: "/nl/contact.html", en: "/en/contact.html" },
   privacy: { nl: "/nl/privacy.html", en: "/en/privacy.html" },
+  toegankelijkheid: { nl: "/nl/toegankelijkheid.html", en: "/en/accessibility.html" },
   "case-brightnews": { nl: "/nl/cases/brightnews.html", en: "/en/cases/brightnews.html" },
   "case-jpj-fotografie": { nl: "/nl/cases/jpj-fotografie.html", en: "/en/cases/jpj-fotografie.html" },
   "case-campus-karting": { nl: "/nl/cases/campus-karting.html", en: "/en/cases/campus-karting.html" },
@@ -37,9 +39,11 @@ export const PAGINAS = {
 const ACTIEF = {
   home: "home",
   over: "over",
+  diensten: "diensten",
   projecten: "projecten",
   contact: "contact",
   privacy: null,
+  toegankelijkheid: null,
   "case-brightnews": "projecten",
   "case-jpj-fotografie": "projecten",
   "case-campus-karting": "projecten",
@@ -52,9 +56,11 @@ const T = {
     skip: "Naar inhoud",
     home: "Home",
     over: "Over mij",
+    diensten: "Diensten",
     projecten: "Projecten",
     contact: "Contact",
     privacy: "Privacy",
+    toegankelijkheid: "Toegankelijkheid",
     hoofdmenu: "Hoofdmenu",
     menu: "Menu",
     sluiten: "Sluiten",
@@ -75,9 +81,11 @@ const T = {
     skip: "Skip to content",
     home: "Home",
     over: "About",
+    diensten: "Services",
     projecten: "Projects",
     contact: "Contact",
     privacy: "Privacy",
+    toegankelijkheid: "Accessibility",
     hoofdmenu: "Main menu",
     menu: "Menu",
     sluiten: "Close",
@@ -179,7 +187,7 @@ function taalWissel(lang, pagina, t) {
 function navLinks(lang, pagina, cls) {
   const t = T[lang];
   const actief = ACTIEF[pagina];
-  return ["home", "over", "projecten", "contact"]
+  return ["home", "over", "diensten", "projecten", "contact"]
     .map(
       (k) =>
         `<li><a class="${cls}" href="${PAGINAS[k][lang]}"${actief === k ? ' aria-current="page"' : ""}>${t[k]}</a></li>`
@@ -226,7 +234,7 @@ function header(lang, pagina) {
 
 function footer(lang, pagina) {
   const t = T[lang];
-  const nav = ["home", "over", "projecten", "contact", "privacy"]
+  const nav = ["home", "over", "diensten", "projecten", "contact", "privacy", "toegankelijkheid"]
     .map((k) => `<li><a href="${PAGINAS[k][lang]}">${t[k]}</a></li>`)
     .join("");
   return `<footer class="voet">

@@ -113,4 +113,32 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/cases/campus-karting.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
   </url>
+  <url>
+    <loc>https://mdeklerk.online/nl/diensten.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/diensten.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
+  </url>
+  <url>
+    <loc>https://mdeklerk.online/en/services.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/diensten.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
+  </url>
+  <url>
+    <loc>https://mdeklerk.online/nl/toegankelijkheid.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/toegankelijkheid.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
+  </url>
+  <url>
+    <loc>https://mdeklerk.online/en/accessibility.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://mdeklerk.online/nl/toegankelijkheid.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mdeklerk.online/en/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mdeklerk.online/"/>
+  </url>
 </urlset>

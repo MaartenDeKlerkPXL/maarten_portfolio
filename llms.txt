@@ -6,9 +6,11 @@
 
 - [Home (NL)](/nl/) / [Home (EN)](/en/): introduction, services (Brand & Visual, UI/UX Design, Web Development), featured work, BrightNews and tools.
 - [Over mij (NL)](/nl/over.html) / [About (EN)](/en/about.html): background, skills, principles and education at Hogeschool PXL.
+- [Diensten (NL)](/nl/diensten.html) / [Services (EN)](/en/services.html): three website packages with a fixed price per project (from € 950), custom work, extras, aftercare and FAQ.
 - [Projecten (NL)](/nl/projecten.html) / [Projects (EN)](/en/projects.html): index of the four projects, filterable by type.
 - [Contact (NL)](/nl/contact.html) / [Contact (EN)](/en/contact.html): contact form, email, phone and what happens next.
 - [Privacy (NL)](/nl/privacy.html) / [Privacy (EN)](/en/privacy.html): privacy statement.
+- [Toegankelijkheid (NL)](/nl/toegankelijkheid.html) / [Accessibility (EN)](/en/accessibility.html): accessibility statement (WCAG 2.2 AA, how it was tested, known limitations).
 
 ## Case studies
 

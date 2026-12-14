@@ -57,22 +57,6 @@
 .privacy-kort li + li {
   border-top: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
 }
-.vink {
-  width: 22px;
-  height: 22px;
-  flex: none;
-}
-.vink rect {
-  fill: var(--accent);
-}
-.vink path {
-  fill: none;
-  stroke: var(--on-accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 /* ---- Verklaring ---- */
 .verklaring__raster {
   row-gap: 48px;
@@ -168,6 +152,38 @@
 .artikel a:hover {
   text-decoration-color: var(--markup);
 }
+/* Opsomming (Toegankelijkheid): streepjes in de markeerkleur */
+.artikel__lijst {
+  display: grid;
+  grid-column: 2;
+  gap: 12px;
+  margin-top: 20px;
+}
+.artikel__lijst li {
+  position: relative;
+  padding-left: 22px;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.artikel__lijst li::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 11px;
+  height: 1.5px;
+  background: var(--markup);
+}
+/* Lange kop ("Toegankelijk.", "Accessible.") iets kleiner dan Privacy */
+.toeg-hero__kop {
+  font-size: clamp(44px, 12.2vw, 176px);
+}
+@media (max-width: 599px) {
+  .toeg-hero__kop .band__label {
+    display: none;
+  }
+}
 /* Nog in te vullen (staat bewust zichtbaar) */
 .invullen {
   color: var(--markup);
@@ -214,5 +230,11 @@
   }
   .verklaring__tekst {
     grid-column: 5 / -1;
+  }
+}
+/* Ruimte voor de staart van de j in "Toegankelijk." */
+@media (min-width: 1024px) {
+  .toeg-hero__onder {
+    margin-top: 40px;
   }
 }

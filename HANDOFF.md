@@ -24,7 +24,7 @@ projecten) staat in de git-historie vóór commit `661de2f`.
 | Pad | Inhoud |
 |---|---|
 | `index.html` | Stuurt door naar `/nl/` (meta refresh, geen script). Links naar NL en EN als terugval. |
-| `nl/`, `en/` | Pagina's per taal: `index`, `over`/`about`, `projecten`/`projects`, `contact`, `privacy`, `cases/*.html`. |
+| `nl/`, `en/` | Pagina's per taal: `index`, `over`/`about`, `diensten`/`services`, `projecten`/`projects`, `contact`, `privacy`, `toegankelijkheid`/`accessibility`, `bedankt`/`thanks`, `cases/*.html`. |
 | `404.html` | Eén 404 voor beide talen (NL; GitHub Pages kent geen 404 per map). |
 | `assets/css/tokens.css` | Kleuren (licht en donker), typeschaal, ruimtes, easing. **Begin hier.** |
 | `assets/css/base.css`, `components.css` | Reset, raster, band-koppen, knoppen, schil (header, menu, footer). |
@@ -90,6 +90,20 @@ sha256-hash in de CSP moet dan opnieuw berekend worden, anders blokkeert de CSP 
   `en/contact.html`.
 - De CSP staat FormSubmit toe in `connect-src` en `form-action` (in `stempel.mjs`).
 
+## Pagina's zonder Figma-ontwerp (december 2026)
+Gebouwd met de bestaande onderdelen van Redline, in dezelfde stijl:
+- **Diensten** (`nl/diensten.html`, `en/services.html`, `assets/css/pages/diensten.css`):
+  drie pakketten met een vaste prijs per project, maatwerk, extra's met vaste prijzen,
+  werkwijze (tijdlijn), nazorg en veelgestelde vragen (`<details>`, zonder script).
+  Staat in het hoofdmenu. **Alle prijzen zijn een voorstel** (zie TODO bovenin de pagina).
+- **Toegankelijkheid** (`nl/toegankelijkheid.html`, `en/accessibility.html`): dezelfde
+  opbouw en CSS als Privacy (`privacy.css`, `inhoud.js`). Staat in de footer.
+  **Werk deze verklaring bij** als je iets wijzigt dat toegankelijkheid raakt.
+- **Bedankt** (`nl/bedankt.html`, `en/thanks.html`): `noindex`, niet in de sitemap.
+  Zonder JavaScript stuurt FormSubmit daarheen via het veld `_next`.
+- De tijdlijn (`.tijdlijn`) en het vinkje (`.vink`) staan sinds deze pagina's in
+  `components.css`, omdat meerdere pagina's ze gebruiken.
+
 ## Geen cookies, geen analytics
 Er is geen cookiebalk, want er zijn geen analytics en geen cookies. Alleen de themakeuze
 staat in localStorage. Komt er analytics bij, dan pas een cookiebalk (de enige toegestane
@@ -126,3 +140,12 @@ De plekken staan in de HTML als `<!-- TODO: … -->` (zoek op `TODO`).
 11. **EN-vertaling laten nalezen** (alle pagina's onder `/en/`).
 12. **brightnews.online** is nog geparkeerd; de knop "Bezoek brightnews.online" werkt
     pas echt na de lancering.
+13. **Prijzen op Diensten goedkeuren**: pakketten (€ 950, € 2.450, € 3.950), maatwerk
+    (vanaf € 4.500), extra's, onderhoud (€ 180 per jaar), doorlooptijden, correctierondes
+    en de betaling (helft vooraf, helft bij livegang). Ga na of je onder de
+    kleineondernemersregeling (KOR) valt: dan rekent je geen btw en klopt "exclusief btw"
+    niet.
+14. **Toegankelijkheidsverklaring**: test de site met VoiceOver (Mac en iPhone) en pas
+    daarna het punt "nog niet getest met een schermlezer" aan. Keur de reactietermijn
+    (vijf werkdagen) goed.
+15. **Bedankpagina**: tekst goedkeuren.

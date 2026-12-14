@@ -363,118 +363,12 @@
 .daarna__kop {
   max-width: 7.2em;
 }
-.tijdlijn {
-  --lijn: 18px;
-  position: relative;
-  display: grid;
-  gap: 40px;
-  margin-top: clamp(48px, 4.8vw, 70px);
-  padding-left: 28px;
-}
-/* Doorlopende lijn met pijlpunt (decoratief) */
-.tijdlijn::before,
-.tijdlijn::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-}
-.tijdlijn::before {
-  top: 0;
-  bottom: 6px;
-  left: 0;
-  width: 1px;
-  background: var(--guide);
-  transform: scaleY(var(--onthul, 1));
-  transform-origin: top center;
-  transition: transform 320ms var(--ease-out);
-}
-.tijdlijn::after {
-  bottom: 2px;
-  left: -3.5px;
-  width: 8px;
-  height: 8px;
-  border-right: 1px solid var(--guide);
-  border-bottom: 1px solid var(--guide);
-  transform: rotate(45deg);
-  opacity: var(--onthul, 1);
-  transition: opacity 200ms var(--ease-out) 240ms;
-}
-.tijdlijn li {
-  position: relative;
-}
-.tijdlijn li::before {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: -28px;
-  width: 11px;
-  height: 1.5px;
-  background: var(--markup);
-}
-.tijdlijn__nr {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--markup);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  line-height: 1;
-}
-.tijdlijn h3 {
-  font-size: clamp(26px, 2.25vw, 32px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-.tijdlijn p {
-  max-width: 381px;
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 17px;
-  line-height: 26px;
-  text-wrap: pretty;
-}
-
 /* ---- Breakpoints ---- */
 @media (min-width: 768px) {
   .contact-hero__intro {
     grid-column: 5 / span 4;
   }
 
-  .tijdlijn {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--gutter);
-    padding-left: 0;
-    padding-top: calc(var(--lijn) + 34px);
-  }
-  .tijdlijn::before {
-    top: var(--lijn);
-    bottom: auto;
-    left: 0;
-    right: 4px;
-    width: auto;
-    height: 1px;
-    transform: scaleX(var(--onthul, 1));
-    transform-origin: left center;
-  }
-  .tijdlijn::after {
-    top: calc(var(--lijn) - 4px);
-    bottom: auto;
-    left: auto;
-    right: 1px;
-    transform: rotate(-45deg);
-  }
-  .tijdlijn li::before {
-    top: calc(-34px - 5px);
-    left: 0;
-    width: 1.5px;
-    height: 11px;
-  }
-  .tijdlijn__nr {
-    position: absolute;
-    top: calc(-34px - var(--lijn));
-    left: 8px;
-    margin: 0;
-  }
 }
 
 @media (min-width: 1024px) {
