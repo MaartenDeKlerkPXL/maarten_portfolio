@@ -32,6 +32,10 @@ export const PAGINAS = {
   "case-jpj-fotografie": { nl: "/nl/cases/jpj-fotografie.html", en: "/en/cases/jpj-fotografie.html" },
   "case-campus-karting": { nl: "/nl/cases/campus-karting.html", en: "/en/cases/campus-karting.html" },
   bedankt: { nl: "/nl/bedankt.html", en: "/en/thanks.html" },
+  /* Werkplekleren: niet in menu, footer of sitemap; noindex. Alleen via een
+     directe link (voor de docent). */
+  "wpl-1": { nl: "/nl/wpl/wpl-1.html", en: "/en/wpl/wpl-1.html" },
+  "wpl-2": { nl: "/nl/wpl/wpl-2.html", en: "/en/wpl/wpl-2.html" },
   "404": { nl: "/404.html", en: "/404.html" },
 };
 
@@ -48,6 +52,8 @@ const ACTIEF = {
   "case-jpj-fotografie": "projecten",
   "case-campus-karting": "projecten",
   bedankt: null,
+  "wpl-1": null,
+  "wpl-2": null,
   "404": null,
 };
 
@@ -76,6 +82,8 @@ const T = {
     eenmanszaak: "Eenmanszaak",
     copyright: "© 2026 Maarten de Klerk, UI/UX Designer &amp; Web Developer",
     voetLabel: "Voettekst",
+    wpl: "Werkplekleren",
+    binnenkort: "binnenkort",
   },
   en: {
     skip: "Skip to content",
@@ -101,6 +109,8 @@ const T = {
     eenmanszaak: "Sole proprietorship",
     copyright: "© 2026 Maarten de Klerk, UI/UX Designer &amp; Web Developer",
     voetLabel: "Footer",
+    wpl: "Work placement",
+    binnenkort: "coming soon",
   },
 };
 
@@ -151,8 +161,8 @@ function head(lang) {
     '<link rel="stylesheet" href="/assets/css/tokens.css" />',
     '<link rel="stylesheet" href="/assets/css/base.css" />',
     '<link rel="stylesheet" href="/assets/css/components.css" />',
-    '<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml" />',
-    '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />',
+    '<link rel="icon" href="/assets/logo/favicon.svg?v=2" type="image/svg+xml" />',
+    '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2" />',
     '<script src="/assets/js/theme.js" defer></script>',
     '<script src="/assets/js/nav.js" defer></script>',
     '<script src="/assets/js/bands.js" defer></script>',
@@ -275,6 +285,29 @@ function footer(lang, pagina) {
   </footer>`;
 }
 
+/* ---- Wisselaar tussen de WPL-pagina's ----
+   WPL 3 of 4 klaar? Maak de pagina (kopie van wpl-2.html), zet hier de
+   sleutel bij "pagina", voeg hem toe aan PAGINAS en ACTIEF, en draai dit
+   script. De wisselaar op alle WPL-pagina's werkt dan vanzelf bij. */
+const WPL = [
+  { nr: 1, pagina: "wpl-1" },
+  { nr: 2, pagina: "wpl-2" },
+  { nr: 3, pagina: null },
+  { nr: 4, pagina: null },
+];
+
+function wplWissel(lang, pagina) {
+  const t = T[lang];
+  const items = WPL.map(({ nr, pagina: p }) => {
+    if (!p) {
+      return `<li><span class="wpl-wissel__later"><span class="wpl-wissel__nr">WPL ${nr}</span><span class="wpl-wissel__status">${t.binnenkort}</span></span></li>`;
+    }
+    const huidig = p === pagina;
+    return `<li><a class="wpl-wissel__link" href="${PAGINAS[p][lang]}"${huidig ? ' aria-current="page"' : ""}><span class="wpl-wissel__nr">WPL ${nr}</span></a></li>`;
+  }).join("");
+  return `<nav class="wpl-wissel" aria-label="${t.wpl}"><ol>${items}</ol></nav>`;
+}
+
 /* ---- Pagina's vinden en stempelen ---- */
 function htmlBestanden(dir) {
   const uit = [];
@@ -308,6 +341,7 @@ for (const pad of htmlBestanden(ROOT)) {
   let nieuw = vervang(oud, "head", head(lang));
   nieuw = vervang(nieuw, "header", header(lang, pagina));
   nieuw = vervang(nieuw, "footer", footer(lang, pagina));
+  nieuw = vervang(nieuw, "wpl", wplWissel(lang, pagina));
   if (nieuw !== oud) {
     if (CONTROLE) {
       console.error(`✗ ${relative(ROOT, pad)} loopt achter`);

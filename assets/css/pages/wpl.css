@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Werkplekleren (WPL 1 t/m 4)
+   Verborgen pagina's voor de docent: noindex, niet in menu, footer of
+   sitemap. Geen Figma-ontwerp: gebouwd met de bestaande Redline-onderdelen.
+   De wissel bovenaan komt uit tools/stempel.mjs (marker schil:wpl).
+   ========================================================================== */
+
+/* ---- Wissel tussen WPL 1, 2, 3 en 4 ---- */
+.wpl-wissel {
+  padding-top: clamp(24px, 3vw, 40px);
+}
+.wpl-wissel ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wpl-wissel__link,
+.wpl-wissel__later {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wpl-wissel__link {
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+.wpl-wissel__link:hover {
+  border-color: var(--ink);
+}
+.wpl-wissel__link[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+/* Nog niet beschikbaar: geen link, gestippeld kader */
+.wpl-wissel__later {
+  border-style: dashed;
+  color: var(--muted);
+}
+.wpl-wissel__status {
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+}
+/* Smal: vier gelijke vakken op één regel, status onder het nummer */
+@media (max-width: 599px) {
+  .wpl-wissel ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .wpl-wissel__link,
+  .wpl-wissel__later {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 4px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .wpl-wissel__status {
+    font-size: 11px;
+    white-space: normal;
+  }
+}
+
+/* ---- Hero ---- */
+.wpl-hero {
+  padding-bottom: clamp(64px, 6.7vw, 96px);
+}
+.wpl-hero__label {
+  margin-top: clamp(40px, 5vw, 72px);
+  color: var(--markup);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.wpl-hero__kop {
+  font-size: var(--fs-case);
+  line-height: 0.927;
+}
+.wpl-hero__onder {
+  margin-top: 32px;
+}
+.wpl-hero__intro {
+  grid-column: 1 / -1;
+}
+.wpl-hero__tekst {
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.29;
+}
+.wpl-hero__acties {
+  margin-top: 32px;
+}
+@media (max-width: 599px) {
+  .wpl-hero__kop .band__label {
+    display: none;
+  }
+}
+
+/* ---- Gedeelde kaartkoppen ---- */
+.wpl-rollen h3,
+.wpl-rollen h4,
+.wpl-aim h3,
+.wpl-aim h4,
+.wpl-mee__kaart h3,
+.wpl-mee__kaart h4,
+.wpl-xfactor__lijst h3,
+.wpl-xfactor__lijst h4 {
+  font-size: clamp(22px, 1.8vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.wpl-rollen p,
+.wpl-aim p,
+.wpl-mee__kaart p,
+.wpl-xfactor__lijst p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: var(--fs-body);
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+
+/* ---- Profiel: vier rollen ---- */
+.wpl-rollen {
+  display: grid;
+  gap: 40px var(--gutter);
+  margin-top: clamp(48px, 4.8vw, 70px);
+}
+.wpl-rollen li {
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+.wpl-rollen__nr {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.wpl-rollen p {
+  max-width: 34em;
+}
+@media (min-width: 768px) {
+  .wpl-rollen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 56px;
+  }
+}
+
+/* ---- AIM: kop links, tekst rechts ---- */
+.wpl-aim {
+  margin-top: clamp(40px, 4vw, 56px);
+  border-bottom: 1px solid var(--line);
+}
+.wpl-aim li {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.wpl-aim p {
+  max-width: 38em;
+}
+@media (min-width: 1024px) {
+  .wpl-aim li {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: baseline;
+  }
+  .wpl-aim li > :first-child {
+    grid-column: 1 / span 4;
+  }
+  .wpl-aim p {
+    grid-column: 5 / span 7;
+    margin-top: 0;
+  }
+}
+
+/* ---- Wat neem ik mee: twee kaarten + kernkwadranten ---- */
+.wpl-mee {
+  display: grid;
+  gap: var(--gutter);
+  margin-top: clamp(40px, 4vw, 56px);
+}
+.wpl-mee__kaart {
+  padding: 28px 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+}
+@media (min-width: 768px) {
+  .wpl-mee {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.wpl-kwadranten__kop {
+  margin-top: clamp(64px, 6vw, 88px);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.wpl-kwadranten {
+  display: grid;
+  gap: 40px var(--gutter);
+  margin-top: 28px;
+}
+.kwadrant > :first-child {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+/* Ofman: kwaliteit en valkuil boven, allergie en uitdaging onder.
+   De volgorde in de HTML blijft die van het oude portfolio. */
+.kwadrant dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 14px;
+  border: 1px solid var(--ink);
+  background: var(--line-strong);
+}
+.kwadrant dl > div {
+  min-height: 112px;
+  padding: 16px 16px 18px;
+  background: var(--paper);
+}
+.kwadrant dl > div:nth-child(1) {
+  background: color-mix(in srgb, var(--highlight) calc(var(--band-opacity) * 38%), var(--paper));
+}
+.kwadrant dt {
+  color: var(--markup);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.kwadrant dd {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: pretty;
+  /* "Standaardoplossingen" past op 320 px niet in een half vak */
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+@media (min-width: 1024px) {
+  .wpl-kwadranten {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- X-factor ---- */
+.wpl-xfactor__raster {
+  row-gap: 48px;
+  margin-top: clamp(40px, 4vw, 56px);
+}
+.wpl-xfactor__beeld,
+.wpl-xfactor__lijst {
+  grid-column: 1 / -1;
+}
+.wpl-xfactor__beeld {
+  /* Eigen achtergrond: sticky maakt een nieuwe stapellaag, en dan moet de
+     mengmodus iets hebben om mee te mengen */
+  background: var(--paper);
+}
+.wpl-xfactor__beeld img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  /* Zwart op wit: het wit valt weg tegen het papier */
+  mix-blend-mode: multiply;
+}
+:root[data-theme="dark"] .wpl-xfactor__beeld img {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+.wpl-xfactor__lijst li {
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.wpl-xfactor__lijst li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 1024px) {
+  .wpl-xfactor__beeld {
+    grid-column: 1 / span 5;
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+  .wpl-xfactor__lijst {
+    grid-column: 7 / span 6;
+  }
+}
+
+/* ---- Terugblik op WPL 1 (onderaan WPL 2) ---- */
+.wpl-terugblik {
+  border-top: 3px solid var(--ink);
+}
+.wpl-terugblik__kop {
+  padding-top: var(--section-pad);
+}
+.wpl-terugblik .wpl-kop {
+  font-size: clamp(32px, 3.6vw, 52px);
+}

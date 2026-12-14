@@ -104,6 +104,28 @@ Gebouwd met de bestaande onderdelen van Redline, in dezelfde stijl:
 - De tijdlijn (`.tijdlijn`) en het vinkje (`.vink`) staan sinds deze pagina's in
   `components.css`, omdat meerdere pagina's ze gebruiken.
 
+## Werkplekleren (verborgen pagina's voor de docent)
+- `nl/wpl/wpl-1.html`, `nl/wpl/wpl-2.html` en de EN-versies in `en/wpl/`, met
+  `assets/css/pages/wpl.css`. De pdf's en de X-factorafbeelding staan in `assets/wpl/`.
+- **Verborgen, niet beveiligd**: `noindex`, en niet in menu, footer, sitemap of
+  `llms.txt`. Wie de link heeft, kan de pagina openen. Zet hier dus niets op wat
+  echt geheim moet blijven.
+- Links voor de docent:
+  `https://mdeklerk.online/nl/wpl/wpl-1.html` en `https://mdeklerk.online/nl/wpl/wpl-2.html`
+  (Engels: `/en/wpl/...`).
+- De teksten zijn letterlijk overgenomen uit het oude portfolio
+  (`MaartenDeKlerkPXL/Portfolio`, mappen `WPL1-Portfolio` en `WPL2-Portfolio`).
+  Op WPL 2 staat eerst het WPL 2-deel en onderaan de "Terugblik op WPL 1" (in het oude
+  dossier stond die bovenaan). Alleen die kop is nieuw.
+- **De wissel bovenaan** (WPL 1 · 2 · 3 · 4) komt uit `tools/stempel.mjs` (marker
+  `<!-- schil:wpl -->`). WPL 3 en 4 staan erop als "binnenkort", zonder link.
+  **WPL 3 toevoegen:**
+  1. Kopieer `nl/wpl/wpl-2.html` naar `nl/wpl/wpl-3.html` (en EN), zet
+     `data-pagina="wpl-3"` op `<body>` en vervang de inhoud.
+  2. Voeg in `tools/stempel.mjs` `"wpl-3"` toe aan `PAGINAS` (NL- en EN-pad) en aan
+     `ACTIEF` (`null`), en zet in de lijst `WPL` bij `nr: 3` `pagina: "wpl-3"`.
+  3. Draai `node tools/stempel.mjs`: de wissel wordt op alle WPL-pagina's een link.
+
 ## Geen cookies, geen analytics
 Er is geen cookiebalk, want er zijn geen analytics en geen cookies. Alleen de themakeuze
 staat in localStorage. Komt er analytics bij, dan pas een cookiebalk (de enige toegestane
@@ -149,3 +171,5 @@ De plekken staan in de HTML als `<!-- TODO: … -->` (zoek op `TODO`).
     daarna het punt "nog niet getest met een schermlezer" aan. Keur de reactietermijn
     (vijf werkdagen) goed.
 15. **Bedankpagina**: tekst goedkeuren.
+16. **WPL-pagina's**: controleer of alles van het oude portfolio goed is overgekomen,
+    en of de kop "Terugblik op WPL 1" op WPL 2 klopt.
